@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metin2 Yut Nori Assistant – What to Pick in the Menu, Which Piece to Move | M2 Tools</title>
-<meta name="description" content="AI assistant for the Metin2 Yut Nori (Halloween) event: shows which result to pick in the menu before throwing, which piece to move, and your silver and gold trophy chances.">
+<title>Βοηθός Yut Nori Metin2 – Τι να διαλέξεις στο μενού, ποιο πιόνι να κινήσεις | M2 Tools</title>
+<meta name="description" content="Βοηθός με AI για το event Yut Nori (Halloween) του Metin2: δείχνει ποιο αποτέλεσμα να διαλέξεις στο μενού πριν τη ρίψη, ποιο πιόνι να κινήσεις και τις πιθανότητές σου για ασημένιο και χρυσό τρόπαιο.">
 <link rel="canonical" href="https://m2tools.net/el/yut/">
-<meta property="og:title" content="Metin2 Yut Nori Assistant | M2 Tools"><meta property="og:description" content="What should I pick in the menu, which piece should I move? The AI calculates your silver and gold trophy chances."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/el/yut/">
+<meta property="og:title" content="Βοηθός Yut Nori Metin2 | M2 Tools"><meta property="og:description" content="Τι να διαλέξω στο μενού, ποιο πιόνι να κινήσω; Το AI υπολογίζει τις πιθανότητές σου για ασημένιο και χρυσό τρόπαιο."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/el/yut/">
 <meta name="theme-color" content="#0b211e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22%23e08a2e%22 stroke=%22%23d9ab4a%22 stroke-width=%222%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,90 +40,90 @@ svg.yb{width:100%;max-width:440px;display:block;margin:0 auto;touch-action:manip
 <link rel="alternate" hreflang="tr" href="https://m2tools.net/el/yut/"><link rel="alternate" hreflang="en" href="https://m2tools.net/en/yut/"><link rel="alternate" hreflang="de" href="https://m2tools.net/de/yut/"><link rel="alternate" hreflang="pl" href="https://m2tools.net/pl/yut/"><link rel="alternate" hreflang="ro" href="https://m2tools.net/ro/yut/"><link rel="alternate" hreflang="es" href="https://m2tools.net/es/yut/"><link rel="alternate" hreflang="it" href="https://m2tools.net/it/yut/"><link rel="alternate" hreflang="pt" href="https://m2tools.net/pt/yut/"><link rel="alternate" hreflang="cs" href="https://m2tools.net/cs/yut/"><link rel="alternate" hreflang="hu" href="https://m2tools.net/hu/yut/"><link rel="alternate" hreflang="el" href="https://m2tools.net/el/yut/"><link rel="alternate" hreflang="x-default" href="https://m2tools.net/en/yut/">
 </head>
 <body>
-<nav class="m2nav" aria-label="Site"><a class="brand" href="/el/">M2 Tools</a><a href="/el/okey/">Okey</a><a href="/el/kral/">Catch the King</a><a href="/el/yut/" aria-current="page">Yut Nori</a><a href="/el/kahin/">Seer Duel</a><a href="/el/sandik/">Chests</a><a href="/el/takvim/">Calendar</a><a href="/el/iletisim/">Contact</a></nav>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/el/">M2 Tools</a><a href="/el/okey/">Okey</a><a href="/el/kral/">Πιάσε τον Βασιλιά</a><a href="/el/yut/" aria-current="page">Yut Nori</a><a href="/el/kahin/">Μονομαχία των Μάντεων</a><a href="/el/sandik/">Σεντούκια</a><a href="/el/takvim/">Ημερολόγιο</a><a href="/el/iletisim/">Επικοινωνία</a></nav>
 
 <header class="band top">
   <div>
-    <h1>Yut Nori Assistant</h1>
-    <p>Let the AI tell you which result to pick in the menu before you throw and which piece to move after. It also predicts the computer’s move.</p>
+    <h1>Βοηθός Yut Nori</h1>
+    <p>Άσε το AI να σου πει ποιο αποτέλεσμα να διαλέξεις στο μενού πριν ρίξεις και ποιο πιόνι να κινήσεις μετά. Προβλέπει και την κίνηση του υπολογιστή.</p>
   </div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="Mode">
-      <button id="mSim" aria-pressed="true">Simulation</button>
-      <button id="mReal" aria-pressed="false">Real game</button>
+    <div class="seg" role="group" aria-label="Λειτουργία">
+      <button id="mSim" aria-pressed="true">Προσομοίωση</button>
+      <button id="mReal" aria-pressed="false">Πραγματικό παιχνίδι</button>
     </div>
-    <button class="btn" id="bPip">Always-on-top window</button>
-    <button class="btn" id="newG">New game</button>
+    <button class="btn" id="bPip">Παράθυρο πάντα από πάνω</button>
+    <button class="btn" id="newG">Νέο παιχνίδι</button>
   </div>
 </header>
 
 <main class="band wrap">
 <div id="app">
-  <section class="panel" aria-label="Game board">
+  <section class="panel" aria-label="Ταμπλό">
     <div class="scorebar">
-      <div class="big" id="sc">250<small>points</small></div>
-      <div class="bar"><i id="barI"></i><b style="left:60%"></b><span style="left:60%">150 <em>Silver</em></span><b style="left:88%"></b><span style="left:88%">220 <em>Gold</em></span></div>
-      <div class="side"><b id="mv">20</b>throws left</div>
+      <div class="big" id="sc">250<small>πόντοι</small></div>
+      <div class="bar"><i id="barI"></i><b style="left:60%"></b><span style="left:60%">150 <em>Ασημένιο</em></span><b style="left:88%"></b><span style="left:88%">220 <em>Χρυσό</em></span></div>
+      <div class="side"><b id="mv">20</b>ρίψεις που απομένουν</div>
     </div>
     <div class="boardwrap">
-      <svg class="yb" id="svg" viewBox="-8 -8 116 122" role="img" aria-label="Yut board"></svg>
+      <svg class="yb" id="svg" viewBox="-8 -8 116 122" role="img" aria-label="Ταμπλό Yut"></svg>
       <div class="trays">
-        <div class="tray">Start<div class="dots" id="tStart"></div></div>
-        <div class="tray">Home<div class="dots" id="tHome"></div></div>
+        <div class="tray">Αφετηρία<div class="dots" id="tStart"></div></div>
+        <div class="tray">Τέρμα<div class="dots" id="tHome"></div></div>
       </div>
     </div>
     <div class="turn" id="turn"></div>
     <div id="inp"></div>
   </section>
   <section class="panel" aria-live="polite">
-    <div class="sug" id="sug">Loading model…</div>
+    <div class="sug" id="sug">Φόρτωση μοντέλου…</div>
     <p class="why" id="why"></p>
     <div class="stats">
-      <div class="stat"><b id="sMean">–</b><span>expected final score</span></div>
-      <div class="stat"><b id="sSil">–</b><span>silver (150+)</span></div>
-      <div class="stat"><b id="sGold">–</b><span>gold (220+)</span></div>
+      <div class="stat"><b id="sMean">–</b><span>αναμενόμενο τελικό σκορ</span></div>
+      <div class="stat"><b id="sSil">–</b><span>ασημένιο (150+)</span></div>
+      <div class="stat"><b id="sGold">–</b><span>χρυσό (220+)</span></div>
     </div>
     <div id="picks"></div>
-    <div class="opts" style="margin-top:12px">Goal:
-      <select id="obj"><option value="auto">Smart (recommended)</option><option value="ort">Highest average</option><option value="gum">Secure silver</option><option value="alt">Go for gold</option></select>
+    <div class="opts" style="margin-top:12px">Στόχος:
+      <select id="obj"><option value="auto">Έξυπνη (προτείνεται)</option><option value="ort">Υψηλότερος μέσος όρος</option><option value="gum">Εξασφάλιση ασημένιου</option><option value="alt">Για το χρυσό</option></select>
     </div>
     <div class="acts">
-      <button class="btn pri" id="bApply">Apply suggestion</button>
-      <button class="btn" id="bUndo">Undo</button>
+      <button class="btn pri" id="bApply">Εφαρμογή πρότασης</button>
+      <button class="btn" id="bUndo">Αναίρεση</button>
     </div>
     <div class="model" id="model"></div>
   </section>
 </div>
 <div>
   <section class="panel seclog">
-    <h2>Move history</h2>
+    <h2>Ιστορικό κινήσεων</h2>
     <ol class="log" id="log"></ol>
   </section>
   <section class="panel">
-    <h2>How to use</h2>
-    <p class="why"><b>1.</b> Choose who starts.<br><b>2. Your turn:</b> pick the best option from the table in the game menu, throw, and enter the result here. Then move the glowing piece (click it on the board or press “Apply suggestion”).<br><b>3. Computer’s turn:</b> enter what the computer threw. The assistant predicts and applies its move; if it’s wrong, press “moved the other piece”.</p>
-    <p class="why">After Yut and Mo you throw again; the assistant tracks this itself.</p>
+    <h2>Πώς χρησιμοποιείται;</h2>
+    <p class="why"><b>1.</b> Διάλεξε ποιος ξεκινά.<br><b>2. Η σειρά σου:</b> διάλεξε στο μενού του παιχνιδιού την καλύτερη επιλογή του πίνακα, ρίξε και βάλε εδώ το αποτέλεσμα. Μετά κίνησε το πιόνι που λάμπει (κάνε κλικ πάνω του στο ταμπλό ή πάτα «Εφαρμογή πρότασης»).<br><b>3. Σειρά του υπολογιστή:</b> βάλε τι έφερε ο υπολογιστής. Ο βοηθός προβλέπει και εφαρμόζει την κίνησή του· αν κάνει λάθος, πάτα «κίνησε το άλλο πιόνι».</p>
+    <p class="why">Μετά από Yut και Mo ρίχνεις ξανά· ο βοηθός το παρακολουθεί μόνος του.</p>
   </section>
 </div>
 </main>
 
 <section class="band rules">
 <div class="panel">
-  <h2>Yut Nori rules</h2>
-  <p>You play against the computer; whoever brings both pieces (pumpkins) home first wins. The game starts with 250 points and you have at most 20 throws.</p>
+  <h2>Κανόνες του Yut Nori</h2>
+  <p>Παίζεις εναντίον του υπολογιστή· κερδίζει όποιος φέρει πρώτος και τα δύο πιόνια (κολοκύθες) στο τέρμα. Το παιχνίδι ξεκινά με 250 πόντους και έχεις το πολύ 20 ρίψεις.</p>
   <ul>
-    <li><b>Throws:</b> Do 1, Gae 2, Geol 3, Yut 4, Mo 5 forward; Back Do 1 back. After Yut and Mo you throw again.</li>
-    <li><b>Shortcut:</b> land exactly on a corner arrow and your next move takes the diagonal. Land exactly on the centre and you take the shortest way home.</li>
-    <li><b>Capture (Job-gi):</b> land on the computer’s piece and it goes back to the start. <b>Stacking (Up-gi):</b> land on your own piece and both move together.</li>
-    <li><b>Points:</b> each throw −10, capture +10, being captured −10, your piece home +10, a computer piece home −10.</li>
-    <li><b>Reward:</b> under 150 bronze bundle, 150–219 silver trophy, 220 and above gold trophy. If you lose (the computer finishes first or you run out of throws), there is no reward.</li>
-    <li>If you pick a result in the menu before throwing, it becomes more likely.</li>
+    <li><b>Ρίψεις:</b> Do 1, Gae 2, Geol 3, Yut 4, Mo 5 μπροστά· Back Do 1 πίσω. Μετά από Yut και Mo ρίχνεις ξανά.</li>
+    <li><b>Συντόμευση:</b> αν σταθείς ακριβώς στο βέλος μιας γωνίας, η επόμενη κίνηση πάει διαγώνια. Αν σταθείς ακριβώς στο κέντρο, πας από τον συντομότερο δρόμο στο τέρμα.</li>
+    <li><b>Πιάσιμο (Job-gi):</b> αν σταθείς σε πιόνι του υπολογιστή, γυρίζει στην αφετηρία. <b>Στοίβαγμα (Up-gi):</b> αν σταθείς στο δικό σου πιόνι, κινούνται μαζί.</li>
+    <li><b>Πόντοι:</b> κάθε ρίψη −10, πιάσιμο +10, σε πιάνουν −10, πιόνι σου στο τέρμα +10, πιόνι του υπολογιστή στο τέρμα −10.</li>
+    <li><b>Έπαθλο:</b> κάτω από 150 χάλκινο πουγκί, 150–219 ασημένιο τρόπαιο, από 220 χρυσό τρόπαιο. Αν χάσεις (ο υπολογιστής τελειώσει πρώτος ή σου τελειώσουν οι ρίψεις), δεν υπάρχει έπαθλο.</li>
+    <li>Αν διαλέξεις ένα αποτέλεσμα στο μενού πριν τη ρίψη, γίνεται πιο πιθανό.</li>
   </ul>
-  <div class="warn"><b>Assumptions:</b> Official sources don’t state these, so the assistant uses community measurements: throw odds (Gae 35%, Geol 24%, Do 20%, Yut 8%, Mo 8%, Back Do 5%); a result picked in the menu gets about 15 points more chance (30 on extra throws). Extra throws cost no points or throws. The computer captures if it can, otherwise moves a piece that can reach home, otherwise its front piece. Back Do sends a piece on the first square back to the start. We will verify and correct this against the real game when the event returns.</div>
+  <div class="warn"><b>Υποθέσεις:</b> Οι επίσημες πηγές δεν το λένε, οπότε ο βοηθός χρησιμοποιεί μετρήσεις της κοινότητας: πιθανότητες ρίψης (Gae 35%, Geol 24%, Do 20%, Yut 8%, Mo 8%, Back Do 5%)· το αποτέλεσμα που διαλέγεις στο μενού κερδίζει περίπου 15 ποσοστιαίες μονάδες (30 στις έξτρα ρίψεις). Οι έξτρα ρίψεις δεν κοστίζουν πόντους ούτε ρίψεις. Ο υπολογιστής πιάνει αν μπορεί· αλλιώς κινεί πιόνι που φτάνει στο τέρμα· αλλιώς το πιο μπροστινό του πιόνι. Το Back Do στέλνει στην αφετηρία πιόνι που βρίσκεται στο πρώτο τετράγωνο. Θα το ελέγξουμε και θα το διορθώσουμε στο πραγματικό παιχνίδι όταν επιστρέψει το event.</div>
 </div>
 </section>
 
-<footer class="m2foot"><div class="m2links"><a href="/el/okey/">Okey assistant</a><a href="/el/okey/ekran/">Screen reader</a><a href="/el/kral/">Catch the King</a><a href="/el/yut/">Yut Nori</a><a href="/el/kahin/">Seer Duel</a><a href="/el/sandik/">Chest calculator</a><a href="/el/takvim/">Event calendar</a><a href="/el/duyurular/">News</a><a href="/el/iletisim/">Contact</a><a href="/el/gizlilik/">Privacy</a></div>M2 Tools offers independent, free tools for Metin2 players. It is not affiliated with Gameforge or Metin2 and is not an official tool. Metin2 is a trademark of Gameforge 4D GmbH.<br>All calculations run in your browser; your game data is never sent to a server.</footer>
+<footer class="m2foot"><div class="m2links"><a href="/el/okey/">Βοηθός Okey</a><a href="/el/okey/ekran/">Ανάγνωση οθόνης</a><a href="/el/kral/">Πιάσε τον Βασιλιά</a><a href="/el/yut/">Yut Nori</a><a href="/el/kahin/">Μονομαχία των Μάντεων</a><a href="/el/sandik/">Υπολογιστής σεντουκιών</a><a href="/el/takvim/">Ημερολόγιο event</a><a href="/el/duyurular/">Νέα</a><a href="/el/iletisim/">Επικοινωνία</a><a href="/el/gizlilik/">Απόρρητο</a></div>Το M2 Tools προσφέρει ανεξάρτητα και δωρεάν εργαλεία για παίκτες του Metin2. Δεν σχετιζόμαστε με τη Gameforge ή το Metin2 και δεν είναι επίσημο εργαλείο. Το Metin2 είναι εμπορικό σήμα της Gameforge 4D GmbH.<br>Όλοι οι υπολογισμοί γίνονται στον browser σου· τα δεδομένα του παιχνιδιού σου δεν στέλνονται ποτέ σε server.</footer>
 
 <script src="/assets/m2.el.js"></script>
 <script>
@@ -172,19 +172,19 @@ const POS={};(()=>{const P=(n,x,y)=>POS[n]=[x,y];P(0,100,100);for(let i=1;i<5;i+
   for(let i=11;i<15;i++)P(i,0,20*(i-10));P(15,0,100);for(let i=16;i<20;i++)P(i,20*(i-15),100);
   [[20,83,17],[21,67,33],[22,50,50],[23,33,67],[24,17,83],[25,17,17],[26,33,33],[27,67,67],[28,83,83]].forEach(a=>P(...a))})();
 let sugg=null;
-const pname=j=>S.me[j]===0?'New piece':S.me[0]===S.me[1]?'Stacked pieces':`Piece ${j+1}`;
+const pname=j=>S.me[j]===0?'Νέο πιόνι':S.me[0]===S.me[1]?'Στοιβαγμένα πιόνια':`Πιόνι ${j+1}`;
 function snap(){hist.push(JSON.stringify(S));if(hist.length>300)hist.shift()}
 function log(t){S.log.push(t)}
 function drawBoard(hintJ){
   let h='<line class="ln" x1="0" y1="0" x2="100" y2="0"/><line class="ln" x1="100" y1="0" x2="100" y2="100"/><line class="ln" x1="0" y1="100" x2="100" y2="100"/><line class="ln" x1="0" y1="0" x2="0" y2="100"/><line class="ln" x1="0" y1="0" x2="100" y2="100"/><line class="ln" x1="100" y1="0" x2="0" y2="100"/>';
   for(let n=0;n<29;n++){const [x,y]=POS[n],cor=[0,5,10,15,22].includes(n);h+=`<circle class="st${cor?' cor':''}" cx="${x}" cy="${y}" r="${cor?6:4.2}"/>`}
-  h+='<text x="104" y="113" text-anchor="end" style="fill:#9fb4aa">Start / Home</text>';
+  h+='<text x="104" y="113" text-anchor="end" style="fill:#9fb4aa">Αφετηρία / Τέρμα</text>';
   if(hintJ!=null&&S.o!=null){const d=MOVE[S.me[hintJ]][S.o];if(d>0&&d<29){const [x,y]=POS[d];h+=`<circle class="dest" cx="${x}" cy="${y}" r="7.5"/>`}}
   const draw=(arr,cls)=>{const seen={};arr.forEach((p,j)=>{if(p===0||p===29)return;const [x,y]=POS[p];const k=seen[p]=(seen[p]||0)+1;
     const off=cls==='cp'?2.6:-2.6;const cnt=arr.filter(q=>q===p).length;
     if(k===1){const lab=cls==='me'?(cnt>1?'1+2':String(j+1)):(cnt>1?'2':'');h+=`<g class="pc" data-${cls}="${j}"><circle class="${cls}" cx="${x+off}" cy="${y}" r="4.6"/>${lab?`<text x="${x+off}" y="${y+1.6}" text-anchor="middle"${lab.length>1?' style="font-size:3.4px"':''}>${lab}</text>`:''}${cls==='me'&&hintJ===j?`<circle class="hint" cx="${x+off}" cy="${y}" r="7"/>`:''}</g>`}})};
   draw(S.cp,'cp');draw(S.me,'me');E.svg.innerHTML=h;
-  const tray=(arr,cls,v)=>arr.map((p,j)=>p===v?`<button class="dot ${cls}${cls==='me'&&v===0&&hintJ===j?' hint':''}" data-${cls}="${j}" aria-label="${cls==='me'?'your piece':'computer piece'}"></button>`:'').join('');
+  const tray=(arr,cls,v)=>arr.map((p,j)=>p===v?`<button class="dot ${cls}${cls==='me'&&v===0&&hintJ===j?' hint':''}" data-${cls}="${j}" aria-label="${cls==='me'?'το πιόνι σου':'πιόνι του υπολογιστή'}"></button>`:'').join('');
   E.tStart.innerHTML=tray(S.me,'me',0)+tray(S.cp,'cp',0);E.tHome.innerHTML=tray(S.me,'me',29)+tray(S.cp,'cp',29);
 }
 function setStats(v){if(!v){['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–');return}E.sMean.textContent=Math.round(v[0]);E.sSil.textContent=pct(v[1]);E.sGold.textContent=pct(v[2])}
@@ -192,49 +192,49 @@ function render(){
   E.sc.firstChild.nodeValue=S.score;E.barI.style.width=Math.max(0,Math.min(100,S.score/250*100))+'%';E.mv.textContent=S.moves;
   sugg=null;let hintJ=null,inp='',picks='';
   const h=net?HI[effMode()]:0;
-  if(S.phase==='start'){E.turn.textContent='Who starts?';inp=`<div class="acts"><button class="btn pri" data-start="me">I start</button><button class="btn" data-start="cp">Computer starts</button>${S.mode==='sim'?'<button class="btn" data-start="rnd">Random</button>':''}</div>`;
-    E.sug.textContent='First choose who starts.';E.why.textContent='In the game, the lower first throw starts.';setStats(null)}
-  else if(S.phase==='over'){E.turn.textContent='';E.sug.textContent=S.res==='win'?`You won: ${Math.max(0,S.score)} points · ${S.score>=220?'Gold trophy':S.score>=150?'Silver trophy':'Bronze bundle'}`:'You lost, no reward.';E.why.textContent='Use the button above for a new game.';setStats(null)}
+  if(S.phase==='start'){E.turn.textContent='Ποιος ξεκινά;';inp=`<div class="acts"><button class="btn pri" data-start="me">Ξεκινάω εγώ</button><button class="btn" data-start="cp">Ξεκινά ο υπολογιστής</button>${S.mode==='sim'?'<button class="btn" data-start="rnd">Τυχαία</button>':''}</div>`;
+    E.sug.textContent='Πρώτα διάλεξε ποιος ξεκινά.';E.why.textContent='Στο παιχνίδι ξεκινά όποιος φέρει το μικρότερο στην πρώτη ρίψη.';setStats(null)}
+  else if(S.phase==='over'){E.turn.textContent='';E.sug.textContent=S.res==='win'?`Κέρδισες: ${Math.max(0,S.score)} πόντοι · ${S.score>=220?'Χρυσό τρόπαιο':S.score>=150?'Ασημένιο τρόπαιο':'Χάλκινο πουγκί'}`:'Έχασες, χωρίς έπαθλο.';E.why.textContent='Για νέο παιχνίδι χρησιμοποίησε το κουμπί επάνω.';setStats(null)}
   else if((S.phase==='me'||S.phase==='meex')&&S.o==null){
-    E.turn.textContent=S.phase==='meex'?'Your extra throw (after Yut/Mo, free)':'Your throw';
+    E.turn.textContent=S.phase==='meex'?'Η έξτρα ρίψη σου (μετά από Yut/Mo, δωρεάν)':'Η ρίψη σου';
     if(net){const T=pickTable();const b=T.reduce((a,c)=>c.v[h]>a.v[h]?c:a);sugg={kind:'pick',k:b.k};if(pickSel==null)pickSel=b.k;
-      E.sug.innerHTML=`Pick <b style="color:var(--gold2)">${ONAME[b.k]}</b> in the menu and throw`;E.why.textContent=S.phase==='meex'?'Your pick matters more on the extra throw.':'The result you pick becomes more likely.';setStats(b.v);
-      picks='<table class="picks"><tr><th>Menu pick</th><th class="n">avg. points</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${r.v[0].toFixed(1)}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
-    inp=S.mode==='sim'?`<div class="acts"><button class="btn pri" data-throw>Throw (${ONAME[pickSel??1]} picked)</button></div><p class="why" style="margin-top:6px">Click another option in the table to try it.</p>`:
-      `<div class="picker"><span class="lbl">Result:</span>${ONAME.map((n,o)=>`<button class="pk alt" data-o="${o}">${n}</button>`).join('')}</div>`}
+      E.sug.innerHTML=`Διάλεξε <b style="color:var(--gold2)">${ONAME[b.k]}</b> στο μενού και ρίξε`;E.why.textContent=S.phase==='meex'?'Στην έξτρα ρίψη η επιλογή σου μετράει περισσότερο.':'Το αποτέλεσμα που διαλέγεις γίνεται πιο πιθανό.';setStats(b.v);
+      picks='<table class="picks"><tr><th>Επιλογή μενού</th><th class="n">μ.ό. πόντων</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${r.v[0].toFixed(1)}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
+    inp=S.mode==='sim'?`<div class="acts"><button class="btn pri" data-throw>Ρίξε (${ONAME[pickSel??1]} επιλεγμένο)</button></div><p class="why" style="margin-top:6px">Κάνε κλικ σε άλλη επιλογή του πίνακα για να τη δοκιμάσεις.</p>`:
+      `<div class="picker"><span class="lbl">Αποτέλεσμα:</span>${ONAME.map((n,o)=>`<button class="pk alt" data-o="${o}">${n}</button>`).join('')}</div>`}
   else if(S.phase==='me'||S.phase==='meex'){
-    E.turn.textContent=`Rolled: ${ONAME[S.o]} · which piece will you move?`;
+    E.turn.textContent=`Ήρθε: ${ONAME[S.o]} · ποιο πιόνι κινείς;`;
     const ch=pieceChoices();
-    if(!ch.length){E.sug.textContent='No piece can move, the throw is wasted.';E.why.textContent='';inp='<div class="acts"><button class="btn pri" data-pass>Continue</button></div>';sugg={kind:'pass'};setStats(null)}
+    if(!ch.length){E.sug.textContent='Κανένα πιόνι δεν μπορεί να κινηθεί, η ρίψη χάνεται.';E.why.textContent='';inp='<div class="acts"><button class="btn pri" data-pass>Συνέχεια</button></div>';sugg={kind:'pass'};setStats(null)}
     else{const b=ch.reduce((a,c)=>c.v[h]>a.v[h]?c:a);hintJ=b.j;sugg={kind:'piece',j:b.j};
-      const p=S.me[b.j];E.sug.innerHTML=`<b style="color:var(--gold2)">${pname(b.j)}</b> with ${ONAME[S.o]} play`;
-      E.why.textContent=(b.r.caps?'It captures the computer’s piece. ':'')+(b.r.homes?'It reaches home. ':'')+(ch.length>1?'Click the glowing piece or press “Apply suggestion”.':'Only one option.');setStats(b.v);
-      picks=ch.length>1?'<table><tr><th>Option</th><th class="n">avg. points</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (captures)':''}${c.r.homes?' (reaches home)':''}</td><td class="n">${c.v[0].toFixed(1)}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
+      const p=S.me[b.j];E.sug.innerHTML=`<b style="color:var(--gold2)">${pname(b.j)}</b> με ${ONAME[S.o]} παίξε`;
+      E.why.textContent=(b.r.caps?'Πιάνει το πιόνι του υπολογιστή. ':'')+(b.r.homes?'Φτάνει στο τέρμα. ':'')+(ch.length>1?'Κάνε κλικ στο πιόνι που λάμπει ή πάτα «Εφαρμογή πρότασης».':'Υπάρχει μόνο μία επιλογή.');setStats(b.v);
+      picks=ch.length>1?'<table><tr><th>Επιλογή</th><th class="n">μ.ό. πόντων</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (πιάνει)':''}${c.r.homes?' (φτάνει στο τέρμα)':''}</td><td class="n">${c.v[0].toFixed(1)}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
   }
-  else if(S.phase==='cp'){E.turn.textContent='Computer’s throw';setStats(null);
-    E.sug.textContent=S.last?S.last:'Wait for the computer to throw.';E.why.textContent='';
-    inp=(S.mode==='sim'?'<div class="acts"><button class="btn pri" data-cthrow>Let the computer throw</button></div>':`<div class="picker"><span class="lbl">The computer threw:</span>${ONAME.map((n,o)=>`<button class="pk alt" data-co="${o}">${n}</button>`).join('')}</div>`)}
-  if(S.lastAlt&&S.phase!=='start'&&S.mode==='real')inp+=`<div class="acts"><button class="btn sm" data-alt>Computer moved the other piece</button></div>`;
+  else if(S.phase==='cp'){E.turn.textContent='Ρίψη υπολογιστή';setStats(null);
+    E.sug.textContent=S.last?S.last:'Περίμενε να ρίξει ο υπολογιστής.';E.why.textContent='';
+    inp=(S.mode==='sim'?'<div class="acts"><button class="btn pri" data-cthrow>Άσε τον υπολογιστή να ρίξει</button></div>':`<div class="picker"><span class="lbl">Ο υπολογιστής έφερε:</span>${ONAME.map((n,o)=>`<button class="pk alt" data-co="${o}">${n}</button>`).join('')}</div>`)}
+  if(S.lastAlt&&S.phase!=='start'&&S.mode==='real')inp+=`<div class="acts"><button class="btn sm" data-alt>Ο υπολογιστής κίνησε το άλλο πιόνι</button></div>`;
   E.inp.innerHTML=inp;E.picks.innerHTML=picks;drawBoard(hintJ);
   E.bApply.disabled=!sugg||S.mode==='real'&&sugg.kind==='pick';E.bUndo.disabled=!hist.length;
-  E.log.innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>No moves yet.</li>';E.log.scrollTop=1e9;
+  E.log.innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Δεν υπάρχουν κινήσεις ακόμα.</li>';E.log.scrollTop=1e9;
 }
-function endCheck(){if(S.me[0]===29&&S.me[1]===29){S.phase='over';S.res='win';log(`You won! ${Math.max(0,S.score)} points`)}else if(S.cp[0]===29&&S.cp[1]===29){S.phase='over';S.res='lose';log('The computer finished first, you lost')}}
-function meThrow(o){snap();S.lastAlt=null;if(S.phase==='me'){S.score-=10;S.moves--}S.o=o;log(`You: ${ONAME[o]}${S.phase==='meex'?' (extra throw)':''}`);
-  if(!pieceChoices().length){log('  no piece to move');afterMe()}else if(pieceChoices().length===1)playPiece(pieceChoices()[0].j,true);render()}
+function endCheck(){if(S.me[0]===29&&S.me[1]===29){S.phase='over';S.res='win';log(`Κέρδισες! ${Math.max(0,S.score)} πόντοι`)}else if(S.cp[0]===29&&S.cp[1]===29){S.phase='over';S.res='lose';log('Ο υπολογιστής τελείωσε πρώτος, έχασες')}}
+function meThrow(o){snap();S.lastAlt=null;if(S.phase==='me'){S.score-=10;S.moves--}S.o=o;log(`Εσύ: ${ONAME[o]}${S.phase==='meex'?' (έξτρα ρίψη)':''}`);
+  if(!pieceChoices().length){log('  κανένα πιόνι για κίνηση');afterMe()}else if(pieceChoices().length===1)playPiece(pieceChoices()[0].j,true);render()}
 function playPiece(j,noSnap){if(!noSnap)snap();const r=apply(S.me,S.cp,j,S.o);if(!r)return;S.score+=10*r.caps+10*r.homes;
-  log(`  ${pname(j)} played${r.homes?` · reached home (+${10*r.homes})`:''}${r.caps?` · ${r.caps} piece captured (+${10*r.caps})`:''}`);S.me=r.me;S.cp=r.cp;afterMe();render()}
+  log(`  ${pname(j)} παίχτηκε${r.homes?` · έφτασε στο τέρμα (+${10*r.homes})`:''}${r.caps?` · ${r.caps} έπιασες πιόνι (+${10*r.caps})`:''}`);S.me=r.me;S.cp=r.cp;afterMe();render()}
 function afterMe(){const o=S.o;S.o=null;pickSel=null;endCheck();if(S.phase==='over')return;S.phase=(o===3||o===4)?'meex':'cp';S.last=null}
-function cpThrow(o){snap();const b=compMove(S.cp,S.me,o);let t=`Computer: ${ONAME[o]}`;S.lastAlt=null;
-  if(b){S.lastAlt={o,j:b.j,before:{cp:S.cp.slice(),me:S.me.slice(),score:S.score}};S.cp=b.cp;S.me=b.me;S.score-=10*b.caps+10*b.homes;t+=` → ${S.lastAlt.before.cp[b.j]===0?'brought in a new piece':'moved its piece on the board'}${b.homes?` · reached home (−${10*b.homes})`:''}${b.caps?` · captured your piece (−${10*b.caps})`:''}`}else t+=' (no piece to move)';
+function cpThrow(o){snap();const b=compMove(S.cp,S.me,o);let t=`Υπολογιστής: ${ONAME[o]}`;S.lastAlt=null;
+  if(b){S.lastAlt={o,j:b.j,before:{cp:S.cp.slice(),me:S.me.slice(),score:S.score}};S.cp=b.cp;S.me=b.me;S.score-=10*b.caps+10*b.homes;t+=` → ${S.lastAlt.before.cp[b.j]===0?'έβαλε νέο πιόνι':'κίνησε το πιόνι του στο ταμπλό'}${b.homes?` · έφτασε στο τέρμα (−${10*b.homes})`:''}${b.caps?` · έπιασε το πιόνι σου (−${10*b.caps})`:''}`}else t+=' (κανένα πιόνι για κίνηση)';
   log(t);S.last=t;endCheck();if(S.phase!=='over')S.phase=(o===3||o===4)?'cp':'me';
-  if(S.phase==='me'&&S.moves<=0){S.phase='over';S.res='lose';log('You ran out of throws, you lost')}render()}
-function cpAlt(){const a=S.lastAlt;if(!a)return;const r=compAlt(a.before.cp,a.before.me,a.o,a.j);if(!r){alert('The computer has no other piece it could move.');return}
-  snap();S.cp=r.cp;S.me=r.me;S.score=a.before.score-10*r.caps-10*r.homes;S.log.push('  correction: the computer moved the other piece');S.lastAlt=null;
+  if(S.phase==='me'&&S.moves<=0){S.phase='over';S.res='lose';log('Σου τελείωσαν οι ρίψεις, έχασες')}render()}
+function cpAlt(){const a=S.lastAlt;if(!a)return;const r=compAlt(a.before.cp,a.before.me,a.o,a.j);if(!r){alert('Ο υπολογιστής δεν έχει άλλο πιόνι να κινήσει.');return}
+  snap();S.cp=r.cp;S.me=r.me;S.score=a.before.score-10*r.caps-10*r.homes;S.log.push('  διόρθωση: ο υπολογιστής κίνησε το άλλο πιόνι');S.lastAlt=null;
   if(S.phase==='over'&&S.res==='lose'&&!(S.cp[0]===29&&S.cp[1]===29)){S.phase=(a.o===3||a.o===4)?'cp':'me';S.res=null}endCheck();render()}
 function sample(P){let r=Math.random();for(let o=0;o<6;o++){r-=P[o];if(r<0)return o}return 5}
 E.inp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.start){snap();S.phase=d.start==='rnd'?(Math.random()<.5?'me':'cp'):d.start;log(S.phase==='me'?'You start':'Computer starts');render()}
+  if(d.start){snap();S.phase=d.start==='rnd'?(Math.random()<.5?'me':'cp'):d.start;log(S.phase==='me'?'Ξεκινάς εσύ':'Ξεκινά ο υπολογιστής');render()}
   else if(d.o!=null)meThrow(+d.o);
   else if('throw' in d){const k=pickSel??1;meThrow(sample((S.phase==='me'?PP:PPX)[k]))}
   else if('pass' in d){snap();afterMe();render()}
@@ -252,7 +252,7 @@ $('newG').onclick=()=>{snap();S=fresh(S.mode);pickSel=null;render()};
 function setMode(m){if(S.mode===m)return;snap();S=fresh(m);pickSel=null;$('mSim').setAttribute('aria-pressed',m==='sim');$('mReal').setAttribute('aria-pressed',m==='real');render()}
 $('mSim').onclick=()=>setMode('sim');$('mReal').onclick=()=>setMode('real');
 pipSetup($('bPip'),$('app'),E.why,{width:460,height:760});
-modelUI('yut',NIN,E.model,n=>{net=n;render()}).then(n=>{net=n;render()}).catch(e=>{E.sug.textContent='Could not load model: '+e.message});
+modelUI('yut',NIN,E.model,n=>{net=n;render()}).then(n=>{net=n;render()}).catch(e=>{E.sug.textContent='Δεν ήταν δυνατή η φόρτωση του μοντέλου: '+e.message});
 render();
 </script>
 </body>
