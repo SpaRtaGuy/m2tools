@@ -125,7 +125,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:500}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tr.top td{color:var(--gold2);font-weight:600}
+tr.best td{color:var(--gold2);font-weight:600}
 .chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 5px;border-radius:5px;background:var(--card);font:700 13px Inter;margin-right:3px}
 .chip.c0{color:var(--k)}.chip.c1{color:var(--m)}.chip.c2{color:var(--s)}
 </style>
@@ -406,7 +406,7 @@ function done(cs,key,my,partial){
   const P=x=>x===undefined?(partial?'…':'–'):fmtP(x);
   $('sMean').textContent=Math.round(best.mean);$('sGold').textContent=P(best.g);$('sSil').textContent=P(best.s);
   if(best.s!==undefined){$('pG').textContent=fmtP(best.g);$('pS').textContent=fmtP(Math.max(0,best.s-best.g));$('pB').textContent=fmtP(1-best.s)}
-  $('alt').innerHTML=cs.slice(0,6).map(c=>`<tr class="${c===best?'top':''}"><td>${c.kind==='play'?c.t.ids.map(chip).join('')+' oyna':chip(c.id)+' at'}</td><td class="n">${Math.round(c.mean)}</td><td class="n">${P(c.g)}</td><td class="n">${P(c.s)}</td></tr>`).join('');
+  $('alt').innerHTML=cs.slice(0,6).map(c=>`<tr class="${c===best?'best':''}"><td>${c.kind==='play'?c.t.ids.map(chip).join('')+' oyna':chip(c.id)+' at'}</td><td class="n">${Math.round(c.mean)}</td><td class="n">${P(c.g)}</td><td class="n">${P(c.s)}</td></tr>`).join('');
   $('bApply').disabled=false;pipRender();
   const ids=best.kind==='play'?best.t.ids:[best.id];
   document.querySelectorAll('#hand .card').forEach(e=>e.classList.toggle('hint',ids.includes(+e.dataset.id)));
