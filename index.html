@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M2 Tools – Metin2 Etkinlik Araçları ve Yapay Zeka Asistanları</title>
+<meta name="description" content="Metin2 etkinlikleri için ücretsiz araçlar. Okey, Kralı Yakala, Yut Nori ve Kahin Yarışması için yapay zeka asistanları: sıradaki en iyi hamle, gümüş ve altın sandık şansı.">
+<link rel="canonical" href="https://m2tools.net/">
+<meta property="og:title" content="M2 Tools – Metin2 Etkinlik Araçları"><meta property="og:description" content="Okey, Kralı Yakala, Yut Nori ve Kahin için yapay zeka asistanları: sıradaki en iyi hamle ve sandık şansı."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/"><meta property="og:locale" content="tr_TR">
+<meta name="theme-color" content="#0b211e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%225%22 y=%222%22 width=%2222%22 height=%2228%22 rx=%224%22 fill=%22%23f7efdc%22 stroke=%22%23d9ab4a%22 stroke-width=%222%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23cf3b33%22 font-family=%22Georgia%22%3E8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: oyuncudan oyuncuya, kısa ve net. IDEA: etkinlik penceresi gibi yeşim keçe masa, altın çerçeve.
+   PICTURE: masada açılmış 5 kart, önerilen üçlü altınla parlıyor. COLOUR/TYPE: koyu yeşim, altın, fildişi; Cinzel + Inter.
+   LAYOUT: başlık ve kart masası, altında araç kartları, sonra rakamlar ve SSS. */
+:root{color-scheme:dark;--bg:#0b211e;--felt:#11332d;--felt2:#174039;--wood:#2c1c12;--gold:#d9ab4a;--gold2:#f3d58a;--ink:#efe6d2;--mute:#9fb4aa;--line:#2a5249;--card:#f7efdc;--k:#cf3b33;--m:#2f6fd0;--s:#d4a412}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#14403a 0%,var(--bg) 62%);background-color:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--gold2)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.m2nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(4vw,14px);background:#071815;border-bottom:1px solid var(--line);font:500 14px Inter,system-ui,sans-serif}
+.m2nav a{color:var(--mute);text-decoration:none;padding:6px 2px}.m2nav a:hover,.m2nav a[aria-current]{color:var(--gold2)}
+.m2nav .brand{font:700 18px Cinzel,Georgia,serif;color:var(--gold2);margin-right:auto}
+</style>
+</head>
+<body>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/" aria-current="page">M2 Tools</a><a href="/okey/">Okey</a><a href="/okey/ekran/">Okey (ekran)</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a></nav>
+<style>.strip{background:#d9ab4a1a;border-bottom:1px solid #d9ab4a44;padding:9px max(4vw,14px);font-size:14px;text-align:center}.strip a{color:#f3d58a;font-weight:600}</style>
+<div class="strip"><b>Yeni:</b> Kralı Yakala, Yut Nori ve Kahin asistanları açıldı. <a href="/duyurular/">Duyurular →</a></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,5vw,52px);color:var(--gold2)}
+.hero p{color:var(--mute);font-size:17px;max-width:52ch;margin:16px 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border-radius:11px;border:1px solid var(--gold);color:var(--ink);text-decoration:none;font-weight:600;background:#0004}
+.btn.pri{background:linear-gradient(#e8bf62,#c99630);color:#22160b;border-color:#f0d08a}
+.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.table{position:relative;background:linear-gradient(var(--felt2),var(--felt));border:2px solid #6b4a23;box-shadow:0 0 0 5px var(--wood),0 24px 50px #0009;border-radius:20px;padding:clamp(18px,3vw,30px)}
+.hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,12px)}
+.c{position:relative;aspect-ratio:2/3;border-radius:10px;display:grid;place-items:center;box-shadow:0 8px 16px #0008,inset 0 -3px #0002;font:700 clamp(30px,5vw,50px)/1 Cinzel,serif;color:#1b1410}
+.c.k{background:linear-gradient(160deg,#e2564d,#b72d26)}.c.m{background:linear-gradient(160deg,#4c8ae6,#2559ad)}.c.s{background:linear-gradient(160deg,#f1cb3c,#c99a10)}
+.c.hi{transform:translateY(-10px);box-shadow:0 0 0 3px var(--gold2),0 0 26px 5px #f3d58a88}
+.c.hi::after{content:"";position:absolute;inset:-7px;border-radius:14px;border:2px solid var(--gold2);animation:p 1.5s infinite}
+@keyframes p{50%{opacity:.15}}
+.say{margin-top:22px;background:#0006;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.say b{display:block;font-size:18px;color:var(--gold2)}.say span{color:var(--mute);font-size:14px}
+.demo{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Metin2 etkinliklerinde ne oynayacağını sana söyleyen araçlar</h1>
+    <p>Diğer sitelerde kartları not alırsın; burada yapay zeka sıradaki en iyi hamleyi söyler. Okey kart oyunu için 49 milyon oyunla eğitildi, gümüş ve altın sandık şansını canlı hesaplar.</p>
+    <div class="cta"><a class="btn pri" href="/okey/">Okey asistanını aç</a><a class="btn" href="/okey/ekran/">Ekrandan okusun</a></div>
+  </div>
+  <div class="table" aria-label="Örnek öneri: Mavi 5, Mavi 6, Mavi 7 oyna">
+    <div class="hand">
+      <div class="c m hi">5</div><div class="c k">1</div><div class="c m hi">6</div><div class="c s">8</div><div class="c m hi">7</div>
+    </div>
+    <div class="say"><b>M5 · M6 · M7 oyna, +90</b><span>Beklenen final 341 · gümüş şansı %88 · altın %21</span></div>
+    <div class="demo">Örnek öneri ekranı</div>
+  </div>
+</div></header>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tool{background:linear-gradient(var(--felt2),var(--felt));border:1px solid #6b4a23;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.tool h3{font-size:22px;color:var(--gold2)}
+.tool p{margin:0;color:var(--mute);flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:#d9ab4a22;color:var(--gold2);border:1px solid #d9ab4a55}
+.tool.soon{opacity:.75;border-style:dashed}
+h2{font-size:clamp(26px,3.4vw,34px);color:var(--gold2);margin-bottom:18px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Araçlar</h2>
+  <div class="tools">
+    <article class="tool"><span class="tag">Okey kart oyunu</span><h3>Okey asistanı</h3><p>Elindeki 5 kartı gir; yapay zeka hangi üçlüyü oynayacağını ya da hangi kartı atacağını söyler. Kalan kombinasyonlar, kart takibi ve "gümüş artık imkansız" uyarısı dahil.</p><a class="btn pri" href="/okey/">Aç</a></article>
+    <article class="tool"><span class="tag">Okey kart oyunu</span><h3>Ekrandan okuyan asistan</h3><p>Kart girmeye gerek yok. Oyun penceresini paylaşırsın, kartları kendisi tanır; öneri oyunun üstünde duran küçük bir pencerede görünür. Güncel bir masaüstü tarayıcı gerekir: Chrome, Edge, Opera, Brave ya da Firefox 151+.</p><a class="btn" href="/okey/ekran/">Aç</a></article>
+    <article class="tool"><span class="tag">Kralı Yakala</span><h3>Kralı Yakala asistanı</h3><p>5x5 tahtada hangi kartı açacağını söyler; 5 tuzağı riskini, sıra bonusunu ve gümüş/altın Kral Ganimeti şansını birlikte hesaplar.</p><a class="btn" href="/kral/">Aç</a></article>
+    <article class="tool"><span class="tag">Yut Nori</span><h3>Yut Nori asistanı</h3><p>Atmadan önce menüden ne seçeceğini, atıştan sonra hangi taşı oynayacağını söyler. Bilgisayarın hamlesini tahmin eder, kupa şansını gösterir.</p><a class="btn" href="/yut/">Aç</a></article>
+    <article class="tool"><span class="tag">Kahin Yarışması</span><h3>Kahin kart takibi</h3><p>Rakibin elinde hangi tarot kartlarının kaldığını ve bu turda her kartının kazanma şansını kesin olarak hesaplar.</p><a class="btn" href="/kahin/">Aç</a></article>
+  </div>
+</div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.num{border-top:2px solid var(--gold);padding-top:12px}
+.num b{display:block;font:700 clamp(32px,4vw,44px)/1.1 Cinzel,serif;color:var(--ink);white-space:nowrap}
+.num span{color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Rakamlarla Okey asistanı</h2>
+  <div class="nums">
+    <div class="num"><b>49 milyon</b><span>kendi kendine oynanmış eğitim oyunu</span></div>
+    <div class="num"><b>~%75</b><span>oyunların en az gümüş sandıkla bitme oranı</span></div>
+    <div class="num"><b>~%10</b><span>oyunların altın sandıkla (400+) bitme oranı</span></div>
+    <div class="num"><b>~328</b><span>ortalama oyun sonu puanı</span></div>
+  </div>
+  <p class="note">7.500 test oyununun simülasyon sonuçları. Kartların geliş sırası şansa bağlı olduğu için kısa serilerde sonuçların değişmesi normaldir.</p>
+</div></section>
+
+<style>
+.notify{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;background:linear-gradient(var(--felt2),var(--felt));border:1px solid #6b4a23;border-radius:18px;padding:clamp(18px,3vw,30px)}
+@media(max-width:760px){.notify{grid-template-columns:minmax(0,1fr)}}
+.notify h2{margin-bottom:8px}.notify p{color:var(--mute);margin:0}
+.nf{display:flex;flex-wrap:wrap;gap:10px}.nf input[type=email]{flex:1 1 220px;font:inherit;font-size:16px;color:var(--ink);background:#0008;border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+.nf .chk{flex-basis:100%;display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--mute)}.nf .chk input{width:20px;height:20px;margin-top:1px;flex:none}
+.nf button{min-height:46px;padding:10px 20px;border-radius:11px;border:1px solid #f0d08a;background:linear-gradient(#e8bf62,#c99630);color:#22160b;font:600 16px Inter,sans-serif;cursor:pointer}
+.nf input:focus-visible,.nf button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+</style>
+<section class="band" id="haber-ver" style="padding-top:0"><div class="wrap">
+  <div class="notify">
+    <div><h2>Yeni araç çıkınca haber al</h2><p>Yeni bir etkinlik aracı yayınladığımızda tek bir e-posta gönderelim. Başka bir şey göndermeyiz; istediğin zaman listeden çıkabilirsin.</p></div>
+    <form class="nf" name="haber-ver" method="POST" action="https://formsubmit.co/iletisim@m2tools.net">
+  <input type="hidden" name="_next" value="https://m2tools.net/haber-ver/tesekkurler/"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_subject" value="M2 Tools haber ver kaydı">
+      <p class="hp"><label>Bunu doldurma: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+      <label class="hp" for="nfmail">E-posta</label>
+      <input id="nfmail" type="email" name="email" required placeholder="e-posta adresin" autocomplete="email" maxlength="120">
+      <button type="submit">Haber ver</button>
+      <label class="chk"><input type="checkbox" name="onay" value="evet" required> Yeni araç duyuruları için e-posta adresimin saklanmasını kabul ediyorum. <a href="/gizlilik/">Gizlilik</a></label>
+    </form>
+  </div>
+</div></section>
+
+<style>
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;min-height:28px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";display:inline-block;width:22px;color:var(--gold)}
+.faq details[open] summary::before{content:"–"}
+.faq p{color:var(--mute);margin:8px 0 0 22px}
+.m2foot{max-width:1180px;margin:0 auto;padding:24px max(4vw,14px) 36px;color:var(--mute);font-size:13px;text-align:center}
+.m2links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:10px}.m2links a{text-decoration:none}
+.m2foot a{color:var(--gold)}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap faq">
+  <h2>Sık sorulanlar</h2>
+  <details><summary>Ücretli mi, üye olmak gerekiyor mu?</summary><p>Hayır. Araçlar ücretsiz ve üyelik istemez. Her şey tarayıcında çalışır.</p></details>
+  <details><summary>Yapay zeka nasıl karar veriyor?</summary><p>Model, Okey'i kendi kendine 49 milyon kez oynayarak hangi durumun kaç puan getirdiğini öğrendi. Her hamlede desteden gelebilecek kartları tek tek düşünür ve ardından yapılacak en iyi hamleyle birlikte değerlendirir. Destenin sırasını bilmez; yalnızca hangi kartların hâlâ destede olduğunu bilir.</p></details>
+  <details><summary>Elimde kombinasyon varken neden başka kart attırıyor?</summary><p>Çoğu zaman bilinçli bir tercih: kombinasyon elinde kalır ve sonra oynanabilir, tek kart atınca yerine yeni kart gelir ve daha iyi bir diziliş kurma şansı artar. Asistan böyle durumlarda iki seçeneğin beklenen puanını yazar. Altın imkansız hale gelince "Akıllı" mod gümüşü garantileyen hamleyi oynatır.</p></details>
+  <details><summary>Ekrandan okuma güvenli mi?</summary><p>Sayfa yalnızca paylaştığın pencerenin görüntüsünü okur; oyuna tıklamaz, tuş basmaz ve görüntü bilgisayarından çıkmaz. Yine de üçüncü parti araçların kullanımı oyunun kurallarına göre değerlendirilebilir; kullanım kendi sorumluluğundadır. İstersen kartları elle girdiğin sürümü kullanabilirsin.</p></details>
+  <details><summary>Yeni araç isteyebilir miyim?</summary><p>Evet. <a href="/iletisim/">İletişim</a> sayfasından hangi etkinlik için araç istediğini yaz; sıradaki aracı seçerken en çok istenenlere bakıyoruz.</p></details>
+  <details><summary>Gameforge ile bir bağlantınız var mı?</summary><p>Hayır. M2 Tools bağımsız, gayriresmî bir oyuncu projesidir.</p></details>
+</div></section>
+
+<footer class="m2foot"><div class="m2links"><a href="/okey/">Okey asistanı</a><a href="/okey/ekran/">Ekrandan oku</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik</a></div>M2 Tools, Metin2 oyuncuları için bağımsız, ücretsiz araçlar sunar. Gameforge ve Metin2 ile bağlantılı değildir; resmi bir araç değildir. Metin2, Gameforge 4D GmbH'nin ticari markasıdır.<br>Araçlardaki hesaplamalar tarayıcında yapılır; oyun verilerin sunucuya gönderilmez.</footer>
+</body>
+</html>
