@@ -63,7 +63,7 @@ document.getElementById('year').innerHTML=AY.map((a,i)=>`<div class="mo${EVS.som
 const next=e=>{const d=e.m.map(m=>(m-cm+12)%12);return Math.min(...d)};
 document.getElementById('list').innerHTML=EVS.slice().sort((a,b)=>next(a)-next(b)).map(e=>{const n=next(e);
   const durum=n===0?'<span class="badge">this month</span>':`<span style="color:var(--mute);font-size:13px"> · in about ${n} months</span>`;
-  return `<div class="ev"><div><h3>${e.ad}${durum}</h3><p>Genelde: <b>${e.m.map(m=>AY[m]).join('–')}</b> · last seen: ${e.son}</p><p>${e.not}</p></div><a class="btn" href="${e.url}" style="text-decoration:none;text-align:center">${e.btn}</a></div>`}).join('');
+  return `<div class="ev"><div><h3>${e.ad}${durum}</h3><p>Usually: <b>${e.m.map(m=>AY[m]).join('–')}</b> · last seen: ${e.son}</p><p>${e.not}</p></div><a class="btn" href="${e.url}" style="text-decoration:none;text-align:center">${e.btn}</a></div>`}).join('');
 </script>
 </body>
 </html>

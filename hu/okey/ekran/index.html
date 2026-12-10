@@ -342,7 +342,7 @@ function showLabel(k,isForced){
   const lc=$('lc'),lx=lc.getContext('2d');lx.imageSmoothingEnabled=false;lx.clearRect(0,0,48,64);
   if(r.box)lx.drawImage(fc,r.box[0],r.box[1],r.box[2],r.box[3],0,0,48,64);
   $('lTitle').textContent=isForced?`${slots()[k].name}: válaszd ki a helyes számot`:`Ezt a lapot nem ismertem fel (${slots()[k].name})`;
-  $('lSub').textContent=`Renk: ${CN[r.c]}. ${r.d&&!isForced?`A tippem ${r.d}. `:''}Válaszd ki a számot, többet nem kérdezem.`;
+  $('lSub').textContent=`Szín: ${CN[r.c]}. ${r.d&&!isForced?`A tippem ${r.d}. `:''}Válaszd ki a számot, többet nem kérdezem.`;
   $('lNums').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" class="${n===r.d?'g':''}">${n}</button>`).join('')+(isForced?'<button data-n="0" style="width:auto;padding:0 10px;font:600 14px Inter">Mégse</button>':'');pipUpdate()}
 function hideLabel(){const l=$('lbl');if(!l.classList.contains('on'))return;l.classList.remove('on');l.dataset.k='';pipUpdate()}
 $('lNums').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,k=+$('lbl').dataset.k;
