@@ -12,11 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: oyun masası başında fısıldayan usta oyuncu; sakin, net, kısa.
-   IDEA: Metin2 etkinlik penceresi gibi lake ahşap çerçeveli yeşim keçe masa.
-   PICTURE: eldeki 5 kart + önerilen hamlenin altın ışıltısı, en üstte.
-   COLOUR and TYPE: koyu yeşim zemin, altın vurgu, fildişi kart; Cinzel başlık + Inter.
-   LAYOUT: sol masa ve öneri, sağ kart takibi ve kombinasyonlar; 900px altında tek sütun. */
 :root{color-scheme:dark;--bg:#0b211e;--felt:#11332d;--felt2:#174039;--wood:#2c1c12;--gold:#d9ab4a;--gold2:#f3d58a;--ink:#efe6d2;--mute:#9fb4aa;--line:#2a5249;--card:#f7efdc;--k:#cf3b33;--m:#2f6fd0;--s:#d4a412}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(120% 80% at 50% 0%,#14403a 0%,var(--bg) 60%);background-color:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
@@ -26,6 +21,8 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="tr" href="https://m2tools.net/okey/"><link rel="alternate" hreflang="en" href="https://m2tools.net/en/okey/"><link rel="alternate" hreflang="de" href="https://m2tools.net/de/okey/"><link rel="alternate" hreflang="pl" href="https://m2tools.net/pl/okey/"><link rel="alternate" hreflang="ro" href="https://m2tools.net/ro/okey/"><link rel="alternate" hreflang="es" href="https://m2tools.net/es/okey/"><link rel="alternate" hreflang="it" href="https://m2tools.net/it/okey/"><link rel="alternate" hreflang="pt" href="https://m2tools.net/pt/okey/"><link rel="alternate" hreflang="cs" href="https://m2tools.net/cs/okey/"><link rel="alternate" hreflang="hu" href="https://m2tools.net/hu/okey/"><link rel="alternate" hreflang="el" href="https://m2tools.net/el/okey/"><link rel="alternate" hreflang="x-default" href="https://m2tools.net/en/okey/">
 </head>
 <body>
 <style>
@@ -35,7 +32,7 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .m2foot{max-width:1240px;margin:0 auto;padding:24px max(4vw,14px) 36px;color:#9fb4aa;font:13px/1.6 Inter,system-ui,sans-serif;text-align:center}
 .m2links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:10px}.m2links a{text-decoration:none}
 .m2foot a{color:#d9ab4a}
-</style><nav class="m2nav" aria-label="Site"><a class="brand" href="/">M2 Tools</a><a href="/okey/" aria-current="page">Okey</a><a href="/okey/ekran/">Okey (ekran)</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a></nav>
+</style><nav class="m2nav" aria-label="Site"><a class="brand" href="/">M2 Tools</a><a href="/okey/" aria-current="page">Okey</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/sandik/">Sandık</a><a href="/takvim/">Takvim</a><a href="/iletisim/">İletişim</a></nav>
 
 <style>
 .top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:0 auto;padding-bottom:8px}
@@ -58,6 +55,7 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
     <div class="seg" role="group" aria-label="Mod">
       <button id="mSim" aria-pressed="true">Simülasyon</button>
       <button id="mReal" aria-pressed="false">Gerçek oyun</button>
+      <button id="mDay" aria-pressed="false">Günün eli</button>
     </div>
     <button class="btn" id="bPip">Üstte duran pencere</button>
     <button class="btn" id="newG">Yeni oyun</button>
@@ -134,6 +132,7 @@ tr.top td{color:var(--gold2);font-weight:600}
     <h2>Yapay zekanın önerisi</h2>
     <div class="sug" id="sug">Hesaplanıyor…</div>
     <p class="why" id="why"></p>
+    <div id="dailyBox" hidden style="background:#0005;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;margin:0 0 14px"></div>
     <div class="prog"><i id="prog"></i></div>
     <div class="stats">
       <div class="stat"><b id="sMean">–</b><span>beklenen final puanı</span></div>
@@ -234,7 +233,7 @@ tr.top td{color:var(--gold2);font-weight:600}
   </div>
   <p style="margin-top:16px">Yapay zeka nasıl karar veriyor: Yüz binlerce oyunu kendi kendine oynayarak eğitilmiş bir değer modeli kullanır. Her olası hamle için desteden gelebilecek kartları tek tek düşünür ve ardından yapılacak en iyi hamleyle birlikte değerlendirir. Destedeki kartların sırasını bilmez, sadece hangi kartların hâlâ içeride olduğunu bilir. Altın ve gümüş şansları, en iyi dört hamle için oyunun sonuna kadar yapılan simülasyonlarla hesaplanır.</p>
 </section>
-<footer class="m2foot"><div class="m2links"><a href="/okey/">Okey asistanı</a><a href="/okey/ekran/">Ekrandan oku</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik</a></div>M2 Tools, Metin2 oyuncuları için bağımsız, ücretsiz araçlar sunar. Gameforge ve Metin2 ile bağlantılı değildir; resmi bir araç değildir. Metin2, Gameforge 4D GmbH'nin ticari markasıdır.<br>Araçlardaki hesaplamalar tarayıcında yapılır; oyun verilerin sunucuya gönderilmez.</footer>
+<footer class="m2foot"><div class="m2links"><a href="/okey/">Okey asistanı</a><a href="/okey/ekran/">Ekrandan oku</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/sandik/">Sandık hesaplayıcı</a><a href="/takvim/">Etkinlik takvimi</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik</a></div>M2 Tools, Metin2 oyuncuları için bağımsız, ücretsiz araçlar sunar. Gameforge ve Metin2 ile bağlantılı değildir; resmi bir araç değildir. Metin2, Gameforge 4D GmbH'nin ticari markasıdır.<br>Araçlardaki hesaplamalar tarayıcında yapılır; oyun verilerin sunucuya gönderilmez.</footer>
 
 <script>
 {
@@ -290,12 +289,29 @@ const nm=i=>`${CN[col(i)]} ${num(i)}`;
 /* ---------- durum ---------- */
 let S,hist=[],sel=new Set(),best=null,tok=0,auto=false;
 const KEY='okeyAsistan.v1';
-function fresh(mode){const s={mode,hand:[],used:0,score:0,deck:[],log:[]};if(mode==='sim'){s.deck=shuffle([...Array(24).keys()],Math.random);refill(s)}return s}
+function dayStr(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
+function daySeed(d){let h=2166136261;for(const ch of 'okey'+d)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0}
+function fresh(mode,daily){const s={mode,hand:[],used:0,score:0,deck:[],log:[]};if(mode==='sim'){s.deck=shuffle([...Array(24).keys()],daily?mul(daySeed(daily)):Math.random);if(daily){s.daily=daily;s.deck0=s.deck.slice();s.help=0}refill(s)}return s}
+function aiOnDeck(deck0){let deck=deck0.slice(),h=[],score=0;const r=mul(20261210);
+  for(let g=0;g<40;g++){while(h.length<5&&deck.length)h.push(deck.shift());if(!h.length)break;
+    const pool=deck.slice(),base=baseOf(pool);let b=null,bq=-1e9;for(const c of cands(h)){const q=evalCand(c,pool,base,r,400);if(q>bq){bq=q;b=c}}
+    score+=b.r;h=b.after}
+  return score}
+function dailyDone(){const d=S.daily,k='okeyGun:'+d;let rec={};try{rec=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
+  if(rec.ai==null)rec.ai=aiOnDeck(S.deck0);if(rec.best==null||S.score>rec.best)rec.best=S.score;try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
+  const ai=rec.ai,me=S.score,res=me>ai?'Yapay zekayı yendin!':me===ai?'Yapay zekayla berabere!':'Yapay zeka bu sefer önde.';
+  const txt=`M2 Tools · Günün Okey eli (${d.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (asistan yardımıyla)':''}. Sen de dene: m2tools.net/okey/?gun`;
+  const box=$('dailyBox');box.hidden=false;
+  box.innerHTML=`<b>${res}</b> Aynı desteyle yapay zeka ${ai} puan yaptı, sen ${me}.${rec.best>me?` Bugünkü en iyin: ${rec.best}.`:''}${S.help?' Bu elde asistanın önerisini kullandın.':''}<div class="acts" style="margin-top:10px"><button class="btn pri" id="dShare">Sonucu kopyala</button><button class="btn" id="dAgain">Aynı eli tekrar oyna</button></div>`;
+  $('dShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('dShare').textContent='Kopyalandı'},()=>{prompt('Kopyala:',txt)})};
+  $('dAgain').onclick=()=>{snap();auto=false;S=fresh('sim',S.daily);sel.clear();render()};
+  return {ai,me,res}}
 function refill(s){if(s.mode!=='sim')return;while(s.hand.length<5&&s.deck.length)s.hand.push(s.deck.shift())}
 function unknownMask(){return ALL&~S.used&~hmask(S.hand)}
 function snap(){hist.push(JSON.stringify(S));if(hist.length>80)hist.shift()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.hand))S=v}catch(e){}
+if(/[?&]gun\b/.test(location.search)&&!(S&&S.daily===dayStr()))S=fresh('sim',dayStr());
 if(!S)S=fresh('sim');
 
 function doPlay(t){snap();S.score+=t.v;S.used|=t.m;S.hand=S.hand.filter(i=>!(t.m&bit(i)));S.log.unshift({k:'p',ids:t.ids,v:t.v});sel.clear();refill(S);render()}
@@ -308,7 +324,7 @@ function syncSlots(){if(!Array.isArray(S.slots)||S.slots.length!==5)S.slots=[nul
   for(const i of S.hand)if(!S.slots.includes(i)){const k=S.slots.indexOf(null);if(k>=0)S.slots[k]=i}}
 function render(){
   syncSlots();save();
-  $('mSim').setAttribute('aria-pressed',S.mode==='sim');$('mReal').setAttribute('aria-pressed',S.mode==='real');
+  $('mSim').setAttribute('aria-pressed',S.mode==='sim'&&!S.daily);$('mReal').setAttribute('aria-pressed',S.mode==='real');$('mDay').setAttribute('aria-pressed',!!S.daily);$('dailyBox').hidden=true;
   $('sc').innerHTML=`${S.score}<small>puan</small>`;
   $('barI').style.width=Math.min(100,S.score/5)+'%';
   $('dk').textContent=S.mode==='sim'?S.deck.length:pc(unknownMask());
@@ -351,7 +367,7 @@ function think(){
   const my=++tok,unk=unknownMask(),nUnk=pc(unk);
   $('prog').style.width='0';$('bApply').disabled=true;
   const set=(a,b)=>{$('sug').innerHTML=a;$('why').textContent=b;pipRender()};
-  if(!S.hand.length&&!nUnk){set(`Oyun bitti: ${S.score} puan`,`${chest(S.score)} kazandın. Yeni oyun ile tekrar başla.`);clear();auto=false;$('bAuto').textContent='Yapay zeka oynasın';return}
+  if(!S.hand.length&&!nUnk){clear();auto=false;$('bAuto').textContent='Yapay zeka oynasın';if(S.daily){set(`Günün eli bitti: ${S.score} puan`,`${chest(S.score)}. Yapay zekanın sonucu hesaplanıyor…`);setTimeout(()=>{if(my!==tok)return;const r=dailyDone();set(`Günün eli bitti: ${S.score} puan`,`${chest(S.score)}. ${r.res}`)},30);return}set(`Oyun bitti: ${S.score} puan`,`${chest(S.score)} kazandın. Yeni oyun ile tekrar başla.`);return}
   if(S.hand.length<5&&nUnk){set(`Desteden ${Math.min(5-S.hand.length,nUnk)} kart çek`,S.mode==='real'?'Oyunda desteye tıkla, gelen kartları sağdaki kart takibinden seçerek eline ekle.':'Kart çekiliyor.');clear();return}
   const key=stateKey(),pool=[];for(let i=0;i<24;i++)if(unk&bit(i))pool.push(i);
   let seed=7;for(const ch of key)seed=Math.imul(seed^ch.charCodeAt(0),16777619);const r=mul(seed);
@@ -400,7 +416,7 @@ function maxPack(mask){if(mask===ALL)return 560;if(pc(mask)<3)return 0;let v=PME
   const low=mask&-mask,id=31-Math.clz32(low);let b=maxPack(mask&~low);
   for(const t of CTR[id])if((t.m&mask)===t.m){const r=t.v+maxPack(mask&~t.m);if(r>b)b=r}
   if(PMEMO.size>300000)PMEMO.clear();PMEMO.set(mask,b);return b}
-function apply(){if(!best||best.key!==stateKey())return;best.kind==='play'?doPlay(best.t):doDisc(best.id)}
+function apply(){if(!best||best.key!==stateKey())return;if(S.daily)S.help=(S.help||0)+1;best.kind==='play'?doPlay(best.t):doDisc(best.id)}
 
 /* ---------- olaylar ---------- */
 /* ---------- üstte duran pencere ---------- */
@@ -463,8 +479,9 @@ $('bDisc').onclick=()=>{if(sel.size===1)doDisc([...sel][0])};
 $('bUndo').onclick=()=>{if(!hist.length)return;auto=false;$('bAuto').textContent='Yapay zeka oynasın';S=JSON.parse(hist.pop());sel.clear();render()};
 $('bApply').onclick=apply;
 $('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Durdur':'Yapay zeka oynasın';if(auto){if(best&&best.key===stateKey())apply();else think()}};
-$('newG').onclick=()=>{snap();auto=false;$('bAuto').textContent='Yapay zeka oynasın';S=fresh(S.mode);sel.clear();render()};
-$('mSim').onclick=()=>{if(S.mode==='sim')return;snap();S=fresh('sim');sel.clear();render()};
+$('newG').onclick=()=>{snap();auto=false;$('bAuto').textContent='Yapay zeka oynasın';S=S.daily?fresh('sim',dayStr()):fresh(S.mode);sel.clear();render()};
+$('mDay').onclick=()=>{if(S.daily===dayStr())return;snap();auto=false;S=fresh('sim',dayStr());sel.clear();render()};
+$('mSim').onclick=()=>{if(S.mode==='sim'&&!S.daily)return;snap();S=fresh('sim');sel.clear();render()};
 $('mReal').onclick=()=>{if(S.mode==='real')return;snap();S=fresh('real');sel.clear();render()};
 $('obj').onchange=think;$('dep').onchange=think;
 document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='Enter'&&!$('bApply').disabled){e.preventDefault();apply()}if((e.key==='z'||e.key==='Z')&&(e.ctrlKey||e.metaKey))$('bUndo').click()});

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metin2 Etkinlik Takvimi – Okey, Kralı Yakala, Kahin, Yut Nori Ne Zaman? | M2 Tools</title>
+<meta name="description" content="Metin2 kart ve mini oyun etkinlikleri ne zaman geliyor? Okey, Kralı Yakala, Kahin Yarışması ve Yut Nori'nin son tarihleri ve genelde hangi ay açıldığı.">
+<link rel="canonical" href="https://m2tools.net/takvim/">
+<meta property="og:title" content="Metin2 Etkinlik Takvimi | M2 Tools"><meta property="og:description" content="Okey, Kralı Yakala, Kahin ve Yut Nori ne zaman geliyor?"><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/takvim/">
+<meta name="theme-color" content="#0b211e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%224%22 y=%226%22 width=%2224%22 height=%2222%22 rx=%223%22 fill=%22%23f7efdc%22 stroke=%22%23d9ab4a%22 stroke-width=%222%22/%3E%3Crect x=%224%22 y=%226%22 width=%2224%22 height=%226%22 fill=%22%23cf3b33%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/m2.css">
+<style>
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:14px 0 4px}
+.mo{text-align:center;font-size:12px;color:var(--mute);padding:6px 0;border-radius:6px;background:#0004}
+.mo.on{background:var(--gold);color:#22160b;font-weight:700}
+.mo.now{outline:2px solid var(--ink)}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev h3{font-size:19px;color:var(--gold2)}
+.ev p{margin:2px 0;color:var(--mute);font-size:14px}
+.badge{display:inline-block;font:600 12px Inter;padding:3px 10px;border-radius:99px;background:#7cc48a;color:#0b211e;margin-left:6px;vertical-align:middle}
+@media(max-width:600px){.ev{grid-template-columns:1fr}.year{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+<script src="/assets/lang.js"></script>
+</head>
+<body>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/">M2 Tools</a><a href="/okey/">Okey</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/sandik/">Sandık</a><a href="/takvim/" aria-current="page">Takvim</a><a href="/iletisim/">İletişim</a></nav>
+
+<header class="band top">
+  <div>
+    <h1>Etkinlik Takvimi</h1>
+    <p>Kart ve mini oyun etkinlikleri her yıl aşağı yukarı aynı dönemde geliyor. Son görülen tarihler resmi Metin2 wikisinden; tarihler sunucuya göre birkaç gün kayabilir, kesin tarih için oyundaki duyuruya bak.</p>
+  </div>
+</header>
+
+<main class="band" style="max-width:1240px;margin:0 auto">
+  <section class="panel">
+    <div class="year" id="year"></div>
+    <div id="list"></div>
+  </section>
+  <section class="panel">
+    <h2>Etkinlik gelince haber al</h2>
+    <p class="why">Yeni bir asistan ya da etkinlik güncellemesi çıktığında tek bir e-posta gönderelim. <a href="/#haber-ver">Ana sayfadan kaydol</a>.</p>
+  </section>
+</main>
+
+<footer class="m2foot"><div class="m2links"><a href="/okey/">Okey asistanı</a><a href="/okey/ekran/">Ekrandan oku</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/sandik/">Sandık hesaplayıcı</a><a href="/takvim/">Etkinlik takvimi</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik</a></div>M2 Tools, Metin2 oyuncuları için bağımsız, ücretsiz araçlar sunar. Gameforge ve Metin2 ile bağlantılı değildir; resmi bir araç değildir. Metin2, Gameforge 4D GmbH'nin ticari markasıdır.<br>Araçlardaki hesaplamalar tarayıcında yapılır; oyun verilerin sunucuya gönderilmez.</footer>
+
+<script>
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const EVS=[
+  {ad:'Okey Kart Oyunu',m:[11],son:'1–25 Aralık 2025',not:'Yılbaşı döneminde gelir.',url:'/okey/',btn:'Okey asistanı',renk:'#cf3b33'},
+  {ad:'Kralı Yakala',m:[4],son:'Mayıs 2026 (25 Mayıs\'ta bitti)',not:'Kral kartı düşüşü etkinlikten bir gün önce biter.',url:'/kral/',btn:'Kralı Yakala asistanı',renk:'#d9ab4a'},
+  {ad:'Kahin Yarışması',m:[5],son:'1–23 Haziran 2026',not:'Bazı yıllarda haziran sonu–temmuz arası da görüldü.',url:'/kahin/',btn:'Kahin kart takibi',renk:'#6b3fa0'},
+  {ad:'Yut Nori (Cadılar Bayramı)',m:[9,10],son:'8 Ekim – 1 Kasım 2026',not:'2017\'den beri Cadılar Bayramı etkinliği olarak geliyor.',url:'/yut/',btn:'Yut Nori asistanı',renk:'#e8923a'}
+];
+const now=new Date(),cm=now.getMonth();
+document.getElementById('year').innerHTML=AY.map((a,i)=>`<div class="mo${EVS.some(e=>e.m.includes(i))?' on':''}${i===cm?' now':''}" title="${EVS.filter(e=>e.m.includes(i)).map(e=>e.ad).join(', ')}">${a}</div>`).join('');
+const next=e=>{const d=e.m.map(m=>(m-cm+12)%12);return Math.min(...d)};
+document.getElementById('list').innerHTML=EVS.slice().sort((a,b)=>next(a)-next(b)).map(e=>{const n=next(e);
+  const durum=n===0?'<span class="badge">bu ay dönemi</span>':`<span style="color:var(--mute);font-size:13px"> · yaklaşık ${n} ay sonra</span>`;
+  return `<div class="ev"><div><h3>${e.ad}${durum}</h3><p>Genelde: <b>${e.m.map(m=>AY[m]).join('–')}</b> · son görülen: ${e.son}</p><p>${e.not}</p></div><a class="btn" href="${e.url}" style="text-decoration:none;text-align:center">${e.btn}</a></div>`}).join('');
+</script>
+</body>
+</html>

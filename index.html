@@ -12,9 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: oyuncudan oyuncuya, kısa ve net. IDEA: etkinlik penceresi gibi yeşim keçe masa, altın çerçeve.
-   PICTURE: masada açılmış 5 kart, önerilen üçlü altınla parlıyor. COLOUR/TYPE: koyu yeşim, altın, fildişi; Cinzel + Inter.
-   LAYOUT: başlık ve kart masası, altında araç kartları, sonra rakamlar ve SSS. */
 :root{color-scheme:dark;--bg:#0b211e;--felt:#11332d;--felt2:#174039;--wood:#2c1c12;--gold:#d9ab4a;--gold2:#f3d58a;--ink:#efe6d2;--mute:#9fb4aa;--line:#2a5249;--card:#f7efdc;--k:#cf3b33;--m:#2f6fd0;--s:#d4a412}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#14403a 0%,var(--bg) 62%);background-color:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -27,11 +24,13 @@ a{color:var(--gold2)}
 .m2nav a{color:var(--mute);text-decoration:none;padding:6px 2px}.m2nav a:hover,.m2nav a[aria-current]{color:var(--gold2)}
 .m2nav .brand{font:700 18px Cinzel,Georgia,serif;color:var(--gold2);margin-right:auto}
 </style>
+<script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="tr" href="https://m2tools.net/"><link rel="alternate" hreflang="en" href="https://m2tools.net/en/"><link rel="alternate" hreflang="de" href="https://m2tools.net/de/"><link rel="alternate" hreflang="pl" href="https://m2tools.net/pl/"><link rel="alternate" hreflang="ro" href="https://m2tools.net/ro/"><link rel="alternate" hreflang="es" href="https://m2tools.net/es/"><link rel="alternate" hreflang="it" href="https://m2tools.net/it/"><link rel="alternate" hreflang="pt" href="https://m2tools.net/pt/"><link rel="alternate" hreflang="cs" href="https://m2tools.net/cs/"><link rel="alternate" hreflang="hu" href="https://m2tools.net/hu/"><link rel="alternate" hreflang="el" href="https://m2tools.net/el/"><link rel="alternate" hreflang="x-default" href="https://m2tools.net/en/">
 </head>
 <body>
-<nav class="m2nav" aria-label="Site"><a class="brand" href="/" aria-current="page">M2 Tools</a><a href="/okey/">Okey</a><a href="/okey/ekran/">Okey (ekran)</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a></nav>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/" aria-current="page">M2 Tools</a><a href="/okey/">Okey</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/sandik/">Sandık</a><a href="/takvim/">Takvim</a><a href="/iletisim/">İletişim</a></nav>
 <style>.strip{background:#d9ab4a1a;border-bottom:1px solid #d9ab4a44;padding:9px max(4vw,14px);font-size:14px;text-align:center}.strip a{color:#f3d58a;font-weight:600}</style>
-<div class="strip"><b>Yeni:</b> Kralı Yakala, Yut Nori ve Kahin asistanları açıldı. <a href="/duyurular/">Duyurular →</a></div>
+<div class="strip"><b>Yeni:</b> Günün eli, sandık hesaplayıcı ve etkinlik takvimi. <a href="/duyurular/">Duyurular →</a></div>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -56,7 +55,7 @@ a{color:var(--gold2)}
 <header class="band"><div class="wrap hero">
   <div>
     <h1>Metin2 etkinliklerinde ne oynayacağını sana söyleyen araçlar</h1>
-    <p>Diğer sitelerde kartları not alırsın; burada yapay zeka sıradaki en iyi hamleyi söyler. Okey kart oyunu için 49 milyon oyunla eğitildi, gümüş ve altın sandık şansını canlı hesaplar.</p>
+    <p>Kartlarını gir, sıradaki en iyi hamleyi ve sandık şansını anında gör. Okey asistanı kendi kendine 49 milyon el oynayarak öğrendi. Her gün yeni bir "Günün eli" var: aynı desteyle yapay zekaya karşı oyna, skorunu arkadaşlarınla paylaş.</p>
     <div class="cta"><a class="btn pri" href="/okey/">Okey asistanını aç</a><a class="btn" href="/okey/ekran/">Ekrandan okusun</a></div>
   </div>
   <div class="table" aria-label="Örnek öneri: Mavi 5, Mavi 6, Mavi 7 oyna">
@@ -75,15 +74,20 @@ a{color:var(--gold2)}
 .tool p{margin:0;color:var(--mute);flex:1}
 .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:#d9ab4a22;color:var(--gold2);border:1px solid #d9ab4a55}
 .tool.soon{opacity:.75;border-style:dashed}
+.daily{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#2c1c12,#174039);border:1px solid var(--gold);border-radius:18px;padding:22px;margin-bottom:36px}
+.daily h3{font-size:24px;color:var(--gold2);margin:8px 0 6px}.daily p{margin:0;color:var(--mute);max-width:60ch}.daily .dl{display:flex;gap:10px;flex-wrap:wrap}.daily .btn{text-decoration:none}
 h2{font-size:clamp(26px,3.4vw,34px);color:var(--gold2);margin-bottom:18px}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="daily"><div><span class="tag">Her gün yeni</span><h3>Günün eli: yapay zekayı yenebilir misin?</h3><p>Herkes bugün aynı desteyle oynuyor. Elin bitince aynı destede yapay zekanın kaç yaptığını görürsün.</p></div><div class="dl"><a class="btn pri" href="/okey/?gun">Günün Okey eli</a><a class="btn" href="/kral/?gun">Günün Kralı Yakala tahtası</a></div></div>
   <h2>Araçlar</h2>
   <div class="tools">
     <article class="tool"><span class="tag">Okey kart oyunu</span><h3>Okey asistanı</h3><p>Elindeki 5 kartı gir; yapay zeka hangi üçlüyü oynayacağını ya da hangi kartı atacağını söyler. Kalan kombinasyonlar, kart takibi ve "gümüş artık imkansız" uyarısı dahil.</p><a class="btn pri" href="/okey/">Aç</a></article>
     <article class="tool"><span class="tag">Okey kart oyunu</span><h3>Ekrandan okuyan asistan</h3><p>Kart girmeye gerek yok. Oyun penceresini paylaşırsın, kartları kendisi tanır; öneri oyunun üstünde duran küçük bir pencerede görünür. Güncel bir masaüstü tarayıcı gerekir: Chrome, Edge, Opera, Brave ya da Firefox 151+.</p><a class="btn" href="/okey/ekran/">Aç</a></article>
     <article class="tool"><span class="tag">Kralı Yakala</span><h3>Kralı Yakala asistanı</h3><p>5x5 tahtada hangi kartı açacağını söyler; 5 tuzağı riskini, sıra bonusunu ve gümüş/altın Kral Ganimeti şansını birlikte hesaplar.</p><a class="btn" href="/kral/">Aç</a></article>
     <article class="tool"><span class="tag">Yut Nori</span><h3>Yut Nori asistanı</h3><p>Atmadan önce menüden ne seçeceğini, atıştan sonra hangi taşı oynayacağını söyler. Bilgisayarın hamlesini tahmin eder, kupa şansını gösterir.</p><a class="btn" href="/yut/">Aç</a></article>
+    <article class="tool"><span class="tag">Tüm etkinlikler</span><h3>Sandık hesaplayıcı</h3><p>Elindeki desteyle kaç bronz, gümüş ve altın sandık çıkar? Okey, Yut Nori ve Kahin için hesapla.</p><a class="btn" href="/sandik/">Aç</a></article>
+    <article class="tool"><span class="tag">Tüm etkinlikler</span><h3>Etkinlik takvimi</h3><p>Okey, Kralı Yakala, Kahin ve Yut Nori genelde hangi ay geliyor, en son ne zaman açıldı?</p><a class="btn" href="/takvim/">Aç</a></article>
     <article class="tool"><span class="tag">Kahin Yarışması</span><h3>Kahin kart takibi</h3><p>Rakibin elinde hangi tarot kartlarının kaldığını ve bu turda her kartının kazanma şansını kesin olarak hesaplar.</p><a class="btn" href="/kahin/">Aç</a></article>
   </div>
 </div></section>
@@ -153,6 +157,6 @@ h2{font-size:clamp(26px,3.4vw,34px);color:var(--gold2);margin-bottom:18px}
   <details><summary>Gameforge ile bir bağlantınız var mı?</summary><p>Hayır. M2 Tools bağımsız, gayriresmî bir oyuncu projesidir.</p></details>
 </div></section>
 
-<footer class="m2foot"><div class="m2links"><a href="/okey/">Okey asistanı</a><a href="/okey/ekran/">Ekrandan oku</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik</a></div>M2 Tools, Metin2 oyuncuları için bağımsız, ücretsiz araçlar sunar. Gameforge ve Metin2 ile bağlantılı değildir; resmi bir araç değildir. Metin2, Gameforge 4D GmbH'nin ticari markasıdır.<br>Araçlardaki hesaplamalar tarayıcında yapılır; oyun verilerin sunucuya gönderilmez.</footer>
+<footer class="m2foot"><div class="m2links"><a href="/okey/">Okey asistanı</a><a href="/okey/ekran/">Ekrandan oku</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/sandik/">Sandık hesaplayıcı</a><a href="/takvim/">Etkinlik takvimi</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik</a></div>M2 Tools, Metin2 oyuncuları için bağımsız, ücretsiz araçlar sunar. Gameforge ve Metin2 ile bağlantılı değildir; resmi bir araç değildir. Metin2, Gameforge 4D GmbH'nin ticari markasıdır.<br>Araçlardaki hesaplamalar tarayıcında yapılır; oyun verilerin sunucuya gönderilmez.</footer>
 </body>
 </html>

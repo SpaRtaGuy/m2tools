@@ -2,7 +2,9 @@
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sig=x=>1/(1+Math.exp(-x));
-const pct=p=>p==null||isNaN(p)?'–':'%'+(p*100).toFixed(p<0.1?1:0);
+const LANG=(document.documentElement.lang||'tr').slice(0,2);
+const pnum=v=>{const t=v.toFixed(v<10?1:0).replace(/\.0$/,'');return LANG==='en'?t:t.replace('.',',')};
+const pct=p=>p==null||isNaN(p)?'–':LANG==='tr'?'%'+pnum(p*100):pnum(p*100)+'%';
 
 function netFrom(d){
   const raw=atob(d.w),u=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);

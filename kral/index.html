@@ -36,9 +36,11 @@
 .pipbody .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.pipbody .stat b{font-size:18px}
 .pipbody .seclog,.pipbody .big small{display:none}
 </style>
+<script src="/assets/lang.js"></script>
+<link rel="alternate" hreflang="tr" href="https://m2tools.net/kral/"><link rel="alternate" hreflang="en" href="https://m2tools.net/en/kral/"><link rel="alternate" hreflang="de" href="https://m2tools.net/de/kral/"><link rel="alternate" hreflang="pl" href="https://m2tools.net/pl/kral/"><link rel="alternate" hreflang="ro" href="https://m2tools.net/ro/kral/"><link rel="alternate" hreflang="es" href="https://m2tools.net/es/kral/"><link rel="alternate" hreflang="it" href="https://m2tools.net/it/kral/"><link rel="alternate" hreflang="pt" href="https://m2tools.net/pt/kral/"><link rel="alternate" hreflang="cs" href="https://m2tools.net/cs/kral/"><link rel="alternate" hreflang="hu" href="https://m2tools.net/hu/kral/"><link rel="alternate" hreflang="el" href="https://m2tools.net/el/kral/"><link rel="alternate" hreflang="x-default" href="https://m2tools.net/en/kral/">
 </head>
 <body>
-<nav class="m2nav" aria-label="Site"><a class="brand" href="/">M2 Tools</a><a href="/okey/">Okey</a><a href="/okey/ekran/">Okey (ekran)</a><a href="/kral/" aria-current="page">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a></nav>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/">M2 Tools</a><a href="/okey/">Okey</a><a href="/kral/" aria-current="page">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/sandik/">Sandık</a><a href="/takvim/">Takvim</a><a href="/iletisim/">İletişim</a></nav>
 
 <header class="band top">
   <div>
@@ -49,6 +51,7 @@
     <div class="seg" role="group" aria-label="Mod">
       <button id="mSim" aria-pressed="true">Simülasyon</button>
       <button id="mReal" aria-pressed="false">Gerçek oyun</button>
+      <button id="mDay" aria-pressed="false">Günün tahtası</button>
     </div>
     <button class="btn" id="bPip">Üstte duran pencere</button>
     <button class="btn" id="newG">Yeni oyun</button>
@@ -71,6 +74,7 @@
     <h2 class="hideinpip">Yapay zekanın önerisi</h2>
     <div class="sug" id="sug">Model yükleniyor…</div>
     <p class="why" id="why"></p>
+    <div id="dbox" hidden style="margin:0 0 14px"></div>
     <div class="stats">
       <div class="stat"><b id="sMean">–</b><span>beklenen son puan</span></div>
       <div class="stat"><b id="sSil">–</b><span>gümüş şansı (400+)</span></div>
@@ -115,7 +119,7 @@
 </div>
 </section>
 
-<footer class="m2foot"><div class="m2links"><a href="/okey/">Okey asistanı</a><a href="/okey/ekran/">Ekrandan oku</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik</a></div>M2 Tools, Metin2 oyuncuları için bağımsız, ücretsiz araçlar sunar. Gameforge ve Metin2 ile bağlantılı değildir; resmi bir araç değildir. Metin2, Gameforge 4D GmbH'nin ticari markasıdır.<br>Araçlardaki hesaplamalar tarayıcında yapılır; oyun verilerin sunucuya gönderilmez.</footer>
+<footer class="m2foot"><div class="m2links"><a href="/okey/">Okey asistanı</a><a href="/okey/ekran/">Ekrandan oku</a><a href="/kral/">Kralı Yakala</a><a href="/yut/">Yut Nori</a><a href="/kahin/">Kahin</a><a href="/sandik/">Sandık hesaplayıcı</a><a href="/takvim/">Etkinlik takvimi</a><a href="/duyurular/">Duyurular</a><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik</a></div>M2 Tools, Metin2 oyuncuları için bağımsız, ücretsiz araçlar sunar. Gameforge ve Metin2 ile bağlantılı değildir; resmi bir araç değildir. Metin2, Gameforge 4D GmbH'nin ticari markasıdır.<br>Araçlardaki hesaplamalar tarayıcında yapılır; oyun verilerin sunucuya gönderilmez.</footer>
 
 <script src="/assets/m2.js"></script>
 <script>
@@ -126,9 +130,15 @@ const HREM=[...Array(13)].map((_,h)=>{const r=[0,0,0,0,0,0];for(let k=h+1;k<12;k
 const NM=v=>v===6?'K':String(v);
 let net=null;
 
-function fresh(mode){const board=[1,1,1,1,1,1,1,2,2,2,2,3,3,3,3,3,4,4,4,4,4,5,5,5,6];
-  for(let i=24;i>0;i--){const j=Math.random()*(i+1)|0;[board[i],board[j]]=[board[j],board[i]]}
-  return {mode,board:mode==='sim'?board:null,rv:Array(25).fill(0),hint:Array(25).fill(0),h:0,score:0,over:false,log:[]}}
+function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function dayStr(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
+function fresh(mode,daily){const board=[1,1,1,1,1,1,1,2,2,2,2,3,3,3,3,3,4,4,4,4,4,5,5,5,6];
+  let h0=2166136261;if(daily)for(const ch of 'kral'+daily)h0=Math.imul(h0^ch.charCodeAt(0),16777619);const R=daily?mul(h0>>>0):Math.random;
+  for(let i=24;i>0;i--){const j=R()*(i+1)|0;[board[i],board[j]]=[board[j],board[i]]}
+  const s={mode,board:mode==='sim'?board:null,rv:Array(25).fill(0),hint:Array(25).fill(0),h:0,score:0,over:false,log:[]};if(daily){s.daily=daily;s.help=0}return s}
+function aiOnBoard(board){const st={mode:'sim',board:board.slice(),rv:Array(25).fill(0),hint:Array(25).fill(0),h:0,score:0,over:false,log:[]};
+  for(let g=0;g<40&&!st.over;g++){const ev=evaluate(st);if(!ev||!ev.length)break;const b=ev.reduce((a,c)=>c.e>a.e?c:a);step(st,b.i,st.board[b.i],hasHidden5(st,b.i)?1:2)}
+  return st.score}
 let S=fresh('sim'),hist=[],selCell=null,inp={v:null,hint:0};
 
 function feats(st,nin){nin=nin||(net?net.L[0].ni:NIN);
@@ -164,7 +174,7 @@ function step(st,a,v,hint){const c=HAND[st.h],isK=c===6,trap=c===5&&!isK&&(hint=
 function hasHidden5(st,a){return NB[a].some(j=>!st.rv[j]&&st.board[j]===5)}
 
 /* ---------- arayüz ---------- */
-const E={};for(const id of ['sc','barI','cur','hand','board','inp','sug','why','sMean','sSil','sGold','obj','bApply','bUndo','model','log'])E[id]=$(id);
+const E={};for(const id of ['dbox','sc','barI','cur','hand','board','inp','sug','why','sMean','sSil','sGold','obj','bApply','bUndo','model','log'])E[id]=$(id);
 let best=null,evals=null;
 function snap(){hist.push(JSON.stringify(S));if(hist.length>200)hist.shift()}
 function render(){
@@ -177,11 +187,21 @@ function render(){
     if(v)h+=`<button class="cell rv v${v}" disabled aria-label="${'ABCDE'[i%5]}${(i/5|0)+1}: ${NM(v)}">${NM(v)}${S.hint[i]===1?'<span class="hn y" title="yanında kapalı 5 vardı">5!</span>':S.hint[i]===2?'<span class="hn n" title="yanında kapalı 5 yoktu">✓</span>':''}</button>`;
     else h+=`<button class="cell h${best&&best.i===i?' best':''}${selCell===i?' sel':''}" data-i="${i}" aria-label="${'ABCDE'[i%5]}${(i/5|0)+1} kapalı">${x?`<span class="q">${x.burn?'yakar':Math.round(x.e)}</span>`:''}</button>`}
   E.board.innerHTML=h;
-  if(S.over){E.sug.textContent=`Oyun bitti: ${S.score} puan · ${S.score>=550?'Altın':S.score>=400?'Gümüş':'Bronz'} Kral Ganimeti`;E.why.textContent='Yeni oyun için üstteki butonu kullan.';['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
+  if(S.over&&S.daily){const k='kralGun:'+S.daily;let rec={};try{rec=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
+    if(rec.ai==null&&net)rec.ai=aiOnBoard(S.board);if(rec.best==null||S.score>rec.best)rec.best=S.score;try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
+    const ai=rec.ai,me=S.score,res=me>ai?'Yapay zekayı yendin!':me===ai?'Yapay zekayla berabere!':'Yapay zeka bu sefer önde.';
+    const txt=`M2 Tools · Günün Kralı Yakala tahtası (${S.daily.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (asistan yardımıyla)':''}. Sen de dene: m2tools.net/kral/?gun`;
+    E.sug.textContent=`Günün tahtası bitti: ${me} puan · ${res}`;E.why.textContent=`Aynı tahtada yapay zeka ${ai} puan yaptı.${rec.best>me?` Bugünkü en iyin: ${rec.best}.`:''}`;
+    E.dbox.hidden=false;E.dbox.innerHTML=`<div class="acts" style="margin-top:0"><button class="btn pri" data-share>Sonucu kopyala</button><button class="btn" data-again>Aynı tahtayı tekrar oyna</button></div>`;
+    E.dbox.querySelector('[data-share]').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Kopyalandı'},()=>prompt('Kopyala:',txt))};
+    E.dbox.querySelector('[data-again]').onclick=()=>{snap();S=fresh('sim',S.daily);selCell=null;render()};
+    ['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
+  else if(S.over){E.sug.textContent=`Oyun bitti: ${S.score} puan · ${S.score>=550?'Altın':S.score>=400?'Gümüş':'Bronz'} Kral Ganimeti`;E.why.textContent='Yeni oyun için üstteki butonu kullan.';['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
   else if(best){const nm=`${'ABCDE'[best.i%5]}${(best.i/5|0)+1}`;const c=HAND[S.h];
     E.sug.innerHTML=`<b style="color:var(--gold2)">${nm}</b> karesini aç`;
     const m=effMode();E.why.textContent=(c===6?(S.rv.includes(6)?'Kral zaten açıldı; bu hamle puan getirmez.':'Son kart: kralı tek hamlede bulmalısın.'):c===5?'Elinde 5 var: açık ya da kapalı bir 5\'e değen kare 5\'ini yakar; "yakar" yazan kareleri açma.':'')+(E.obj.value==='auto'?` (Akıllı: ${m==='gum'?'altın artık mümkün değil, gümüşü garantiliyor':'en yüksek ortalamaya oynuyor'})`:'');
     E.sMean.textContent=Math.round(best.e);E.sSil.textContent=pct(best.p1);E.sGold.textContent=pct(best.p2)}
+  if(!S.over)E.dbox.hidden=true;$('mSim').setAttribute('aria-pressed',S.mode==='sim'&&!S.daily);$('mReal').setAttribute('aria-pressed',S.mode==='real');$('mDay').setAttribute('aria-pressed',!!S.daily);
   E.bApply.disabled=!best||S.over;E.bUndo.disabled=!hist.length;
   E.log.innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Henüz hamle yok.</li>';E.log.scrollTop=1e9;
   renderInp();
@@ -204,14 +224,16 @@ function choose(i){if(S.over||S.rv[i])return;
   if(S.mode==='sim'){snap();step(S,i,S.board[i],hasHidden5(S,i)?1:2);render()}
   else{selCell=i;inp={v:null,hint:0};render()}}
 E.board.addEventListener('click',e=>{const b=e.target.closest('.cell.h');if(b)choose(+b.dataset.i)});
-E.bApply.onclick=()=>{if(best)choose(best.i)};
+E.bApply.onclick=()=>{if(best){if(S.daily)S.help++;choose(best.i)}};
 E.bUndo.onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());selCell=null;render()};
 E.obj.onchange=render;
-$('newG').onclick=()=>{snap();S=fresh(S.mode);selCell=null;render()};
-function setMode(m){if(S.mode===m)return;snap();S=fresh(m);selCell=null;$('mSim').setAttribute('aria-pressed',m==='sim');$('mReal').setAttribute('aria-pressed',m==='real');render()}
+$('newG').onclick=()=>{snap();S=S.daily?fresh('sim',dayStr()):fresh(S.mode);selCell=null;render()};
+$('mDay').onclick=()=>{if(S.daily===dayStr())return;snap();S=fresh('sim',dayStr());selCell=null;render()};
+function setMode(m){if(S.mode===m&&!S.daily)return;snap();S=fresh(m);selCell=null;render()}
 $('mSim').onclick=()=>setMode('sim');$('mReal').onclick=()=>setMode('real');
 pipSetup($('bPip'),$('app'),E.why,{width:440,height:720});
 modelUI('kral',[29,30],E.model,n=>{net=n;render()}).then(n=>{net=n;render()}).catch(e=>{E.sug.textContent='Model yüklenemedi: '+e.message});
+if(/[?&]gun\b/.test(location.search))S=fresh('sim',dayStr());
 render();
 </script>
 </body>
