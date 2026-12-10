@@ -31,7 +31,7 @@ async function loadModel(game,nin,onInfo){
   return net;
 }
 function modelUI(game,nin,el,onNet){
-  const render=(src,d)=>{el.innerHTML=`Model: <b>${src==='senin'?'natrénovaný tebou':'model webu'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} tréninkových her${d.olcum?` · průměr v testech ${dec1((+d.olcum))}`:''}. <label>Načíst model<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>zpět na model webu</a>':''}`;
+  const render=(src,d)=>{el.innerHTML=`Model: <b>${src==='senin'?'natrénovaný tebou':'model webu'}</b> · ${(d.oyun_sayisi||0).toLocaleString(LANG)} tréninkových her${d.olcum?` · průměr v testech ${dec1((+d.olcum))}`:''}. <label>Načíst model<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>zpět na model webu</a>':''}`;
     el.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;
       try{const t=await f.text(),j=JSON.parse(t);if(j.oyun!==game)throw new Error('tento soubor je model pro '+(j.oyun||'jinou hru')+' ');if(!(Array.isArray(nin)?nin.includes(j.dims[0]):j.dims[0]===nin))throw new Error('tento model neodpovídá verzi této stránky');netFrom(j);
         localStorage.setItem('m2model_'+game,t);onNet(netFrom(j));render('senin',j)}catch(err){alert('Model se nepodařilo načíst: '+err.message)}};

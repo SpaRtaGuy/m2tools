@@ -79,8 +79,8 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 /* asistanla yapılan test oyunlarının sonuçları */
 const EV={
   okey:{unit:'pakli (játék)',g:0.099,s:0.746,how:'7500 tesztjátékban az Okey asszisztens a játékok 74,6%-át legalább 300 ponttal (ezüst), 9,9%-át 400 vagy több ponttal (arany) zárta. A számítás ezeket az arányokat használja.'},
-  yut:{unit:'Yut Nori tábla (játék)',g:0.213,s:0.720,how:'Tesztjátékokban a Yut Nori asszisztens az esetek 72%-ában legalább ezüst trófeát (150+), 21%-ában arany trófeát (220+) szerzett. A Yut néhány szabálya feltevés, ezért ezeket az arányokat frissítjük, amikor az esemény visszatér.'},
-  kral:{unit:'Király-pakli',g:null,s:null,how:'A Kapd el a Királyt 5-ös szabályát javítottuk, és a modellt újratanítjuk. Az arányokat a tanítás végén tesszük közzé.'},
+  yut:{unit:'Yut Nori tábla (játék)',g:0.223,s:0.749,how:'Tesztjátékokban a Yut Nori asszisztens az esetek 75%-ában legalább ezüst trófeát (150+), 22%-ában arany trófeát (220+) szerzett. A Yut néhány szabálya feltevés, ezért ezeket az arányokat frissítjük, amikor az esemény visszatér.'},
+  kral:{unit:'Király-pakli',g:0.003,s:0.236,how:'200 000 tesztjátékban a Kapd el a Királyt asszisztens a játékok 23,6%-át legalább 400 ponttal (ezüst), 0,3%-át 550 vagy több ponttal (arany) zárta. A számítás ezeket az arányokat használja.'},
   kahin:{unit:'tarotkészlet (játék)',how:'A Látnokok párbajában érme = megnyert körök száma, plusz a különbség bónuszként, ha megnyered a párbajt. Ha a gép véletlenszerűen játszik, játékonként átlagosan 4,6 érme jön ki; a pontos eloszlást kiszámoltuk. Ládák: bronz 4, ezüst 35, arany 60 érme.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];
@@ -90,8 +90,7 @@ function kahinDist(n){let d=[1];for(let g=0;g<n;g++){const nd=new Array(d.length
 function render(){
   const n=Math.max(1,Math.min(999,+$('n').value||1)),E=EV[ev];$('unit').textContent=E.unit;$('how').textContent=E.how;
   let h='';
-  if(ev==='kral'){h='<p class="why" style="margin-top:16px">A Kapd el a Királyt arányai itt jelennek meg, amint az új modell betanult. Addig is használhatod a <a href="/hu/kral/">Kapd el a Királyt asszisztenst</a> .</p>'}
-  else if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
+  if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
     const gold=Math.floor(mean/60),rest=mean-gold*60;
     h=`<div class="chests"><div class="ch g"><b>${dec1((mean/60))}</b><span>aranyládányi érme</span></div><div class="ch s"><b>${dec1((mean/35))}</b><span>ezüstládányi érme</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>várható érme</span></div></div>
     <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} érme+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>

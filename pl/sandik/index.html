@@ -79,8 +79,8 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 /* asistanla yapılan test oyunlarının sonuçları */
 const EV={
   okey:{unit:'talii (gier)',g:0.099,s:0.746,how:'W 7 500 grach testowych asystent Okey skończył 74,6% gier z co najmniej 300 punktami (srebro) i 9,9% z 400 lub więcej (złoto). Na tych wartościach opiera się wyliczenie.'},
-  yut:{unit:'plansz Yut Nori (gier)',g:0.213,s:0.720,how:'W grach testowych asystent Yut Nori zdobył co najmniej srebrny puchar (150+) w 72% gier i złoty (220+) w 21%. Część zasad Yut to założenia, więc wartości zaktualizujemy, gdy event wróci.'},
-  kral:{unit:'talii Króla',g:null,s:null,how:'Reguła piątki w Złap Króla została poprawiona, a model jest pod nią trenowany od nowa. Wartości dodamy po treningu.'},
+  yut:{unit:'plansz Yut Nori (gier)',g:0.223,s:0.749,how:'W grach testowych asystent Yut Nori zdobył co najmniej srebrny puchar (150+) w 75% gier i złoty (220+) w 22%. Część zasad Yut to założenia, więc wartości zaktualizujemy, gdy event wróci.'},
+  kral:{unit:'talii Króla',g:0.003,s:0.236,how:'W 200 000 gier testowych asystent Złap Króla zakończył 23,6% gier z co najmniej 400 punktami (srebro) i 0,3% z 550 lub więcej (złoto). Obliczenia używają tych wartości.'},
   kahin:{unit:'zestawów tarota (gier)',how:'W Pojedynku Jasnowidzów monety = wygrane rundy, plus różnica jako bonus, jeśli wygrasz pojedynek. Gdy komputer gra losowo, wypada średnio 4,6 monety na grę; dokładny rozkład policzyliśmy. Skrzynie: brązowa 4, srebrna 35, złota 60 monet.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];
@@ -90,8 +90,7 @@ function kahinDist(n){let d=[1];for(let g=0;g<n;g++){const nd=new Array(d.length
 function render(){
   const n=Math.max(1,Math.min(999,+$('n').value||1)),E=EV[ev];$('unit').textContent=E.unit;$('how').textContent=E.how;
   let h='';
-  if(ev==='kral'){h='<p class="why" style="margin-top:16px">Wartości dla Złap Króla pojawią się tu po wytrenowaniu nowego modelu. Do tego czasu możesz korzystać z <a href="/pl/kral/">asystenta Złap Króla</a> .</p>'}
-  else if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
+  if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
     const gold=Math.floor(mean/60),rest=mean-gold*60;
     h=`<div class="chests"><div class="ch g"><b>${dec1((mean/60))}</b><span>złotych skrzyń w monetach</span></div><div class="ch s"><b>${dec1((mean/35))}</b><span>srebrnych skrzyń w monetach</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>oczekiwane monety</span></div></div>
     <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} monet+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>

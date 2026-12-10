@@ -79,8 +79,8 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 /* asistanla yapılan test oyunlarının sonuçları */
 const EV={
   okey:{unit:'baralhos (jogos)',g:0.099,s:0.746,how:'Em 7.500 jogos de teste o assistente de Okey acabou 74,6% dos jogos com pelo menos 300 pontos (prata) e 9,9% com 400 ou mais (ouro). O cálculo usa estas percentagens.'},
-  yut:{unit:'tabuleiros de Yut Nori (jogos)',g:0.213,s:0.720,how:'Nos jogos de teste o assistente de Yut Nori conseguiu pelo menos o troféu de prata (150+) em 72% das vezes e o de ouro (220+) em 21%. Algumas regras do Yut são suposições, por isso estas percentagens serão atualizadas quando o evento voltar.'},
-  kral:{unit:'baralhos do Rei',g:null,s:null,how:'A regra do 5 de Apanha o Rei foi corrigida e o modelo está a ser retreinado. As percentagens chegam quando o treino terminar.'},
+  yut:{unit:'tabuleiros de Yut Nori (jogos)',g:0.223,s:0.749,how:'Nos jogos de teste o assistente de Yut Nori conseguiu pelo menos o troféu de prata (150+) em 75% das vezes e o de ouro (220+) em 22%. Algumas regras do Yut são suposições, por isso estas percentagens serão atualizadas quando o evento voltar.'},
+  kral:{unit:'baralhos do Rei',g:0.003,s:0.236,how:'Em 200.000 jogos de teste o assistente de Apanha o Rei acabou 23,6% dos jogos com pelo menos 400 pontos (prata) e 0,3% com 550 ou mais (ouro). O cálculo usa estas percentagens.'},
   kahin:{unit:'conjuntos de tarot (jogos)',how:'No Duelo dos Videntes, moedas = rondas ganhas, mais a diferença como bónus se ganhares o duelo. Quando o computador joga ao acaso saem em média 4,6 moedas por jogo; calculámos a distribuição exata. Baús: bronze 4, prata 35, ouro 60 moedas.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];
@@ -90,8 +90,7 @@ function kahinDist(n){let d=[1];for(let g=0;g<n;g++){const nd=new Array(d.length
 function render(){
   const n=Math.max(1,Math.min(999,+$('n').value||1)),E=EV[ev];$('unit').textContent=E.unit;$('how').textContent=E.how;
   let h='';
-  if(ev==='kral'){h='<p class="why" style="margin-top:16px">As percentagens de Apanha o Rei aparecem aqui quando o novo modelo estiver treinado. Entretanto podes usar o <a href="/pt/kral/">assistente de Apanha o Rei</a> .</p>'}
-  else if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
+  if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
     const gold=Math.floor(mean/60),rest=mean-gold*60;
     h=`<div class="chests"><div class="ch g"><b>${dec1((mean/60))}</b><span>baús de ouro em moedas</span></div><div class="ch s"><b>${dec1((mean/35))}</b><span>baús de prata em moedas</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>moedas esperadas</span></div></div>
     <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} moedas+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>

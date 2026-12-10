@@ -31,7 +31,7 @@ async function loadModel(game,nin,onInfo){
   return net;
 }
 function modelUI(game,nin,el,onNet){
-  const render=(src,d)=>{el.innerHTML=`Μοντέλο: <b>${src==='senin'?'εκπαιδευμένο από σένα':'μοντέλο της σελίδας'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} παιχνίδια εκπαίδευσης${d.olcum?` · μέσος όρος δοκιμών ${dec1((+d.olcum))}`:''}. <label>Φόρτωση μοντέλου<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>επιστροφή στο μοντέλο της σελίδας</a>':''}`;
+  const render=(src,d)=>{el.innerHTML=`Μοντέλο: <b>${src==='senin'?'εκπαιδευμένο από σένα':'μοντέλο της σελίδας'}</b> · ${(d.oyun_sayisi||0).toLocaleString(LANG)} παιχνίδια εκπαίδευσης${d.olcum?` · μέσος όρος δοκιμών ${dec1((+d.olcum))}`:''}. <label>Φόρτωση μοντέλου<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>επιστροφή στο μοντέλο της σελίδας</a>':''}`;
     el.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;
       try{const t=await f.text(),j=JSON.parse(t);if(j.oyun!==game)throw new Error('αυτό το αρχείο είναι μοντέλο για '+(j.oyun||'άλλο παιχνίδι')+' ');if(!(Array.isArray(nin)?nin.includes(j.dims[0]):j.dims[0]===nin))throw new Error('αυτό το μοντέλο δεν ταιριάζει με την έκδοση αυτής της σελίδας');netFrom(j);
         localStorage.setItem('m2model_'+game,t);onNet(netFrom(j));render('senin',j)}catch(err){alert('Δεν ήταν δυνατή η φόρτωση του μοντέλου: '+err.message)}};

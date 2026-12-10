@@ -79,8 +79,8 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 /* asistanla yapılan test oyunlarının sonuçları */
 const EV={
   okey:{unit:'pachete (jocuri)',g:0.099,s:0.746,how:'În 7.500 de jocuri de test asistentul Okey a terminat 74,6% din jocuri cu cel puțin 300 de puncte (argint) și 9,9% cu 400 sau mai mult (aur). Calculul folosește aceste procente.'},
-  yut:{unit:'table Yut Nori (jocuri)',g:0.213,s:0.720,how:'În jocurile de test asistentul Yut Nori a luat cel puțin trofeul de argint (150+) în 72% din cazuri și trofeul de aur (220+) în 21%. Unele reguli Yut sunt presupuneri, așa că procentele vor fi actualizate când revine evenimentul.'},
-  kral:{unit:'pachete Rege',g:null,s:null,how:'Regula lui 5 din Prinde Regele a fost corectată, iar modelul e reantrenat pentru ea. Procentele vin după antrenament.'},
+  yut:{unit:'table Yut Nori (jocuri)',g:0.223,s:0.749,how:'În jocurile de test asistentul Yut Nori a luat cel puțin trofeul de argint (150+) în 75% din cazuri și trofeul de aur (220+) în 22%. Unele reguli Yut sunt presupuneri, așa că procentele vor fi actualizate când revine evenimentul.'},
+  kral:{unit:'pachete Rege',g:0.003,s:0.236,how:'În 200.000 de jocuri de test, asistentul Prinde Regele a terminat 23,6% din jocuri cu cel puțin 400 de puncte (argint) și 0,3% cu 550 sau mai mult (aur). Calculul folosește aceste procente.'},
   kahin:{unit:'seturi de tarot (jocuri)',how:'La Duelul Clarvăzătorilor monede = rundele câștigate, plus diferența ca bonus dacă câștigi duelul. Când calculatorul joacă la întâmplare, ies în medie 4,6 monede pe joc; am calculat distribuția exactă. Cufere: bronz 4, argint 35, aur 60 de monede.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];
@@ -90,8 +90,7 @@ function kahinDist(n){let d=[1];for(let g=0;g<n;g++){const nd=new Array(d.length
 function render(){
   const n=Math.max(1,Math.min(999,+$('n').value||1)),E=EV[ev];$('unit').textContent=E.unit;$('how').textContent=E.how;
   let h='';
-  if(ev==='kral'){h='<p class="why" style="margin-top:16px">Procentele pentru Prinde Regele apar aici după ce noul model e antrenat. Până atunci poți folosi <a href="/ro/kral/">asistentul Prinde Regele</a> .</p>'}
-  else if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
+  if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
     const gold=Math.floor(mean/60),rest=mean-gold*60;
     h=`<div class="chests"><div class="ch g"><b>${dec1((mean/60))}</b><span>cufere de aur în monede</span></div><div class="ch s"><b>${dec1((mean/35))}</b><span>cufere de argint în monede</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>monede estimate</span></div></div>
     <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} monede+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>

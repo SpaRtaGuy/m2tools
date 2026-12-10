@@ -31,7 +31,7 @@ async function loadModel(game,nin,onInfo){
   return net;
 }
 function modelUI(game,nin,el,onNet){
-  const render=(src,d)=>{el.innerHTML=`Model: <b>${src==='senin'?'senin eğittiğin':'site modeli'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} oyunla eğitildi${d.olcum?` · test ortalaması ${dec1((+d.olcum))}`:''}. <label>Model yükle<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>siteninkine dön</a>':''}`;
+  const render=(src,d)=>{el.innerHTML=`Model: <b>${src==='senin'?'senin eğittiğin':'site modeli'}</b> · ${(d.oyun_sayisi||0).toLocaleString(LANG)} oyunla eğitildi${d.olcum?` · test ortalaması ${dec1((+d.olcum))}`:''}. <label>Model yükle<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>siteninkine dön</a>':''}`;
     el.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;
       try{const t=await f.text(),j=JSON.parse(t);if(j.oyun!==game)throw new Error('bu dosya '+(j.oyun||'başka bir oyun')+' modeli');if(!(Array.isArray(nin)?nin.includes(j.dims[0]):j.dims[0]===nin))throw new Error('model bu sayfanın sürümüyle uyumsuz');netFrom(j);
         localStorage.setItem('m2model_'+game,t);onNet(netFrom(j));render('senin',j)}catch(err){alert('Model yüklenemedi: '+err.message)}};

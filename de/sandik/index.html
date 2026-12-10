@@ -79,8 +79,8 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 /* asistanla yapılan test oyunlarının sonuçları */
 const EV={
   okey:{unit:'Decks (Spiele)',g:0.099,s:0.746,how:'In 7.500 Testspielen beendete der Okey-Assistent 74,6 % der Spiele mit mindestens 300 Punkten (Silber) und 9,9 % mit 400 oder mehr (Gold). Mit diesen Raten wird gerechnet.'},
-  yut:{unit:'Yut-Nori-Bretter (Spiele)',g:0.213,s:0.720,how:'In Testspielen holte der Yut-Nori-Assistent in 72 % der Fälle mindestens einen Silberpokal (150+) und in 21 % einen Goldpokal (220+). Einige Yut-Regeln sind Annahmen, daher werden die Raten aktualisiert, wenn das Event zurück ist.'},
-  kral:{unit:'Königsdecks',g:null,s:null,how:'Die 5er-Regel von Fang den König wurde korrigiert, das Modell wird dafür neu trainiert. Die Raten kommen nach dem Training.'},
+  yut:{unit:'Yut-Nori-Bretter (Spiele)',g:0.223,s:0.749,how:'In Testspielen holte der Yut-Nori-Assistent in 75 % der Fälle mindestens einen Silberpokal (150+) und in 22 % einen Goldpokal (220+). Einige Yut-Regeln sind Annahmen, daher werden die Raten aktualisiert, wenn das Event zurück ist.'},
+  kral:{unit:'Königsdecks',g:0.003,s:0.236,how:'In 200.000 Testspielen beendete der Fang-den-König-Assistent 23,6 % der Spiele mit mindestens 400 Punkten (Silber) und 0,3 % mit 550 oder mehr (Gold). Die Rechnung nutzt diese Werte.'},
   kahin:{unit:'Tarot-Sets (Spiele)',how:'Beim Seher-Duell gilt: Münzen = gewonnene Runden, plus die Differenz als Bonus, wenn du das Duell gewinnst. Spielt der Computer zufällig, gibt es im Schnitt 4,6 Münzen pro Spiel; die genaue Verteilung haben wir berechnet. Truhen: Bronze 4, Silber 35, Gold 60 Münzen.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];
@@ -90,8 +90,7 @@ function kahinDist(n){let d=[1];for(let g=0;g<n;g++){const nd=new Array(d.length
 function render(){
   const n=Math.max(1,Math.min(999,+$('n').value||1)),E=EV[ev];$('unit').textContent=E.unit;$('how').textContent=E.how;
   let h='';
-  if(ev==='kral'){h='<p class="why" style="margin-top:16px">Die Raten für Fang den König erscheinen hier, sobald das neue Modell trainiert ist. Bis dahin kannst du den <a href="/de/kral/">Fang-den-König-Assistenten</a> nutzen.</p>'}
-  else if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
+  if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
     const gold=Math.floor(mean/60),rest=mean-gold*60;
     h=`<div class="chests"><div class="ch g"><b>${dec1((mean/60))}</b><span>Goldtruhen an Münzen</span></div><div class="ch s"><b>${dec1((mean/35))}</b><span>Silbertruhen an Münzen</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>erwartete Münzen</span></div></div>
     <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} Münzen+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>

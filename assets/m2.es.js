@@ -31,7 +31,7 @@ async function loadModel(game,nin,onInfo){
   return net;
 }
 function modelUI(game,nin,el,onNet){
-  const render=(src,d)=>{el.innerHTML=`Modelo: <b>${src==='senin'?'entrenado por ti':'modelo de la web'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} partidas de entrenamiento${d.olcum?` · media en pruebas ${dec1((+d.olcum))}`:''}. <label>Cargar modelo<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>volver al modelo de la web</a>':''}`;
+  const render=(src,d)=>{el.innerHTML=`Modelo: <b>${src==='senin'?'entrenado por ti':'modelo de la web'}</b> · ${(d.oyun_sayisi||0).toLocaleString(LANG)} partidas de entrenamiento${d.olcum?` · media en pruebas ${dec1((+d.olcum))}`:''}. <label>Cargar modelo<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>volver al modelo de la web</a>':''}`;
     el.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;
       try{const t=await f.text(),j=JSON.parse(t);if(j.oyun!==game)throw new Error('este archivo es un modelo de '+(j.oyun||'otro juego')+' ');if(!(Array.isArray(nin)?nin.includes(j.dims[0]):j.dims[0]===nin))throw new Error('este modelo no coincide con la versión de esta página');netFrom(j);
         localStorage.setItem('m2model_'+game,t);onNet(netFrom(j));render('senin',j)}catch(err){alert('No se pudo cargar el modelo: '+err.message)}};

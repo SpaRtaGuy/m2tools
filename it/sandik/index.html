@@ -79,8 +79,8 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 /* asistanla yapılan test oyunlarının sonuçları */
 const EV={
   okey:{unit:'mazzi (partite)',g:0.099,s:0.746,how:'In 7.500 partite di prova l’assistente Okey ha chiuso il 74,6% delle partite con almeno 300 punti (argento) e il 9,9% con 400 o più (oro). Il calcolo usa queste percentuali.'},
-  yut:{unit:'plance di Yut Nori (partite)',g:0.213,s:0.720,how:'Nelle partite di prova l’assistente Yut Nori ha ottenuto almeno il trofeo d’argento (150+) nel 72% dei casi e quello d’oro (220+) nel 21%. Alcune regole di Yut sono ipotesi, quindi queste percentuali verranno aggiornate quando l’evento tornerà.'},
-  kral:{unit:'mazzi del Re',g:null,s:null,how:'La regola del 5 di Cattura il Re è stata corretta e il modello viene riaddestrato. Le percentuali arriveranno a fine addestramento.'},
+  yut:{unit:'plance di Yut Nori (partite)',g:0.223,s:0.749,how:'Nelle partite di prova l’assistente Yut Nori ha ottenuto almeno il trofeo d’argento (150+) nel 75% dei casi e quello d’oro (220+) nel 22%. Alcune regole di Yut sono ipotesi, quindi queste percentuali verranno aggiornate quando l’evento tornerà.'},
+  kral:{unit:'mazzi del Re',g:0.003,s:0.236,how:'In 200.000 partite di prova l’assistente Cattura il Re ha chiuso il 23,6% delle partite con almeno 400 punti (argento) e lo 0,3% con 550 o più (oro). Il calcolo usa queste percentuali.'},
   kahin:{unit:'set di tarocchi (partite)',how:'Nel Duello dei Veggenti monete = turni vinti, più la differenza come bonus se vinci il duello. Quando il computer gioca a caso escono in media 4,6 monete a partita; abbiamo calcolato la distribuzione esatta. Forzieri: bronzo 4, argento 35, oro 60 monete.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];
@@ -90,8 +90,7 @@ function kahinDist(n){let d=[1];for(let g=0;g<n;g++){const nd=new Array(d.length
 function render(){
   const n=Math.max(1,Math.min(999,+$('n').value||1)),E=EV[ev];$('unit').textContent=E.unit;$('how').textContent=E.how;
   let h='';
-  if(ev==='kral'){h='<p class="why" style="margin-top:16px">Le percentuali di Cattura il Re appariranno qui quando il nuovo modello sarà addestrato. Nel frattempo puoi usare l’ <a href="/it/kral/">assistente Cattura il Re</a> .</p>'}
-  else if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
+  if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
     const gold=Math.floor(mean/60),rest=mean-gold*60;
     h=`<div class="chests"><div class="ch g"><b>${dec1((mean/60))}</b><span>forzieri d’oro in monete</span></div><div class="ch s"><b>${dec1((mean/35))}</b><span>forzieri d’argento in monete</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>monete attese</span></div></div>
     <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} monete+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>
