@@ -115,7 +115,7 @@
     <li><b>Reihenbonus:</b> +10, wenn eine ganze Reihe oder Spalte aufgedeckt ist.</li>
     <li>Belohnung: unter 400 Bronze, 400–549 Silber, ab 550 Gold-Königsbeute. Jedes eingesetzte Deck gibt eine Truhe.</li>
   </ul>
-  <div class="warn"><b>Annahmen:</b> Die 5er-Falle zählt alle 8 Richtungen, auch diagonal. Das Spiel zeigt, ob neben der aufgedeckten Karte eine verdeckte 5 liegt; das ist sehr wertvoll, gib es also immer ein. Solange du deine 5 hältst, werden Felder, die eine 5 berühren (offen oder verdeckt), als „verbrennt“ markiert. Da die 5er-Regel korrigiert wurde, wird das Modell neu trainiert; bis dahin läuft das alte Modell mit dieser Regel als Schutz. Hast du die Warnung bei einer Karte nicht angeschaut, wähle „nicht gesehen“. Wurde der König vorher mit einer Zahlenkarte aufgedeckt, bringt der Königszug nichts. Wir vergleichen das mit dem echten Spiel und korrigieren es, wenn das Event zurück ist.</div>
+  <div class="warn"><b>Annahmen:</b> Die 5er-Falle zählt alle 8 Richtungen, auch diagonal. Das Spiel zeigt, ob neben der aufgedeckten Karte eine verdeckte 5 liegt; das ist sehr wertvoll, gib es also immer ein. Solange du deine 5 hältst, werden Felder, die eine 5 berühren (offen oder verdeckt), als „brennt“ markiert. Da die 5er-Regel korrigiert wurde, wird das Modell neu trainiert; bis dahin läuft das alte Modell mit dieser Regel als Schutz. Hast du die Warnung bei einer Karte nicht angeschaut, wähle „nicht gesehen“. Wurde der König vorher mit einer Zahlenkarte aufgedeckt, bringt der Königszug nichts. Wir vergleichen das mit dem echten Spiel und korrigieren es, wenn das Event zurück ist.</div>
 </div>
 </section>
 
@@ -199,7 +199,7 @@ function render(){
   else if(S.over){E.sug.textContent=`Spiel vorbei: ${S.score} Punkte · ${S.score>=550?'Gold':S.score>=400?'Silber':'Bronze'} Königsbeute`;E.why.textContent='Für ein neues Spiel den Button oben nutzen.';['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
   else if(best){const nm=`${'ABCDE'[best.i%5]}${(best.i/5|0)+1}`;const c=HAND[S.h];
     E.sug.innerHTML=`<b style="color:var(--gold2)">${nm}</b> Feld aufdecken`;
-    const m=effMode();E.why.textContent=(c===6?(S.rv.includes(6)?'Der König ist schon aufgedeckt; dieser Zug bringt nichts.':'Letzte Karte: Du musst den König mit einem Zug finden.'):c===5?'Du hältst deine 5: Ein Feld, das eine 5 berührt (offen oder verdeckt), verbrennt sie; deck keine Felder mit „verbrennt“ auf.':'')+(E.obj.value==='auto'?` (Smart: ${m==='gum'?'Gold ist nicht mehr möglich, Silber wird gesichert':'spielt auf den höchsten Schnitt'})`:'');
+    const m=effMode();E.why.textContent=(c===6?(S.rv.includes(6)?'Der König ist schon aufgedeckt; dieser Zug bringt nichts.':'Letzte Karte: Du musst den König mit einem Zug finden.'):c===5?'Du hältst deine 5: Ein Feld, das eine 5 berührt (offen oder verdeckt), verbrennt sie; deck keine Felder mit „brennt“ auf.':'')+(E.obj.value==='auto'?` (Smart: ${m==='gum'?'Gold ist nicht mehr möglich, Silber wird gesichert':'spielt auf den höchsten Schnitt'})`:'');
     E.sMean.textContent=Math.round(best.e);E.sSil.textContent=pct(best.p1);E.sGold.textContent=pct(best.p2)}
   if(!S.over)E.dbox.hidden=true;$('mSim').setAttribute('aria-pressed',S.mode==='sim'&&!S.daily);$('mReal').setAttribute('aria-pressed',S.mode==='real');$('mDay').setAttribute('aria-pressed',!!S.daily);
   E.bApply.disabled=!best||S.over;E.bUndo.disabled=!hist.length;

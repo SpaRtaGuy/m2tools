@@ -199,7 +199,7 @@ function render(){
     E.turn.textContent=S.phase==='meex'?'Twój dodatkowy rzut (po Yut/Mo, darmowy)':'Twój rzut';
     if(net){const T=pickTable();const b=T.reduce((a,c)=>c.v[h]>a.v[h]?c:a);sugg={kind:'pick',k:b.k};if(pickSel==null)pickSel=b.k;
       E.sug.innerHTML=`Wybierz w menu <b style="color:var(--gold2)">${ONAME[b.k]}</b> i rzuć`;E.why.textContent=S.phase==='meex'?'Przy dodatkowym rzucie twój wybór znaczy więcej.':'Wybrany wynik staje się bardziej prawdopodobny.';setStats(b.v);
-      picks='<table class="picks"><tr><th>Wybór w menu</th><th class="n">śr. pkt</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${r.v[0].toFixed(1)}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
+      picks='<table class="picks"><tr><th>Wybór w menu</th><th class="n">śr. pkt</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${dec1(r.v[0])}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
     inp=S.mode==='sim'?`<div class="acts"><button class="btn pri" data-throw>Rzuć (${ONAME[pickSel??1]} wybrane)</button></div><p class="why" style="margin-top:6px">Kliknij inną opcję w tabeli, żeby ją wypróbować.</p>`:
       `<div class="picker"><span class="lbl">Wynik:</span>${ONAME.map((n,o)=>`<button class="pk alt" data-o="${o}">${n}</button>`).join('')}</div>`}
   else if(S.phase==='me'||S.phase==='meex'){
@@ -209,7 +209,7 @@ function render(){
     else{const b=ch.reduce((a,c)=>c.v[h]>a.v[h]?c:a);hintJ=b.j;sugg={kind:'piece',j:b.j};
       const p=S.me[b.j];E.sug.innerHTML=`<b style="color:var(--gold2)">${pname(b.j)}</b> kartą ${ONAME[S.o]} zagraj`;
       E.why.textContent=(b.r.caps?'Zbija pionek komputera. ':'')+(b.r.homes?'Dochodzi do mety. ':'')+(ch.length>1?'Kliknij świecący pionek albo „Zastosuj podpowiedź”.':'Tylko jedna opcja.');setStats(b.v);
-      picks=ch.length>1?'<table><tr><th>Opcja</th><th class="n">śr. pkt</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (bije)':''}${c.r.homes?' (dochodzi do mety)':''}</td><td class="n">${c.v[0].toFixed(1)}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
+      picks=ch.length>1?'<table><tr><th>Opcja</th><th class="n">śr. pkt</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (bije)':''}${c.r.homes?' (dochodzi do mety)':''}</td><td class="n">${dec1(c.v[0])}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
   }
   else if(S.phase==='cp'){E.turn.textContent='Rzut komputera';setStats(null);
     E.sug.textContent=S.last?S.last:'Poczekaj na rzut komputera.';E.why.textContent='';

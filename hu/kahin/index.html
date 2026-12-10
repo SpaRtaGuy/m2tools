@@ -168,8 +168,8 @@ function renderStat(){const g=games();if(!g.length){E.stat.innerHTML='<p class="
   for(const G of g)for(const r of G.r){n++;ew+=r.pw;et+=r.pt;el+=r.pl;vw+=r.pw*(1-r.pw);vl+=r.pl*(1-r.pl);aw+=r.cmp>0;at+=r.cmp===0;al+=r.cmp<0;eb+=r.col0;vb+=r.col0*(1-r.col0);ab+=r.col===0}
   const z=(a,e,v)=>v>0?((a-e)/Math.sqrt(v)):0,zs=[z(aw,ew,vw),z(al,el,vl),z(ab,eb,vb)];const mx=Math.max(...zs.map(Math.abs));
   E.stat.innerHTML=`<table><tr><th>${g.length} játék, ${n} kör</th><th class="n">várható</th><th class="n">tényleges</th></tr>
-  <tr><td>Megnyert körök</td><td class="n">${ew.toFixed(1)}</td><td class="n">${aw}</td></tr><tr><td>Döntetlen</td><td class="n">${et.toFixed(1)}</td><td class="n">${at}</td></tr>
-  <tr><td>Elvesztett körök</td><td class="n">${el.toFixed(1)}</td><td class="n">${al}</td></tr><tr><td>Az ellenfél feketét játszott</td><td class="n">${eb.toFixed(1)}</td><td class="n">${ab}</td></tr></table>
+  <tr><td>Megnyert körök</td><td class="n">${dec1(ew)}</td><td class="n">${aw}</td></tr><tr><td>Döntetlen</td><td class="n">${dec1(et)}</td><td class="n">${at}</td></tr>
+  <tr><td>Elvesztett körök</td><td class="n">${dec1(el)}</td><td class="n">${al}</td></tr><tr><td>Az ellenfél feketét játszott</td><td class="n">${dec1(eb)}</td><td class="n">${ab}</td></tr></table>
   <p class="why" style="margin-top:8px">${g.length<10?'Az eredmény legalább 10 mentett játék után lesz megbízható.':mx>3?'<b class="bad">Az eltérés nagyon nagy: úgy tűnik, a gép nem véletlenszerűen játszik.</b> Töltsd le a naplót és küldd el nekünk; kiderítjük a mintát, és javaslatokat adunk.':mx>2?'Az eltérés kicsit nagy; ments még néhány játékot.':'<b class="ok">Úgy tűnik, a gép véletlenszerűen játszik.</b>'}</p>`}
 $('bDl').onclick=()=>{const b=new Blob([JSON.stringify(games())],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kahin-kayitlari.json';a.click()};
 $('bClr').onclick=()=>{if(confirm('Törlöd az összes mentett Látnokok párbaja játékot?')){localStorage.removeItem('kahin_kayit');render()}};

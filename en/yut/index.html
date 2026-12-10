@@ -199,7 +199,7 @@ function render(){
     E.turn.textContent=S.phase==='meex'?'Your extra throw (after Yut/Mo, free)':'Your throw';
     if(net){const T=pickTable();const b=T.reduce((a,c)=>c.v[h]>a.v[h]?c:a);sugg={kind:'pick',k:b.k};if(pickSel==null)pickSel=b.k;
       E.sug.innerHTML=`Pick <b style="color:var(--gold2)">${ONAME[b.k]}</b> in the menu and throw`;E.why.textContent=S.phase==='meex'?'Your pick matters more on the extra throw.':'The result you pick becomes more likely.';setStats(b.v);
-      picks='<table class="picks"><tr><th>Menu pick</th><th class="n">avg. points</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${r.v[0].toFixed(1)}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
+      picks='<table class="picks"><tr><th>Menu pick</th><th class="n">avg. points</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${dec1(r.v[0])}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
     inp=S.mode==='sim'?`<div class="acts"><button class="btn pri" data-throw>Throw (${ONAME[pickSel??1]} picked)</button></div><p class="why" style="margin-top:6px">Click another option in the table to try it.</p>`:
       `<div class="picker"><span class="lbl">Result:</span>${ONAME.map((n,o)=>`<button class="pk alt" data-o="${o}">${n}</button>`).join('')}</div>`}
   else if(S.phase==='me'||S.phase==='meex'){
@@ -209,7 +209,7 @@ function render(){
     else{const b=ch.reduce((a,c)=>c.v[h]>a.v[h]?c:a);hintJ=b.j;sugg={kind:'piece',j:b.j};
       const p=S.me[b.j];E.sug.innerHTML=`<b style="color:var(--gold2)">${pname(b.j)}</b> with ${ONAME[S.o]} play`;
       E.why.textContent=(b.r.caps?'It captures the computer’s piece. ':'')+(b.r.homes?'It reaches home. ':'')+(ch.length>1?'Click the glowing piece or press “Apply suggestion”.':'Only one option.');setStats(b.v);
-      picks=ch.length>1?'<table><tr><th>Option</th><th class="n">avg. points</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (captures)':''}${c.r.homes?' (reaches home)':''}</td><td class="n">${c.v[0].toFixed(1)}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
+      picks=ch.length>1?'<table><tr><th>Option</th><th class="n">avg. points</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (captures)':''}${c.r.homes?' (reaches home)':''}</td><td class="n">${dec1(c.v[0])}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
   }
   else if(S.phase==='cp'){E.turn.textContent='Computer’s throw';setStats(null);
     E.sug.textContent=S.last?S.last:'Wait for the computer to throw.';E.why.textContent='';

@@ -199,7 +199,7 @@ function render(){
     E.turn.textContent=S.phase==='meex'?'Tu tirada extra (tras Yut/Mo, gratis)':'Tu tirada';
     if(net){const T=pickTable();const b=T.reduce((a,c)=>c.v[h]>a.v[h]?c:a);sugg={kind:'pick',k:b.k};if(pickSel==null)pickSel=b.k;
       E.sug.innerHTML=`Elige <b style="color:var(--gold2)">${ONAME[b.k]}</b> en el menú y tira`;E.why.textContent=S.phase==='meex'?'En la tirada extra tu elección cuenta más.':'El resultado que elijas se vuelve más probable.';setStats(b.v);
-      picks='<table class="picks"><tr><th>Elección del menú</th><th class="n">pts medios</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${r.v[0].toFixed(1)}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
+      picks='<table class="picks"><tr><th>Elección del menú</th><th class="n">pts medios</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${dec1(r.v[0])}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
     inp=S.mode==='sim'?`<div class="acts"><button class="btn pri" data-throw>Tirar (${ONAME[pickSel??1]} elegido)</button></div><p class="why" style="margin-top:6px">Haz clic en otra opción de la tabla para probarla.</p>`:
       `<div class="picker"><span class="lbl">Resultado:</span>${ONAME.map((n,o)=>`<button class="pk alt" data-o="${o}">${n}</button>`).join('')}</div>`}
   else if(S.phase==='me'||S.phase==='meex'){
@@ -209,7 +209,7 @@ function render(){
     else{const b=ch.reduce((a,c)=>c.v[h]>a.v[h]?c:a);hintJ=b.j;sugg={kind:'piece',j:b.j};
       const p=S.me[b.j];E.sug.innerHTML=`<b style="color:var(--gold2)">${pname(b.j)}</b> con ${ONAME[S.o]} jugar`;
       E.why.textContent=(b.r.caps?'Captura una ficha del ordenador. ':'')+(b.r.homes?'Llega a la meta. ':'')+(ch.length>1?'Haz clic en la ficha que brilla o pulsa «Aplicar sugerencia».':'Solo hay una opción.');setStats(b.v);
-      picks=ch.length>1?'<table><tr><th>Opción</th><th class="n">pts medios</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (captura)':''}${c.r.homes?' (llega a la meta)':''}</td><td class="n">${c.v[0].toFixed(1)}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
+      picks=ch.length>1?'<table><tr><th>Opción</th><th class="n">pts medios</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (captura)':''}${c.r.homes?' (llega a la meta)':''}</td><td class="n">${dec1(c.v[0])}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
   }
   else if(S.phase==='cp'){E.turn.textContent='Tirada del ordenador';setStats(null);
     E.sug.textContent=S.last?S.last:'Espera a que tire el ordenador.';E.why.textContent='';

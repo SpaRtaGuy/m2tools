@@ -74,6 +74,7 @@
 const $=id=>document.getElementById(id);
 const LANG=(document.documentElement.lang||'tr').slice(0,2);
 const pf=t=>LANG==='tr'?'%'+t:t+'%';
+const dec1=v=>{const t=v.toFixed(1);return LANG==='en'?t:t.replace('.',',')};
 const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).replace('.',LANG==='en'?'.':','));
 /* asistanla yapılan test oyunlarının sonuçları */
 const EV={
@@ -92,12 +93,12 @@ function render(){
   if(ev==='kral'){h='<p class="why" style="margin-top:16px">Procenta pro Chyť krále se tu objeví, až bude nový model natrénovaný. Mezitím můžeš použít <a href="/cs/kral/">asistenta Chyť krále</a> .</p>'}
   else if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
     const gold=Math.floor(mean/60),rest=mean-gold*60;
-    h=`<div class="chests"><div class="ch g"><b>${(mean/60).toFixed(1)}</b><span>zlatých truhel v mincích</span></div><div class="ch s"><b>${(mean/35).toFixed(1)}</b><span>stříbrných truhel v mincích</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>očekávané mince</span></div></div>
+    h=`<div class="chests"><div class="ch g"><b>${dec1((mean/60))}</b><span>zlatých truhel v mincích</span></div><div class="ch s"><b>${dec1((mean/35))}</b><span>stříbrných truhel v mincích</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>očekávané mince</span></div></div>
     <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} mincí+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>
     <p class="why" style="margin-top:12px">${n} hrách nasbíráš v průměru asi ${Math.round(mean)} mincí. Na zlatou truhlu (60 mincí) potřebuješ v průměru asi 13 her.</p>`}
   else{const g=E.g,s=E.s-E.g,z=1-E.s,eg=n*g,es=n*s,ez=n*z;
     const need=Math.ceil(Math.log(0.1)/Math.log(1-g));
-    h=`<div class="chests"><div class="ch g"><b>${eg.toFixed(1)}</b><span>zlatých truhel</span></div><div class="ch s"><b>${es.toFixed(1)}</b><span>stříbrných truhel</span></div><div class="ch z"><b>${ez.toFixed(1)}</b><span>bronzových truhel</span></div></div>
+    h=`<div class="chests"><div class="ch g"><b>${dec1(eg)}</b><span>zlatých truhel</span></div><div class="ch s"><b>${dec1(es)}</b><span>stříbrných truhel</span></div><div class="ch z"><b>${dec1(ez)}</b><span>bronzových truhel</span></div></div>
     <div class="bars">${[1,2,3,5,10].map(k=>`<div class="brow"><span>aspoň ${k} zlato</span><div><i style="width:${binomAtLeast(n,g,k)*100}%"></i></div><em>${pct(binomAtLeast(n,g,k))}</em></div>`).join('')}</div>
     <p class="why" style="margin-top:12px">Na 90% šanci aspoň na jedno zlato potřebuješ asi ${need} her.</p>`}
   $('out').innerHTML=h;

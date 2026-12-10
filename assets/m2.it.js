@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sig=x=>1/(1+Math.exp(-x));
 const LANG=(document.documentElement.lang||'tr').slice(0,2);
+const dec1=v=>{const t=(+v).toFixed(1);return LANG==='en'?t:t.replace('.',',')};
 const pnum=v=>{const t=v.toFixed(v<10?1:0).replace(/\.0$/,'');return LANG==='en'?t:t.replace('.',',')};
 const pct=p=>p==null||isNaN(p)?'–':LANG==='tr'?'%'+pnum(p*100):pnum(p*100)+'%';
 
@@ -30,7 +31,7 @@ async function loadModel(game,nin,onInfo){
   return net;
 }
 function modelUI(game,nin,el,onNet){
-  const render=(src,d)=>{el.innerHTML=`Modello: <b>${src==='senin'?'addestrato da te':'modello del sito'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} partite di addestramento${d.olcum?` · media nei test ${(+d.olcum).toFixed(1)}`:''}. <label>Carica modello<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>torna al modello del sito</a>':''}`;
+  const render=(src,d)=>{el.innerHTML=`Modello: <b>${src==='senin'?'addestrato da te':'modello del sito'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} partite di addestramento${d.olcum?` · media nei test ${dec1((+d.olcum))}`:''}. <label>Carica modello<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>torna al modello del sito</a>':''}`;
     el.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;
       try{const t=await f.text(),j=JSON.parse(t);if(j.oyun!==game)throw new Error('questo file è un modello di '+(j.oyun||'un altro gioco')+' ');if(!(Array.isArray(nin)?nin.includes(j.dims[0]):j.dims[0]===nin))throw new Error('questo modello non è compatibile con la versione di questa pagina');netFrom(j);
         localStorage.setItem('m2model_'+game,t);onNet(netFrom(j));render('senin',j)}catch(err){alert('Impossibile caricare il modello: '+err.message)}};

@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sig=x=>1/(1+Math.exp(-x));
 const LANG=(document.documentElement.lang||'tr').slice(0,2);
+const dec1=v=>{const t=(+v).toFixed(1);return LANG==='en'?t:t.replace('.',',')};
 const pnum=v=>{const t=v.toFixed(v<10?1:0).replace(/\.0$/,'');return LANG==='en'?t:t.replace('.',',')};
 const pct=p=>p==null||isNaN(p)?'–':LANG==='tr'?'%'+pnum(p*100):pnum(p*100)+'%';
 
@@ -30,7 +31,7 @@ async function loadModel(game,nin,onInfo){
   return net;
 }
 function modelUI(game,nin,el,onNet){
-  const render=(src,d)=>{el.innerHTML=`Model: <b>${src==='senin'?'trained by you':'site model'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} games of training${d.olcum?` · test average ${(+d.olcum).toFixed(1)}`:''}. <label>Load model<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>back to the site model</a>':''}`;
+  const render=(src,d)=>{el.innerHTML=`Model: <b>${src==='senin'?'trained by you':'site model'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} games of training${d.olcum?` · test average ${dec1((+d.olcum))}`:''}. <label>Load model<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>back to the site model</a>':''}`;
     el.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;
       try{const t=await f.text(),j=JSON.parse(t);if(j.oyun!==game)throw new Error('this file is a '+(j.oyun||'different game')+' model');if(!(Array.isArray(nin)?nin.includes(j.dims[0]):j.dims[0]===nin))throw new Error('this model doesn’t match this page’s version');netFrom(j);
         localStorage.setItem('m2model_'+game,t);onNet(netFrom(j));render('senin',j)}catch(err){alert('Could not load model: '+err.message)}};

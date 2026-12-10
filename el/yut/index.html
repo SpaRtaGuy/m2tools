@@ -199,7 +199,7 @@ function render(){
     E.turn.textContent=S.phase==='meex'?'Η έξτρα ρίψη σου (μετά από Yut/Mo, δωρεάν)':'Η ρίψη σου';
     if(net){const T=pickTable();const b=T.reduce((a,c)=>c.v[h]>a.v[h]?c:a);sugg={kind:'pick',k:b.k};if(pickSel==null)pickSel=b.k;
       E.sug.innerHTML=`Διάλεξε <b style="color:var(--gold2)">${ONAME[b.k]}</b> στο μενού και ρίξε`;E.why.textContent=S.phase==='meex'?'Στην έξτρα ρίψη η επιλογή σου μετράει περισσότερο.':'Το αποτέλεσμα που διαλέγεις γίνεται πιο πιθανό.';setStats(b.v);
-      picks='<table class="picks"><tr><th>Επιλογή μενού</th><th class="n">μ.ό. πόντων</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${r.v[0].toFixed(1)}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
+      picks='<table class="picks"><tr><th>Επιλογή μενού</th><th class="n">μ.ό. πόντων</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${dec1(r.v[0])}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
     inp=S.mode==='sim'?`<div class="acts"><button class="btn pri" data-throw>Ρίξε (${ONAME[pickSel??1]} επιλεγμένο)</button></div><p class="why" style="margin-top:6px">Κάνε κλικ σε άλλη επιλογή του πίνακα για να τη δοκιμάσεις.</p>`:
       `<div class="picker"><span class="lbl">Αποτέλεσμα:</span>${ONAME.map((n,o)=>`<button class="pk alt" data-o="${o}">${n}</button>`).join('')}</div>`}
   else if(S.phase==='me'||S.phase==='meex'){
@@ -209,7 +209,7 @@ function render(){
     else{const b=ch.reduce((a,c)=>c.v[h]>a.v[h]?c:a);hintJ=b.j;sugg={kind:'piece',j:b.j};
       const p=S.me[b.j];E.sug.innerHTML=`<b style="color:var(--gold2)">${pname(b.j)}</b> με ${ONAME[S.o]} παίξε`;
       E.why.textContent=(b.r.caps?'Πιάνει το πιόνι του υπολογιστή. ':'')+(b.r.homes?'Φτάνει στο τέρμα. ':'')+(ch.length>1?'Κάνε κλικ στο πιόνι που λάμπει ή πάτα «Εφαρμογή πρότασης».':'Υπάρχει μόνο μία επιλογή.');setStats(b.v);
-      picks=ch.length>1?'<table><tr><th>Επιλογή</th><th class="n">μ.ό. πόντων</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (πιάνει)':''}${c.r.homes?' (φτάνει στο τέρμα)':''}</td><td class="n">${c.v[0].toFixed(1)}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
+      picks=ch.length>1?'<table><tr><th>Επιλογή</th><th class="n">μ.ό. πόντων</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (πιάνει)':''}${c.r.homes?' (φτάνει στο τέρμα)':''}</td><td class="n">${dec1(c.v[0])}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
   }
   else if(S.phase==='cp'){E.turn.textContent='Ρίψη υπολογιστή';setStats(null);
     E.sug.textContent=S.last?S.last:'Περίμενε να ρίξει ο υπολογιστής.';E.why.textContent='';

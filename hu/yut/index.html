@@ -199,7 +199,7 @@ function render(){
     E.turn.textContent=S.phase==='meex'?'Extra dobásod (Yut/Mo után, ingyen)':'A dobásod';
     if(net){const T=pickTable();const b=T.reduce((a,c)=>c.v[h]>a.v[h]?c:a);sugg={kind:'pick',k:b.k};if(pickSel==null)pickSel=b.k;
       E.sug.innerHTML=`Válaszd a menüben ezt: <b style="color:var(--gold2)">${ONAME[b.k]}</b> , majd dobj`;E.why.textContent=S.phase==='meex'?'Extra dobásnál többet számít a választásod.':'A választott eredmény valószínűbb lesz.';setStats(b.v);
-      picks='<table class="picks"><tr><th>Menüválasztás</th><th class="n">átl. pont</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${r.v[0].toFixed(1)}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
+      picks='<table class="picks"><tr><th>Menüválasztás</th><th class="n">átl. pont</th><th class="n">150+</th><th class="n">220+</th></tr>'+T.map(r=>`<tr data-pick="${r.k}" class="${r.k===b.k?'best':''}${r.k===pickSel&&S.mode==='sim'?' on':''}"><td>${ONAME[r.k]}</td><td class="n">${dec1(r.v[0])}</td><td class="n">${pct(r.v[1])}</td><td class="n">${pct(r.v[2])}</td></tr>`).join('')+'</table>'}
     inp=S.mode==='sim'?`<div class="acts"><button class="btn pri" data-throw>Dobás (${ONAME[pickSel??1]} kiválasztva)</button></div><p class="why" style="margin-top:6px">Kattints egy másik lehetőségre a táblázatban, hogy kipróbáld.</p>`:
       `<div class="picker"><span class="lbl">Eredmény:</span>${ONAME.map((n,o)=>`<button class="pk alt" data-o="${o}">${n}</button>`).join('')}</div>`}
   else if(S.phase==='me'||S.phase==='meex'){
@@ -209,7 +209,7 @@ function render(){
     else{const b=ch.reduce((a,c)=>c.v[h]>a.v[h]?c:a);hintJ=b.j;sugg={kind:'piece',j:b.j};
       const p=S.me[b.j];E.sug.innerHTML=`<b style="color:var(--gold2)">${pname(b.j)}</b> lappal ${ONAME[S.o]} kijátszás`;
       E.why.textContent=(b.r.caps?'Leüti a gép bábuját. ':'')+(b.r.homes?'Célba ér. ':'')+(ch.length>1?'Kattints a világító bábura, vagy nyomd meg a „Javaslat alkalmazása” gombot.':'Csak egy lehetőség van.');setStats(b.v);
-      picks=ch.length>1?'<table><tr><th>Lehetőség</th><th class="n">átl. pont</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (leüt)':''}${c.r.homes?' (célba ér)':''}</td><td class="n">${c.v[0].toFixed(1)}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
+      picks=ch.length>1?'<table><tr><th>Lehetőség</th><th class="n">átl. pont</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (leüt)':''}${c.r.homes?' (célba ér)':''}</td><td class="n">${dec1(c.v[0])}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
   }
   else if(S.phase==='cp'){E.turn.textContent='A gép dobása';setStats(null);
     E.sug.textContent=S.last?S.last:'Várd meg, amíg a gép dob.';E.why.textContent='';
