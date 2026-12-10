@@ -80,7 +80,7 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 const EV={
   okey:{unit:'mazzi (partite)',g:0.099,s:0.746,how:'In 7.500 partite di prova l’assistente Okey ha chiuso il 74,6% delle partite con almeno 300 punti (argento) e il 9,9% con 400 o più (oro). Il calcolo usa queste percentuali.'},
   yut:{unit:'plance di Yut Nori (partite)',g:0.223,s:0.749,how:'Nelle partite di prova l’assistente Yut Nori ha ottenuto almeno il trofeo d’argento (150+) nel 75% dei casi e quello d’oro (220+) nel 22%. Alcune regole di Yut sono ipotesi, quindi queste percentuali verranno aggiornate quando l’evento tornerà.'},
-  kral:{unit:'mazzi del Re',g:0.003,s:0.236,how:'In 200.000 partite di prova l’assistente Cattura il Re ha chiuso il 23,6% delle partite con almeno 400 punti (argento) e lo 0,3% con 550 o più (oro). Il calcolo usa queste percentuali.'},
+  kral:{unit:'mazzi del Re',g:0.073,s:0.545,how:'In 170.000 partite di prova l’assistente Cattura il Re ha chiuso il 54,5% delle partite con almeno 400 punti (argento) e il 7,3% con 550 o più (oro). Il calcolo usa queste percentuali.'},
   kahin:{unit:'set di tarocchi (partite)',how:'Nel Duello dei Veggenti monete = turni vinti, più la differenza come bonus se vinci il duello. Quando il computer gioca a caso escono in media 4,6 monete a partita; abbiamo calcolato la distribuzione esatta. Forzieri: bronzo 4, argento 35, oro 60 monete.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];

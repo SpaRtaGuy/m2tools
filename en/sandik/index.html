@@ -80,7 +80,7 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 const EV={
   okey:{unit:'decks (games)',g:0.099,s:0.746,how:'In 7,500 test games the Okey assistant finished 74.6% of games with at least 300 points (silver) and 9.9% with 400 or more (gold). The calculation uses these rates.'},
   yut:{unit:'Yut Nori boards (games)',g:0.223,s:0.749,how:'In test games the Yut Nori assistant got at least a silver trophy (150+) 75% of the time and a gold trophy (220+) 22%. Some Yut rules are assumptions, so these rates will be updated when the event returns.'},
-  kral:{unit:'King decks',g:0.003,s:0.236,how:'In 200,000 test games the Catch the King assistant finished 23.6% of games with at least 400 points (silver) and 0.3% with 550 or more (gold). The calculation uses these rates.'},
+  kral:{unit:'King decks',g:0.073,s:0.545,how:'In 170,000 test games the Catch the King assistant finished 54.5% of games with at least 400 points (silver) and 7.3% with 550 or more (gold). The calculation uses these rates.'},
   kahin:{unit:'tarot sets (games)',how:'In Seer Duel coins = rounds you win, plus the difference as bonus if you win the duel. When the computer plays randomly you get 4.6 coins per game on average; we calculated the exact distribution. Chests: bronze 4, silver 35, gold 60 coins.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];

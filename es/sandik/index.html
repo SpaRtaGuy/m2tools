@@ -80,7 +80,7 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 const EV={
   okey:{unit:'barajas (partidas)',g:0.099,s:0.746,how:'En 7.500 partidas de prueba el asistente de Okey terminó el 74,6% de las partidas con al menos 300 puntos (plata) y el 9,9% con 400 o más (oro). El cálculo usa estos porcentajes.'},
   yut:{unit:'tableros de Yut Nori (partidas)',g:0.223,s:0.749,how:'En partidas de prueba el asistente de Yut Nori consiguió al menos el trofeo de plata (150+) el 75% de las veces y el de oro (220+) el 22%. Algunas reglas de Yut son supuestos, así que estos porcentajes se actualizarán cuando vuelva el evento.'},
-  kral:{unit:'barajas del Rey',g:0.003,s:0.236,how:'En 200.000 partidas de prueba, el asistente de Atrapa al Rey terminó el 23,6% de las partidas con al menos 400 puntos (plata) y el 0,3% con 550 o más (oro). El cálculo usa estos porcentajes.'},
+  kral:{unit:'barajas del Rey',g:0.073,s:0.545,how:'En 170.000 partidas de prueba, el asistente de Atrapa al Rey terminó el 54,5% de las partidas con al menos 400 puntos (plata) y el 7,3% con 550 o más (oro). El cálculo usa estos porcentajes.'},
   kahin:{unit:'sets de tarot (partidas)',how:'En el Duelo de Videntes, monedas = rondas ganadas, más la diferencia como bonus si ganas el duelo. Cuando el ordenador juega al azar salen 4,6 monedas por partida de media; calculamos la distribución exacta. Cofres: bronce 4, plata 35, oro 60 monedas.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];

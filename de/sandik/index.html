@@ -80,7 +80,7 @@ const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).
 const EV={
   okey:{unit:'Decks (Spiele)',g:0.099,s:0.746,how:'In 7.500 Testspielen beendete der Okey-Assistent 74,6 % der Spiele mit mindestens 300 Punkten (Silber) und 9,9 % mit 400 oder mehr (Gold). Mit diesen Raten wird gerechnet.'},
   yut:{unit:'Yut-Nori-Bretter (Spiele)',g:0.223,s:0.749,how:'In Testspielen holte der Yut-Nori-Assistent in 75 % der Fälle mindestens einen Silberpokal (150+) und in 22 % einen Goldpokal (220+). Einige Yut-Regeln sind Annahmen, daher werden die Raten aktualisiert, wenn das Event zurück ist.'},
-  kral:{unit:'Königsdecks',g:0.003,s:0.236,how:'In 200.000 Testspielen beendete der Fang-den-König-Assistent 23,6 % der Spiele mit mindestens 400 Punkten (Silber) und 0,3 % mit 550 oder mehr (Gold). Die Rechnung nutzt diese Werte.'},
+  kral:{unit:'Königsdecks',g:0.073,s:0.545,how:'In 170.000 Testspielen beendete der Fang-den-König-Assistent 54,5 % der Spiele mit mindestens 400 Punkten (Silber) und 7,3 % mit 550 oder mehr (Gold). Die Rechnung nutzt diese Werte.'},
   kahin:{unit:'Tarot-Sets (Spiele)',how:'Beim Seher-Duell gilt: Münzen = gewonnene Runden, plus die Differenz als Bonus, wenn du das Duell gewinnst. Spielt der Computer zufällig, gibt es im Schnitt 4,6 Münzen pro Spiel; die genaue Verteilung haben wir berechnet. Truhen: Bronze 4, Silber 35, Gold 60 Münzen.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];
