@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metin2 Duel of the Seers Assistant – Track Your Opponent’s Cards | M2 Tools</title>
-<meta name="description" content="Card tracker for the Metin2 Duel of the Seers (tarot card game): calculates exactly which cards your opponent still holds and each of your cards’ chance to win this round.">
+<title>Asistent pro Souboj věštců v Metin2 – sleduj karty soupeře | M2 Tools</title>
+<meta name="description" content="Počítadlo karet pro Souboj věštců v Metin2 (tarotová karetní hra): přesně spočítá, jaké karty zbývají soupeři, a šanci na výhru každé tvé karty v tomto kole.">
 <link rel="canonical" href="https://m2tools.net/cs/kahin/">
-<meta property="og:title" content="Metin2 Seer Duel Assistant | M2 Tools"><meta property="og:description" content="Which cards does your opponent have left? Get the exact win chance for each of your cards."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/cs/kahin/">
+<meta property="og:title" content="Asistent pro Souboj věštců v Metin2 | M2 Tools"><meta property="og:description" content="Jaké karty zbývají soupeři? Přesná šance na výhru pro každou tvou kartu."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/cs/kahin/">
 <meta name="theme-color" content="#0b211e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%226%22 y=%222%22 width=%2220%22 height=%2228%22 rx=%223%22 fill=%22%231b1430%22 stroke=%22%23d9ab4a%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%23f3d58a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,20 +35,20 @@
 <link rel="alternate" hreflang="tr" href="https://m2tools.net/cs/kahin/"><link rel="alternate" hreflang="en" href="https://m2tools.net/en/kahin/"><link rel="alternate" hreflang="de" href="https://m2tools.net/de/kahin/"><link rel="alternate" hreflang="pl" href="https://m2tools.net/pl/kahin/"><link rel="alternate" hreflang="ro" href="https://m2tools.net/ro/kahin/"><link rel="alternate" hreflang="es" href="https://m2tools.net/es/kahin/"><link rel="alternate" hreflang="it" href="https://m2tools.net/it/kahin/"><link rel="alternate" hreflang="pt" href="https://m2tools.net/pt/kahin/"><link rel="alternate" hreflang="cs" href="https://m2tools.net/cs/kahin/"><link rel="alternate" hreflang="hu" href="https://m2tools.net/hu/kahin/"><link rel="alternate" hreflang="el" href="https://m2tools.net/el/kahin/"><link rel="alternate" hreflang="x-default" href="https://m2tools.net/en/kahin/">
 </head>
 <body>
-<nav class="m2nav" aria-label="Site"><a class="brand" href="/cs/">M2 Tools</a><a href="/cs/okey/">Okey</a><a href="/cs/kral/">Catch the King</a><a href="/cs/yut/">Yut Nori</a><a href="/cs/kahin/" aria-current="page">Seer Duel</a><a href="/cs/sandik/">Chests</a><a href="/cs/takvim/">Calendar</a><a href="/cs/iletisim/">Contact</a></nav>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/cs/">M2 Tools</a><a href="/cs/okey/">Okey</a><a href="/cs/kral/">Chyť krále</a><a href="/cs/yut/">Yut Nori</a><a href="/cs/kahin/" aria-current="page">Souboj věštců</a><a href="/cs/sandik/">Truhly</a><a href="/cs/takvim/">Kalendář</a><a href="/cs/iletisim/">Kontakt</a></nav>
 
 <header class="band top">
   <div>
-    <h1>Seer Duel Assistant</h1>
-    <p>Enter the card you played, the opponent’s colour and the result; the assistant calculates exactly which cards the opponent still holds and each of your cards’ chance to win this round.</p>
+    <h1>Asistent pro Souboj věštců</h1>
+    <p>Zadej kartu, kterou jsi zahrál, barvu soupeře a výsledek; asistent přesně spočítá, jaké karty soupeři zbývají, a šanci každé tvé karty v tomto kole.</p>
   </div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="Mode">
-      <button id="mSim" aria-pressed="true">Simulation</button>
-      <button id="mReal" aria-pressed="false">Real game</button>
+    <div class="seg" role="group" aria-label="Režim">
+      <button id="mSim" aria-pressed="true">Simulace</button>
+      <button id="mReal" aria-pressed="false">Skutečná hra</button>
     </div>
-    <button class="btn" id="bPip">Always-on-top window</button>
-    <button class="btn" id="newG">New game</button>
+    <button class="btn" id="bPip">Okno vždy navrchu</button>
+    <button class="btn" id="newG">Nová hra</button>
   </div>
 </header>
 
@@ -56,57 +56,57 @@
 <div id="app">
   <section class="panel">
     <div class="scorebar">
-      <div class="big" id="sc">0<small>you</small></div>
+      <div class="big" id="sc">0<small>ty</small></div>
       <div class="why" style="margin:0" id="vs"></div>
-      <div class="side"><b id="coin">0</b>Seer Coins</div>
+      <div class="side"><b id="coin">0</b>Věštecké mince</div>
     </div>
-    <div class="lbl2" style="margin-top:0">Your cards (black = even, white = odd). Tap the card you played:</div>
+    <div class="lbl2" style="margin-top:0">Tvoje karty (černá = sudá, bílá = lichá). Klepni na kartu, kterou jsi zahrál:</div>
     <div class="cards" id="mine"></div>
     <div id="inp"></div>
-    <div class="lbl2">Chance the opponent still holds it:</div>
+    <div class="lbl2">Šance, že ji soupeř ještě má:</div>
     <div class="prob" id="opp"></div>
   </section>
   <section class="panel" aria-live="polite">
     <div class="sug" id="sug"></div>
     <p class="why" id="why"></p>
     <table id="tbl"></table>
-    <div class="acts"><button class="btn" id="bUndo">Undo</button></div>
+    <div class="acts"><button class="btn" id="bUndo">Zpět</button></div>
   </section>
 </div>
 <div>
   <section class="panel seclog">
-    <h2>Rounds</h2>
+    <h2>Kola</h2>
     <ol class="log" id="log"></ol>
   </section>
   <section class="panel seclog">
-    <h2>Is the computer playing randomly?</h2>
-    <p class="why">Games you finish in real-game mode are stored in this browser. The assistant compares the win chances it gave each round with what actually happened. If the computer plays randomly the two stay close; a large gap means the computer follows a pattern that could be exploited.</p>
+    <h2>Hraje počítač náhodně?</h2>
+    <p class="why">Hry, které dohraješ ve skutečném režimu, se ukládají v tomto prohlížeči. Asistent porovnává šance, které v každém kole dal, s tím, co se opravdu stalo. Pokud počítač hraje náhodně, obě čísla jsou blízko; velký rozdíl ukazuje na vzorec, který by se dal využít.</p>
     <div id="stat"></div>
-    <div class="acts"><button class="btn sm" id="bDl">Download records</button><button class="btn sm" id="bClr">Delete records</button></div>
+    <div class="acts"><button class="btn sm" id="bDl">Stáhnout záznamy</button><button class="btn sm" id="bClr">Smazat záznamy</button></div>
   </section>
 </div>
 </main>
 
 <section class="band rules">
 <div class="panel">
-  <h2>Duel of the Seers rules</h2>
-  <p>You and the computer each start with nine tarot cards from 0 to 8. Even numbers are black, odd numbers are white. Each round you both play one card; the higher card scores 1 point, a tie scores nothing. You can’t see the opponent’s card: you only learn its colour and whether it was higher, lower or equal to yours.</p>
+  <h2>Pravidla Souboje věštců</h2>
+  <p>Ty i počítač začínáte s devíti tarotovými kartami od 0 do 8. Sudá čísla jsou černá, lichá bílá. V každém kole oba zahrajete kartu; vyšší získá 1 bod, při remíze nikdo. Soupeřovu kartu nevidíš: dozvíš se jen její barvu a jestli byla vyšší, nižší nebo stejná jako tvoje.</p>
   <ul>
-    <li><b>Coins:</b> you get as many Seer Coins as your points. Win the duel and you get the difference as bonus coins.</li>
-    <li><b>Chests:</b> bronze 4, silver 35, gold 60 coins. You can also donate coins for the ranking (15 coins).</li>
-    <li>Each game costs a Tarot Set (18 cards) and 30,000 Yang; up to 5 times a day.</li>
+    <li><b>Mince:</b> dostaneš tolik Věšteckých mincí, kolik máš bodů. Když souboj vyhraješ, dostaneš rozdíl jako bonus.</li>
+    <li><b>Truhly:</b> bronzová 4, stříbrná 35, zlatá 60 mincí. Mince můžeš také darovat do žebříčku (15 mincí).</li>
+    <li>Každá hra stojí jednu Sadu tarotu (18 karet) a 30 000 Yangů; až 5krát denně.</li>
   </ul>
-  <h3>Why is there no “best card” suggestion?</h3>
-  <p>If the computer picks its card at random, the order you play in doesn’t change your average coins: 4 wins on average, about 4.6 coins per game. We calculated this even with full knowledge of every computer card, and the result is the same. So the assistant only gives you exact facts: what the opponent has left and each card’s win chance this round. If the computer turns out to follow a pattern (see the check on the right), we will add suggestions.</p>
-  <div class="warn"><b>Assumption:</b> The calculations assume the computer picks one of its remaining cards at random; official sources don’t state this explicitly.</div>
+  <h3>Proč tu není doporučení „nejlepší karty“?</h3>
+  <p>Pokud počítač volí kartu náhodně, pořadí, ve kterém hraješ, průměrný počet mincí nezmění: v průměru 4 výhry, asi 4,6 mince na hru. Spočítali jsme to i se znalostí všech karet počítače a výsledek je stejný. Proto ti asistent dává jen přesná data: co soupeři zbývá a jakou šanci má každá karta v tomto kole. Pokud se ukáže, že počítač hraje podle vzorce (viz kontrola vpravo), doporučení přidáme.</p>
+  <div class="warn"><b>Předpoklad:</b> Výpočty předpokládají, že počítač volí náhodně jednu ze zbývajících karet; oficiální zdroje to výslovně neuvádějí.</div>
 </div>
 </section>
 
-<footer class="m2foot"><div class="m2links"><a href="/cs/okey/">Okey assistant</a><a href="/cs/okey/ekran/">Screen reader</a><a href="/cs/kral/">Catch the King</a><a href="/cs/yut/">Yut Nori</a><a href="/cs/kahin/">Seer Duel</a><a href="/cs/sandik/">Chest calculator</a><a href="/cs/takvim/">Event calendar</a><a href="/cs/duyurular/">News</a><a href="/cs/iletisim/">Contact</a><a href="/cs/gizlilik/">Privacy</a></div>M2 Tools offers independent, free tools for Metin2 players. It is not affiliated with Gameforge or Metin2 and is not an official tool. Metin2 is a trademark of Gameforge 4D GmbH.<br>All calculations run in your browser; your game data is never sent to a server.</footer>
+<footer class="m2foot"><div class="m2links"><a href="/cs/okey/">Asistent Okey</a><a href="/cs/okey/ekran/">Čtečka obrazovky</a><a href="/cs/kral/">Chyť krále</a><a href="/cs/yut/">Yut Nori</a><a href="/cs/kahin/">Souboj věštců</a><a href="/cs/sandik/">Kalkulačka truhel</a><a href="/cs/takvim/">Kalendář eventů</a><a href="/cs/duyurular/">Novinky</a><a href="/cs/iletisim/">Kontakt</a><a href="/cs/gizlilik/">Soukromí</a></div>M2 Tools nabízí nezávislé a bezplatné nástroje pro hráče Metin2. Nejsme spojeni s Gameforge ani Metin2 a nejde o oficiální nástroj. Metin2 je ochranná známka Gameforge 4D GmbH.<br>Všechny výpočty probíhají ve tvém prohlížeči; tvá herní data se nikdy neposílají na server.</footer>
 
 <script src="/assets/m2.cs.js"></script>
 <script>
-const CMP={1:'your card was higher',0:'equal','-1':'your card was lower'};
+const CMP={1:'tvoje karta byla vyšší',0:'stejná','-1':'tvoje karta byla nižší'};
 const pc=m=>{let c=0;while(m){m&=m-1;c++}return c};
 function fresh(mode){const opp=[0,1,2,3,4,5,6,7,8];for(let i=8;i>0;i--){const j=Math.random()*(i+1)|0;[opp[i],opp[j]]=[opp[j],opp[i]]}
   return {mode,opp:mode==='sim'?opp:null,mine:511,rounds:[],my:0,op:0,saved:false}}
@@ -125,27 +125,27 @@ function snap(){hist.push(JSON.stringify(S));if(hist.length>100)hist.shift()}
 function chance(marg,k){const res=[];for(let c=0;c<9;c++){if(!(S.mine>>c&1))continue;let w=0,t=0,l=0;for(let x=0;x<9;x++){const p=marg[x]/k;if(x<c)w+=p;else if(x===c)t+=p;else l+=p}res.push({c,w,t,l})}return res}
 function render(){
   const marg=posterior(S.rounds),t=S.rounds.length,k=9-t;
-  E.sc.firstChild.nodeValue=S.my;E.vs.innerHTML=`You <b>${S.my}</b> – <b>${S.op}</b> Computer · Round ${Math.min(t+1,9)}/9`;E.coin.textContent=coins(S.my,S.op);
-  let h='';for(let c=0;c<9;c++){const on=S.mine>>c&1;h+=`<button class="tc ${c%2?'w':'b'}${sel===c?' sel':''}" data-c="${c}" ${on&&t<9?'':'disabled'} aria-label="${c} ${c%2?'white':'black'}">${c}</button>`}
+  E.sc.firstChild.nodeValue=S.my;E.vs.innerHTML=`Ty <b>${S.my}</b> – <b>${S.op}</b> Počítač · Kolo ${Math.min(t+1,9)}/9`;E.coin.textContent=coins(S.my,S.op);
+  let h='';for(let c=0;c<9;c++){const on=S.mine>>c&1;h+=`<button class="tc ${c%2?'w':'b'}${sel===c?' sel':''}" data-c="${c}" ${on&&t<9?'':'disabled'} aria-label="${c} ${c%2?'bílá':'černá'}">${c}</button>`}
   E.mine.innerHTML=h;
-  if(!marg){E.opp.innerHTML='';E.sug.textContent='The results you entered contradict each other.';E.why.textContent='Fix the last round with “Undo”.';E.tbl.innerHTML='';return}
-  E.opp.innerHTML=[...marg].map((p,x)=>`<div title="${x}: ${pct(p)}"><i style="height:${p*100}%"></i><span>${x}<br>${p>0.995?'certain':p<0.005?'none':pct(p)}</span></div>`).join('');
-  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Game over: ${S.my}–${S.op}, ${cn} jeton`;E.why.textContent=S.my>S.op?'You won the duel and got the difference as bonus coins.':'Use the button above for a new game.';E.tbl.innerHTML='';
+  if(!marg){E.opp.innerHTML='';E.sug.textContent='Zadané výsledky si odporují.';E.why.textContent='Oprav poslední kolo tlačítkem „Zpět“.';E.tbl.innerHTML='';return}
+  E.opp.innerHTML=[...marg].map((p,x)=>`<div title="${x}: ${pct(p)}"><i style="height:${p*100}%"></i><span>${x}<br>${p>0.995?'jistě':p<0.005?'ne':pct(p)}</span></div>`).join('');
+  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Hra skončila: ${S.my}–${S.op}, ${cn} jeton`;E.why.textContent=S.my>S.op?'Vyhrál jsi souboj a dostal rozdíl jako bonus.':'Novou hru spustíš tlačítkem nahoře.';E.tbl.innerHTML='';
     if(S.mode==='real'&&!S.saved){S.saved=true;saveGame()}}
   else{const ch=chance(marg,k);const b=ch.reduce((a,c)=>c.w>a.w?c:a);
-    E.sug.innerHTML=`Card with the best win chance this round: <b style="color:var(--gold2)">${b.c}</b> (${pct(b.w)})`;
-    E.why.textContent='If the computer plays randomly, your play order doesn’t change the average coins; the table only shows this round’s odds. Spending high cards early leaves you weaker in later rounds.';
-    E.tbl.innerHTML='<tr><th>Your card</th><th class="n">wins</th><th class="n">tie</th><th class="n">loses</th></tr>'+ch.map(r=>`<tr class="${r.c===b.c?'best':''}"><td>${r.c} ${r.c%2?'(white)':'(black)'}</td><td class="n">${pct(r.w)}</td><td class="n">${pct(r.t)}</td><td class="n">${pct(r.l)}</td></tr>`).join('')}
+    E.sug.innerHTML=`Karta s nejlepší šancí na výhru v tomto kole: <b style="color:var(--gold2)">${b.c}</b> (${pct(b.w)})`;
+    E.why.textContent='Pokud počítač hraje náhodně, tvoje pořadí nemění průměr mincí; tabulka ukazuje jen šance pro toto kolo. Když vysoké karty vypotřebuješ brzy, budeš v dalších kolech slabší.';
+    E.tbl.innerHTML='<tr><th>Tvoje karta</th><th class="n">výhra</th><th class="n">remíza</th><th class="n">prohra</th></tr>'+ch.map(r=>`<tr class="${r.c===b.c?'best':''}"><td>${r.c} ${r.c%2?'(bílá)':'(černá)'}</td><td class="n">${pct(r.w)}</td><td class="n">${pct(r.t)}</td><td class="n">${pct(r.l)}</td></tr>`).join('')}
   renderInp(marg,k);E.bUndo.disabled=!hist.length;
-  E.log.innerHTML=S.rounds.map((r,i)=>`<li>${r.c} played · opponent ${r.col?'white':'black'}, ${CMP[r.cmp]}${r.x!=null?` (opponent ${r.x})`:''}</li>`).join('')||'<li>No rounds yet.</li>';
+  E.log.innerHTML=S.rounds.map((r,i)=>`<li>${r.c} zahráno · soupeř ${r.col?'bílá':'černá'}, ${CMP[r.cmp]}${r.x!=null?` (soupeř ${r.x})`:''}</li>`).join('')||'<li>Zatím žádná kola.</li>';
   renderStat();
 }
 function renderInp(marg,k){if(S.mode!=='real'||sel==null||S.rounds.length>=9){E.inp.innerHTML='';return}
   const ok=(col,cmp)=>{const C=cset(sel,col,cmp);for(let x=0;x<9;x++)if((C>>x&1)&&marg[x]>1e-9)return true;return false};
   const okc=col=>[1,0,-1].some(cm=>ok(col,cm)),okm=cm=>inp.col==null?[0,1].some(co=>ok(co,cm)):ok(inp.col,cm);
-  E.inp.innerHTML=`<div class="picker"><span class="lbl">${sel} played. Opponent’s card colour:</span><button class="pk alt" data-col="0" aria-pressed="${inp.col===0}" ${okc(0)?'':'disabled'}>Black</button><button class="pk alt" data-col="1" aria-pressed="${inp.col===1}" ${okc(1)?'':'disabled'}>White</button></div>
-  <div class="picker"><span class="lbl">Result:</span><button class="pk alt" data-cmp="1" aria-pressed="${inp.cmp===1}" ${okm(1)?'':'disabled'}>I won</button><button class="pk alt" data-cmp="0" aria-pressed="${inp.cmp===0}" ${okm(0)?'':'disabled'}>Tie</button><button class="pk alt" data-cmp="-1" aria-pressed="${inp.cmp===-1}" ${okm(-1)?'':'disabled'}>I lost</button></div>
-  <div class="acts"><button class="btn pri" data-ok ${inp.col!=null&&inp.cmp!=null&&ok(inp.col,inp.cmp)?'':'disabled'}>Save</button><button class="btn" data-x>Cancel</button></div>`}
+  E.inp.innerHTML=`<div class="picker"><span class="lbl">${sel} zahráno. Barva soupeřovy karty:</span><button class="pk alt" data-col="0" aria-pressed="${inp.col===0}" ${okc(0)?'':'disabled'}>Černá</button><button class="pk alt" data-col="1" aria-pressed="${inp.col===1}" ${okc(1)?'':'disabled'}>Bílá</button></div>
+  <div class="picker"><span class="lbl">Výsledek:</span><button class="pk alt" data-cmp="1" aria-pressed="${inp.cmp===1}" ${okm(1)?'':'disabled'}>Vyhrál jsem</button><button class="pk alt" data-cmp="0" aria-pressed="${inp.cmp===0}" ${okm(0)?'':'disabled'}>Remíza</button><button class="pk alt" data-cmp="-1" aria-pressed="${inp.cmp===-1}" ${okm(-1)?'':'disabled'}>Prohrál jsem</button></div>
+  <div class="acts"><button class="btn pri" data-ok ${inp.col!=null&&inp.cmp!=null&&ok(inp.col,inp.cmp)?'':'disabled'}>Uložit</button><button class="btn" data-x>Zrušit</button></div>`}
 function addRound(c,col,cmp,x){const marg=posterior(S.rounds),k=9-S.rounds.length,ch=chance(marg,k).find(r=>r.c===c);
   S.rounds.push({c,col,cmp,x,pw:ch.w,pt:ch.t,pl:ch.l,col0:[...marg].reduce((s,p,xx)=>s+(xx%2===0?p/k:0),0)});S.mine&=~(1<<c);if(cmp>0)S.my++;else if(cmp<0)S.op++}
 E.mine.addEventListener('click',e=>{const b=e.target.closest('.tc');if(!b||b.disabled)return;const c=+b.dataset.c;
@@ -163,16 +163,16 @@ $('mSim').onclick=()=>setMode('sim');$('mReal').onclick=()=>setMode('real');
 /* ---------- kayıtlar ve rastgelelik kontrolü ---------- */
 function games(){try{return JSON.parse(localStorage.getItem('kahin_kayit')||'[]')}catch(e){return []}}
 function saveGame(){try{const g=games();g.push({t:Date.now(),r:S.rounds.map(r=>({c:r.c,col:r.col,cmp:r.cmp,pw:r.pw,pt:r.pt,pl:r.pl,col0:r.col0}))});localStorage.setItem('kahin_kayit',JSON.stringify(g))}catch(e){}}
-function renderStat(){const g=games();if(!g.length){E.stat.innerHTML='<p class="why">No real games saved yet.</p>';return}
+function renderStat(){const g=games();if(!g.length){E.stat.innerHTML='<p class="why">Zatím žádné uložené skutečné hry.</p>';return}
   let n=0,ew=0,et=0,el=0,aw=0,at=0,al=0,vw=0,vl=0,eb=0,ab=0,vb=0;
   for(const G of g)for(const r of G.r){n++;ew+=r.pw;et+=r.pt;el+=r.pl;vw+=r.pw*(1-r.pw);vl+=r.pl*(1-r.pl);aw+=r.cmp>0;at+=r.cmp===0;al+=r.cmp<0;eb+=r.col0;vb+=r.col0*(1-r.col0);ab+=r.col===0}
   const z=(a,e,v)=>v>0?((a-e)/Math.sqrt(v)):0,zs=[z(aw,ew,vw),z(al,el,vl),z(ab,eb,vb)];const mx=Math.max(...zs.map(Math.abs));
-  E.stat.innerHTML=`<table><tr><th>${g.length} games, ${n} rounds</th><th class="n">expected</th><th class="n">actual</th></tr>
-  <tr><td>Rounds you won</td><td class="n">${ew.toFixed(1)}</td><td class="n">${aw}</td></tr><tr><td>Tie</td><td class="n">${et.toFixed(1)}</td><td class="n">${at}</td></tr>
-  <tr><td>Rounds you lost</td><td class="n">${el.toFixed(1)}</td><td class="n">${al}</td></tr><tr><td>Opponent played black</td><td class="n">${eb.toFixed(1)}</td><td class="n">${ab}</td></tr></table>
-  <p class="why" style="margin-top:8px">${g.length<10?'Results become meaningful after at least 10 saved games.':mx>3?'<b class="bad">The gap is very large: the computer doesn’t seem to play randomly.</b> Download the records and send them to us, we’ll work out the pattern and add suggestions.':mx>2?'The gap is a bit large; save a few more games.':'<b class="ok">The computer seems to play randomly.</b>'}</p>`}
+  E.stat.innerHTML=`<table><tr><th>${g.length} her, ${n} kol</th><th class="n">očekáváno</th><th class="n">skutečnost</th></tr>
+  <tr><td>Vyhraná kola</td><td class="n">${ew.toFixed(1)}</td><td class="n">${aw}</td></tr><tr><td>Remíza</td><td class="n">${et.toFixed(1)}</td><td class="n">${at}</td></tr>
+  <tr><td>Prohraná kola</td><td class="n">${el.toFixed(1)}</td><td class="n">${al}</td></tr><tr><td>Soupeř zahrál černou</td><td class="n">${eb.toFixed(1)}</td><td class="n">${ab}</td></tr></table>
+  <p class="why" style="margin-top:8px">${g.length<10?'Výsledek je spolehlivý od 10 uložených her.':mx>3?'<b class="bad">Rozdíl je velmi velký: vypadá to, že počítač nehraje náhodně.</b> Stáhni záznamy a pošli nám je; najdeme vzorec a přidáme doporučení.':mx>2?'Rozdíl je trochu velký; ulož ještě pár her.':'<b class="ok">Vypadá to, že počítač hraje náhodně.</b>'}</p>`}
 $('bDl').onclick=()=>{const b=new Blob([JSON.stringify(games())],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kahin-kayitlari.json';a.click()};
-$('bClr').onclick=()=>{if(confirm('Delete all saved Seer Duel games?')){localStorage.removeItem('kahin_kayit');render()}};
+$('bClr').onclick=()=>{if(confirm('Smazat všechny uložené hry Souboje věštců?')){localStorage.removeItem('kahin_kayit');render()}};
 pipSetup($('bPip'),$('app'),E.why,{width:460,height:640});
 render();
 </script>

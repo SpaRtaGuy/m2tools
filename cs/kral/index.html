@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metin2 Catch the King Assistant – AI Shows Which Card to Flip | M2 Tools</title>
-<meta name="description" content="AI assistant for the Metin2 Catch the King event: shows which card to flip on the 5x5 board, the 5-trap risk and your silver and gold King’s Loot chances.">
+<title>Asistent Chyť krále v Metin2 – AI ti řekne, kterou kartu otočit | M2 Tools</title>
+<meta name="description" content="Asistent s AI pro event Chyť krále v Metin2: ukáže, kterou kartu otočit na desce 5x5, riziko pasti pětky a šance na stříbrnou a zlatou Královskou kořist.">
 <link rel="canonical" href="https://m2tools.net/cs/kral/">
-<meta property="og:title" content="Metin2 Catch the King Assistant | M2 Tools"><meta property="og:description" content="Which card should I flip? The AI shows the best move on the 5x5 board and your chest chances."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/cs/kral/">
+<meta property="og:title" content="Asistent Chyť krále v Metin2 | M2 Tools"><meta property="og:description" content="Kterou kartu otočit? AI ukáže nejlepší tah na desce 5x5 a šance na truhlu."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/cs/kral/">
 <meta name="theme-color" content="#0b211e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%225%22 y=%222%22 width=%2222%22 height=%2228%22 rx=%224%22 fill=%22%23f7efdc%22 stroke=%22%23d9ab4a%22 stroke-width=%222%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23cf3b33%22 font-family=%22Georgia%22%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,86 +40,86 @@
 <link rel="alternate" hreflang="tr" href="https://m2tools.net/cs/kral/"><link rel="alternate" hreflang="en" href="https://m2tools.net/en/kral/"><link rel="alternate" hreflang="de" href="https://m2tools.net/de/kral/"><link rel="alternate" hreflang="pl" href="https://m2tools.net/pl/kral/"><link rel="alternate" hreflang="ro" href="https://m2tools.net/ro/kral/"><link rel="alternate" hreflang="es" href="https://m2tools.net/es/kral/"><link rel="alternate" hreflang="it" href="https://m2tools.net/it/kral/"><link rel="alternate" hreflang="pt" href="https://m2tools.net/pt/kral/"><link rel="alternate" hreflang="cs" href="https://m2tools.net/cs/kral/"><link rel="alternate" hreflang="hu" href="https://m2tools.net/hu/kral/"><link rel="alternate" hreflang="el" href="https://m2tools.net/el/kral/"><link rel="alternate" hreflang="x-default" href="https://m2tools.net/en/kral/">
 </head>
 <body>
-<nav class="m2nav" aria-label="Site"><a class="brand" href="/cs/">M2 Tools</a><a href="/cs/okey/">Okey</a><a href="/cs/kral/" aria-current="page">Catch the King</a><a href="/cs/yut/">Yut Nori</a><a href="/cs/kahin/">Seer Duel</a><a href="/cs/sandik/">Chests</a><a href="/cs/takvim/">Calendar</a><a href="/cs/iletisim/">Contact</a></nav>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/cs/">M2 Tools</a><a href="/cs/okey/">Okey</a><a href="/cs/kral/" aria-current="page">Chyť krále</a><a href="/cs/yut/">Yut Nori</a><a href="/cs/kahin/">Souboj věštců</a><a href="/cs/sandik/">Truhly</a><a href="/cs/takvim/">Kalendář</a><a href="/cs/iletisim/">Kontakt</a></nav>
 
 <header class="band top">
   <div>
-    <h1>Catch the King Assistant</h1>
-    <p>Let the AI tell you which card to flip. Enter the cards you reveal; it weighs the 5-trap risk, the row bonus and where the King might be.</p>
+    <h1>Asistent Chyť krále</h1>
+    <p>Nech AI, ať ti řekne, kterou kartu otočit. Zadávej odkryté karty; počítá s pastí pětky, bonusem za řadu i s tím, kde může být král.</p>
   </div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="Mode">
-      <button id="mSim" aria-pressed="true">Simulation</button>
-      <button id="mReal" aria-pressed="false">Real game</button>
-      <button id="mDay" aria-pressed="false">Daily board</button>
+    <div class="seg" role="group" aria-label="Režim">
+      <button id="mSim" aria-pressed="true">Simulace</button>
+      <button id="mReal" aria-pressed="false">Skutečná hra</button>
+      <button id="mDay" aria-pressed="false">Deska dne</button>
     </div>
-    <button class="btn" id="bPip">Always-on-top window</button>
-    <button class="btn" id="newG">New game</button>
+    <button class="btn" id="bPip">Okno vždy navrchu</button>
+    <button class="btn" id="newG">Nová hra</button>
   </div>
 </header>
 
 <main class="band wrap">
 <div id="app">
-  <section class="panel" aria-label="Table">
+  <section class="panel" aria-label="Stůl">
     <div class="scorebar">
-      <div class="big" id="sc">0<small>points</small></div>
-      <div class="bar"><i id="barI"></i><b style="left:61.5%"></b><span style="left:61.5%">400 <em>Silver</em></span><b style="left:84.6%"></b><span style="left:84.6%">550 <em>Gold</em></span></div>
-      <div class="side"><b id="cur">1</b>your card</div>
+      <div class="big" id="sc">0<small>bodů</small></div>
+      <div class="bar"><i id="barI"></i><b style="left:61.5%"></b><span style="left:61.5%">400 <em>Stříbro</em></span><b style="left:84.6%"></b><span style="left:84.6%">550 <em>Zlato</em></span></div>
+      <div class="side"><b id="cur">1</b>tvoje karta</div>
     </div>
-    <div class="hand" id="hand" aria-label="Cards in your hand, in order"></div>
+    <div class="hand" id="hand" aria-label="Karty v ruce v pořadí"></div>
     <div class="board" id="board"></div>
     <div class="inp" id="inp" hidden></div>
   </section>
   <section class="panel" aria-live="polite">
-    <h2 class="hideinpip">AI suggestion</h2>
-    <div class="sug" id="sug">Loading model…</div>
+    <h2 class="hideinpip">Doporučení AI</h2>
+    <div class="sug" id="sug">Načítám model…</div>
     <p class="why" id="why"></p>
     <div id="dbox" hidden style="margin:0 0 14px"></div>
     <div class="stats">
-      <div class="stat"><b id="sMean">–</b><span>expected final score</span></div>
-      <div class="stat"><b id="sSil">–</b><span>silver chance (400+)</span></div>
-      <div class="stat"><b id="sGold">–</b><span>gold chance (550+)</span></div>
+      <div class="stat"><b id="sMean">–</b><span>očekávané konečné skóre</span></div>
+      <div class="stat"><b id="sSil">–</b><span>šance na stříbro (400+)</span></div>
+      <div class="stat"><b id="sGold">–</b><span>šance na zlato (550+)</span></div>
     </div>
-    <div class="opts">Goal:
-      <select id="obj"><option value="auto">Smart (recommended)</option><option value="ort">Highest average</option><option value="gum">Secure silver</option><option value="alt">Go for gold</option></select>
+    <div class="opts">Cíl:
+      <select id="obj"><option value="auto">Chytrý (doporučeno)</option><option value="ort">Nejvyšší průměr</option><option value="gum">Jistit stříbro</option><option value="alt">Jít na zlato</option></select>
     </div>
     <div class="acts">
-      <button class="btn pri" id="bApply">Apply suggestion</button>
-      <button class="btn" id="bUndo">Undo</button>
+      <button class="btn pri" id="bApply">Použít doporučení</button>
+      <button class="btn" id="bUndo">Zpět</button>
     </div>
     <div class="model hideinpip" id="model"></div>
   </section>
 </div>
 <div>
   <section class="panel seclog">
-    <h2>Move history</h2>
+    <h2>Historie tahů</h2>
     <ol class="log" id="log"></ol>
   </section>
   <section class="panel">
-    <h2>How to use</h2>
-    <p class="why"><b>Simulation:</b> the board is shuffled at random; click cards to try a game.<br><b>Real game:</b> when you flip a card in the game, click the same square here and pick the revealed card and the 5 warning. Score, row bonus and your current card update automatically.</p>
-    <p class="why"><b>Small number on squares:</b> your expected final score if you flip that square. The glowing square is the best.</p>
+    <h2>Jak to používat?</h2>
+    <p class="why"><b>Simulace:</b> deska se náhodně zamíchá; klikej na karty a vyzkoušej si hru.<br><b>Skutečná hra:</b> když ve hře otočíš kartu, klikni tady na stejné políčko a vyber odkrytou kartu a upozornění na pětku. Body, bonus za řadu i tvoje aktuální karta se aktualizují samy.</p>
+    <p class="why"><b>Malé číslo na políčkách:</b> tvoje očekávané konečné skóre, když otočíš toto políčko. Svítící políčko je nejlepší.</p>
   </section>
 </div>
 </main>
 
 <section class="band rules">
 <div class="panel">
-  <h2>Catch the King rules</h2>
-  <p>The board has 25 face-down cards: seven 1s, four 2s, five 3s, five 4s, three 5s and one King. Your hand holds, in order, five 1s, two 2s, two 3s, one 4, one 5 and the King; you always start with the lowest card.</p>
+  <h2>Pravidla Chyť krále</h2>
+  <p>Na desce je 25 karet lícem dolů: sedm 1, čtyři 2, pět 3, pět 4, tři 5 a jeden král. V ruce máš v pořadí pět 1, dvě 2, dvě 3, jednu 4, jednu 5 a krále; vždy začínáš nejnižší kartou.</p>
   <ul>
-    <li><b>If your card is higher</b> you score the revealed card (1=10 … 5=50) and flip another card with the same card.</li>
-    <li><b>If equal</b> you score it and move on to your next card. <b>If lower</b> no points, move on to the next card.</li>
-    <li><b>5 trap:</b> if you flip a square touching a 5 (face-up or face-down) while holding your 5, your 5 burns and you score nothing.</li>
-    <li><b>King:</b> your last card is the King. Find the King in one move for 100 points; the game ends either way.</li>
-    <li><b>Row bonus:</b> +10 when a whole row or column is revealed.</li>
-    <li>Reward: under 400 bronze, 400–549 silver, 550 and above gold King’s Loot. Every deck you wager gives one chest.</li>
+    <li><b>Když je tvoje karta vyšší</b> získáš body odkryté karty (1=10 … 5=50) a otočíš další stejnou kartou.</li>
+    <li><b>Když je stejná</b> získáš body a přejdeš na další kartu. <b>Když je nižší</b> žádné body, přejdeš na další kartu.</li>
+    <li><b>Past pětky:</b> když s pětkou v ruce otočíš políčko, které sousedí s pětkou (odkrytou nebo zakrytou), tvoje pětka shoří a nezískáš body.</li>
+    <li><b>Král:</b> tvoje poslední karta je král. Najdi krále jedním tahem a získáš 100 bodů; hra tak jako tak končí.</li>
+    <li><b>Bonus za řadu:</b> +10, když je odkrytá celá řada nebo sloupec.</li>
+    <li>Odměna: pod 400 bronz, 400–549 stříbro, od 550 zlatá Královská kořist. Každý vsazený balíček dá jednu truhlu.</li>
   </ul>
-  <div class="warn"><b>Assumptions:</b> The 5 trap counts all 8 directions, including diagonals. The game shows whether there is a face-down 5 next to the card you flipped; this is very valuable, so always enter it. While you hold your 5, squares touching a 5 (face-up or face-down) are marked “burns”. Because the 5 rule was fixed, the model is being retrained; until then the old model runs with this rule as a safeguard. If you forgot to check the warning on a card, choose “didn’t see”. If the King was revealed earlier with a number card, the King move scores nothing. We will compare with the real game and correct this when the event returns.</div>
+  <div class="warn"><b>Předpoklady:</b> Past pětky počítá všech 8 směrů včetně diagonál. Hra ukáže, jestli vedle otočené karty leží zakrytá pětka; je to velmi cenná informace, tak ji vždy zadej. Dokud máš svou pětku, políčka sousedící s pětkou (odkrytou nebo zakrytou) jsou označená „shoří“. Protože bylo pravidlo pětky opraveno, model se přetrénovává; mezitím starý model funguje s tímto pravidlem jako pojistkou. Pokud jsi u karty zapomněl sledovat upozornění, zvol „neviděl jsem“. Pokud byl král odkrytý dřív číselnou kartou, tah králem nedá body. Porovnáme to se skutečnou hrou a opravíme, až se event vrátí.</div>
 </div>
 </section>
 
-<footer class="m2foot"><div class="m2links"><a href="/cs/okey/">Okey assistant</a><a href="/cs/okey/ekran/">Screen reader</a><a href="/cs/kral/">Catch the King</a><a href="/cs/yut/">Yut Nori</a><a href="/cs/kahin/">Seer Duel</a><a href="/cs/sandik/">Chest calculator</a><a href="/cs/takvim/">Event calendar</a><a href="/cs/duyurular/">News</a><a href="/cs/iletisim/">Contact</a><a href="/cs/gizlilik/">Privacy</a></div>M2 Tools offers independent, free tools for Metin2 players. It is not affiliated with Gameforge or Metin2 and is not an official tool. Metin2 is a trademark of Gameforge 4D GmbH.<br>All calculations run in your browser; your game data is never sent to a server.</footer>
+<footer class="m2foot"><div class="m2links"><a href="/cs/okey/">Asistent Okey</a><a href="/cs/okey/ekran/">Čtečka obrazovky</a><a href="/cs/kral/">Chyť krále</a><a href="/cs/yut/">Yut Nori</a><a href="/cs/kahin/">Souboj věštců</a><a href="/cs/sandik/">Kalkulačka truhel</a><a href="/cs/takvim/">Kalendář eventů</a><a href="/cs/duyurular/">Novinky</a><a href="/cs/iletisim/">Kontakt</a><a href="/cs/gizlilik/">Soukromí</a></div>M2 Tools nabízí nezávislé a bezplatné nástroje pro hráče Metin2. Nejsme spojeni s Gameforge ani Metin2 a nejde o oficiální nástroj. Metin2 je ochranná známka Gameforge 4D GmbH.<br>Všechny výpočty probíhají ve tvém prohlížeči; tvá herní data se nikdy neposílají na server.</footer>
 
 <script src="/assets/m2.cs.js"></script>
 <script>
@@ -165,9 +165,9 @@ function step(st,a,v,hint){const c=HAND[st.h],isK=c===6,trap=c===5&&!isK&&(hint=
   const hi=!isK&&!trap&&c>v,eq=!isK&&!trap&&c===v;let gain=(hi||eq)?10*v:0;if(isK&&v===6)gain+=100;
   const r=a/5|0,col=a%5;let bonus=0;if([0,1,2,3,4].every(k=>st.rv[r*5+k]))bonus+=10;if([0,1,2,3,4].every(k=>st.rv[k*5+col]))bonus+=10;
   st.score+=gain+bonus;
-  let t=`${NM(c)} with ${'ABCDE'[col]}${r+1} → ${NM(v)}: `;
-  t+=isK?(v===6?'King caught! +100':'not the King, game over'):trap?'5 trap, no points':hi?`+${gain}, same card again`:eq?`+${gain}, equal`:'lower, no points';
-  if(bonus)t+=` · row bonus +${bonus}`;st.log.push(t);
+  let t=`${NM(c)} s ${'ABCDE'[col]}${r+1} → ${NM(v)}: `;
+  t+=isK?(v===6?'Král chycen! +100':'není to král, konec hry'):trap?'past pětky, žádné body':hi?`+${gain}, znovu stejná karta`:eq?`+${gain}, stejná`:'nižší, žádné body';
+  if(bonus)t+=` · bonus za řadu +${bonus}`;st.log.push(t);
   if(!hi&&!isK)st.h++;
   if(isK||st.rv.every(x=>x))st.over=true;
 }
@@ -185,36 +185,36 @@ function render(){
   const em=new Map((evals||[]).map(x=>[x.i,x]));
   let h='';for(let i=0;i<25;i++){const v=S.rv[i],x=em.get(i);
     if(v)h+=`<button class="cell rv v${v}" disabled aria-label="${'ABCDE'[i%5]}${(i/5|0)+1}: ${NM(v)}">${NM(v)}${S.hint[i]===1?'<span class="hn y" title="yanında kapalı 5 vardı">5!</span>':S.hint[i]===2?'<span class="hn n" title="yanında kapalı 5 yoktu">✓</span>':''}</button>`;
-    else h+=`<button class="cell h${best&&best.i===i?' best':''}${selCell===i?' sel':''}" data-i="${i}" aria-label="${'ABCDE'[i%5]}${(i/5|0)+1} face-down">${x?`<span class="q">${x.burn?'yakar':Math.round(x.e)}</span>`:''}</button>`}
+    else h+=`<button class="cell h${best&&best.i===i?' best':''}${selCell===i?' sel':''}" data-i="${i}" aria-label="${'ABCDE'[i%5]}${(i/5|0)+1} zakrytá">${x?`<span class="q">${x.burn?'yakar':Math.round(x.e)}</span>`:''}</button>`}
   E.board.innerHTML=h;
   if(S.over&&S.daily){const k='kralGun:'+S.daily;let rec={};try{rec=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
     if(rec.ai==null&&net)rec.ai=aiOnBoard(S.board);if(rec.best==null||S.score>rec.best)rec.best=S.score;try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
-    const ai=rec.ai,me=S.score,res=me>ai?'You beat the AI!':me===ai?'It’s a tie with the AI!':'The AI is ahead this time.';
-    const txt=`M2 Tools · Daily Catch the King board (${S.daily.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (with the assistant’s help)':''}. Try it: m2tools.net/en/kral/?gun`;
-    E.sug.textContent=`Daily board finished: ${me} points · ${res}`;E.why.textContent=`On the same board the AI scored ${ai} points.${rec.best>me?` Your best today: ${rec.best}.`:''}`;
-    E.dbox.hidden=false;E.dbox.innerHTML=`<div class="acts" style="margin-top:0"><button class="btn pri" data-share>Sonucu kopyala</button><button class="btn" data-again>Play the same board again</button></div>`;
-    E.dbox.querySelector('[data-share]').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Copied'},()=>prompt('Kopyala:',txt))};
+    const ai=rec.ai,me=S.score,res=me>ai?'Porazil jsi AI!':me===ai?'Remíza s AI!':'Tentokrát vede AI.';
+    const txt=`M2 Tools · Deska dne v Chyť krále (${S.daily.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (s pomocí asistenta)':''}. Zkus to taky: m2tools.net/cs/kral/?gun`;
+    E.sug.textContent=`Deska dne dohrána: ${me} bodů · ${res}`;E.why.textContent=`Na stejné desce udělala AI ${ai} bodů.${rec.best>me?` Tvůj dnešní rekord: ${rec.best}.`:''}`;
+    E.dbox.hidden=false;E.dbox.innerHTML=`<div class="acts" style="margin-top:0"><button class="btn pri" data-share>Sonucu kopyala</button><button class="btn" data-again>Hrát stejnou desku znovu</button></div>`;
+    E.dbox.querySelector('[data-share]').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Zkopírováno'},()=>prompt('Kopyala:',txt))};
     E.dbox.querySelector('[data-again]').onclick=()=>{snap();S=fresh('sim',S.daily);selCell=null;render()};
     ['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
-  else if(S.over){E.sug.textContent=`Game over: ${S.score} points · ${S.score>=550?'Gold':S.score>=400?'Silver':'Bronze'} King’s Loot`;E.why.textContent='Use the button above for a new game.';['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
+  else if(S.over){E.sug.textContent=`Hra skončila: ${S.score} bodů · ${S.score>=550?'Zlato':S.score>=400?'Stříbro':'Bronz'} Královská kořist`;E.why.textContent='Novou hru spustíš tlačítkem nahoře.';['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
   else if(best){const nm=`${'ABCDE'[best.i%5]}${(best.i/5|0)+1}`;const c=HAND[S.h];
-    E.sug.innerHTML=`<b style="color:var(--gold2)">${nm}</b> flip square`;
-    const m=effMode();E.why.textContent=(c===6?(S.rv.includes(6)?'The King is already revealed; this move scores nothing.':'Last card: you must find the King in one move.'):c===5?'You hold your 5: a square touching a 5 (face-up or face-down) burns it; don’t flip squares marked “burns”.':'')+(E.obj.value==='auto'?` (Smart: ${m==='gum'?'gold is no longer possible, securing silver':'playing for the highest average'})`:'');
+    E.sug.innerHTML=`<b style="color:var(--gold2)">${nm}</b> — otoč toto políčko`;
+    const m=effMode();E.why.textContent=(c===6?(S.rv.includes(6)?'Král už je odkrytý; tento tah nedá body.':'Poslední karta: musíš najít krále jedním tahem.'):c===5?'Máš svou pětku: políčko sousedící s pětkou (odkrytou nebo zakrytou) ji spálí; neotáčej políčka označená „shoří“.':'')+(E.obj.value==='auto'?` (Chytrý: ${m==='gum'?'zlato už není možné, jistí stříbro':'hraje na nejvyšší průměr'})`:'');
     E.sMean.textContent=Math.round(best.e);E.sSil.textContent=pct(best.p1);E.sGold.textContent=pct(best.p2)}
   if(!S.over)E.dbox.hidden=true;$('mSim').setAttribute('aria-pressed',S.mode==='sim'&&!S.daily);$('mReal').setAttribute('aria-pressed',S.mode==='real');$('mDay').setAttribute('aria-pressed',!!S.daily);
   E.bApply.disabled=!best||S.over;E.bUndo.disabled=!hist.length;
-  E.log.innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>No moves yet.</li>';E.log.scrollTop=1e9;
+  E.log.innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Zatím žádné tahy.</li>';E.log.scrollTop=1e9;
   renderInp();
 }
 function renderInp(){
   if(S.mode!=='real'||selCell==null||S.over){E.inp.hidden=true;return}
   E.inp.hidden=false;const c=HAND[S.h],nm=`${'ABCDE'[selCell%5]}${(selCell/5|0)+1}`;
-  let h=`<div class="picker"><span class="lbl">${nm} revealed card:</span>`;
+  let h=`<div class="picker"><span class="lbl">${nm} — odkrytá karta:</span>`;
   for(let v=1;v<=6;v++)h+=`<button class="pk" data-v="${v}" aria-pressed="${inp.v===v}">${NM(v)}</button>`;
   h+='</div><div class="picker">';
-  if(c===5){h+=`<span class="lbl">Did your 5 burn?</span><button class="pk alt" data-h="1" aria-pressed="${inp.hint===1}">Yes, it burned</button><button class="pk alt" data-h="2" aria-pressed="${inp.hint===2}">No</button>`}
-  else if(c!==6){h+=`<span class="lbl">Did the game show a face-down 5 nearby?</span><button class="pk alt" data-h="1" aria-pressed="${inp.hint===1}">Yes</button><button class="pk alt" data-h="2" aria-pressed="${inp.hint===2}">No</button><button class="pk alt" data-h="0" aria-pressed="${inp.hint===0}">Didn’t see</button>`}
-  h+=`</div><div class="acts"><button class="btn pri" data-ok ${inp.v&&(c!==5||inp.hint)?'':'disabled'}>Save</button><button class="btn" data-x>Cancel</button></div>`;
+  if(c===5){h+=`<span class="lbl">Shořela tvoje pětka?</span><button class="pk alt" data-h="1" aria-pressed="${inp.hint===1}">Ano, shořela</button><button class="pk alt" data-h="2" aria-pressed="${inp.hint===2}">Ne</button>`}
+  else if(c!==6){h+=`<span class="lbl">Ukázala hra poblíž zakrytou pětku?</span><button class="pk alt" data-h="1" aria-pressed="${inp.hint===1}">Ano</button><button class="pk alt" data-h="2" aria-pressed="${inp.hint===2}">Ne</button><button class="pk alt" data-h="0" aria-pressed="${inp.hint===0}">Neviděl jsem</button>`}
+  h+=`</div><div class="acts"><button class="btn pri" data-ok ${inp.v&&(c!==5||inp.hint)?'':'disabled'}>Uložit</button><button class="btn" data-x>Zrušit</button></div>`;
   E.inp.innerHTML=h}
 E.inp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v){inp.v=+b.dataset.v;renderInp()}else if(b.dataset.h){inp.hint=+b.dataset.h;renderInp()}
@@ -232,7 +232,7 @@ $('mDay').onclick=()=>{if(S.daily===dayStr())return;snap();S=fresh('sim',dayStr(
 function setMode(m){if(S.mode===m&&!S.daily)return;snap();S=fresh(m);selCell=null;render()}
 $('mSim').onclick=()=>setMode('sim');$('mReal').onclick=()=>setMode('real');
 pipSetup($('bPip'),$('app'),E.why,{width:440,height:720});
-modelUI('kral',[29,30],E.model,n=>{net=n;render()}).then(n=>{net=n;render()}).catch(e=>{E.sug.textContent='Could not load model: '+e.message});
+modelUI('kral',[29,30],E.model,n=>{net=n;render()}).then(n=>{net=n;render()}).catch(e=>{E.sug.textContent='Model se nepodařilo načíst: '+e.message});
 if(/[?&]gun\b/.test(location.search))S=fresh('sim',dayStr());
 render();
 </script>
