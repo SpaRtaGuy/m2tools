@@ -10,7 +10,7 @@ function netFrom(d){
   const raw=atob(d.w),u=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)u[i]=raw.charCodeAt(i);
   const f=new Float32Array(u.buffer),L=[];let o=0;
   for(let l=0;l<d.dims.length-1;l++){const ni=d.dims[l],no=d.dims[l+1];L.push({ni,no,W:f.subarray(o,o+ni*no),b:f.subarray(o+ni*no,o+ni*no+no)});o+=ni*no+no}
-  if(o!==f.length)throw new Error('model file is corrupted');
+  if(o!==f.length)throw new Error('a modellfájl sérült');
   return {L,meta:d};
 }
 function fwd(net,x){let a=x;const n=net.L.length;
@@ -30,10 +30,10 @@ async function loadModel(game,nin,onInfo){
   return net;
 }
 function modelUI(game,nin,el,onNet){
-  const render=(src,d)=>{el.innerHTML=`Model: <b>${src==='senin'?'trained by you':'site model'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} games of training${d.olcum?` · test average ${(+d.olcum).toFixed(1)}`:''}. <label>Load model<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>back to the site model</a>':''}`;
+  const render=(src,d)=>{el.innerHTML=`Modell: <b>${src==='senin'?'te tanítottad':'az oldal modellje'}</b> · ${(d.oyun_sayisi||0).toLocaleString('tr-TR')} edzőjáték${d.olcum?` · tesztátlag ${(+d.olcum).toFixed(1)}`:''}. <label>Modell betöltése<input type="file" accept=".json"></label>${src==='senin'?' · <a href="#" data-r>vissza az oldal modelljére</a>':''}`;
     el.querySelector('input').onchange=async e=>{const f=e.target.files[0];if(!f)return;
-      try{const t=await f.text(),j=JSON.parse(t);if(j.oyun!==game)throw new Error('this file is a '+(j.oyun||'different game')+' model');if(!(Array.isArray(nin)?nin.includes(j.dims[0]):j.dims[0]===nin))throw new Error('this model doesn’t match this page’s version');netFrom(j);
-        localStorage.setItem('m2model_'+game,t);onNet(netFrom(j));render('senin',j)}catch(err){alert('Could not load model: '+err.message)}};
+      try{const t=await f.text(),j=JSON.parse(t);if(j.oyun!==game)throw new Error('ez a fájl egy modell ehhez: '+(j.oyun||'egy másik játék')+' ');if(!(Array.isArray(nin)?nin.includes(j.dims[0]):j.dims[0]===nin))throw new Error('ez a modell nem illik az oldal verziójához');netFrom(j);
+        localStorage.setItem('m2model_'+game,t);onNet(netFrom(j));render('senin',j)}catch(err){alert('Nem sikerült betölteni a modellt: '+err.message)}};
     const r=el.querySelector('[data-r]');if(r)r.onclick=async e=>{e.preventDefault();localStorage.removeItem('m2model_'+game);onNet(await loadModel(game,nin,render))}};
   return loadModel(game,nin,render);
 }
@@ -43,13 +43,13 @@ function pipSetup(btn,appEl,msgEl,size){
   let pip=null;const home=document.createComment('app');
   btn.onclick=async()=>{
     if(!('documentPictureInPicture' in window)||window.top!==window.self){
-      msgEl.textContent=window.top!==window.self?'The always-on-top window doesn’t work in this preview; open the site directly at m2tools.net.':'Your browser doesn’t support the always-on-top window. You need an up-to-date Chrome, Edge, Opera, Brave or Firefox 151 or newer.';return}
+      msgEl.textContent=window.top!==window.self?'A mindig felül maradó ablak ebben az előnézetben nem működik; nyisd meg az oldalt közvetlenül a m2tools.net címen.':'A böngésződ nem támogatja a mindig felül maradó ablakot. Friss Chrome, Edge, Opera vagy Brave kell, vagy Firefox 151 vagy újabb.';return}
     if(pip){try{pip.focus()}catch(e){}return}
-    try{pip=await documentPictureInPicture.requestWindow(size||{width:420,height:620})}catch(e){msgEl.textContent='Could not open the always-on-top window: '+(e&&e.message||e);return}
+    try{pip=await documentPictureInPicture.requestWindow(size||{width:420,height:620})}catch(e){msgEl.textContent='Nem sikerült megnyitni a mindig felül maradó ablakot: '+(e&&e.message||e);return}
     for(const s of document.querySelectorAll('style,link[rel=stylesheet]')){const c=s.cloneNode(true);if(c.tagName==='LINK')c.href=s.href;pip.document.head.appendChild(c)}
     pip.document.body.className='pipbody';
     appEl.parentNode.insertBefore(home,appEl);pip.document.body.appendChild(appEl);
-    document.body.classList.add('inpip');btn.textContent='Window open';
-    pip.addEventListener('pagehide',()=>{home.parentNode.insertBefore(appEl,home);home.remove();pip=null;document.body.classList.remove('inpip');btn.textContent='Always-on-top window'});
+    document.body.classList.add('inpip');btn.textContent='Ablak megnyitva';
+    pip.addEventListener('pagehide',()=>{home.parentNode.insertBefore(appEl,home);home.remove();pip=null;document.body.classList.remove('inpip');btn.textContent='Mindig felül maradó ablak'});
   };
 }

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metin2 Chest Calculator – How Many Gold Chests From Your Decks? | M2 Tools</title>
-<meta name="description" content="Metin2 event chest calculator: see how many bronze, silver and gold chests you can expect from your decks or sets in Okey, Yut Nori and Duel of the Seers.">
+<title>Metin2 ládakalkulátor – hány aranyládát hoznak a paklijaid? | M2 Tools</title>
+<meta name="description" content="Metin2 eseményláda-kalkulátor: nézd meg, hány bronz-, ezüst- és aranyládára számíthatsz a paklijaidból vagy készleteidből az Okey, a Yut Nori és a Látnokok párbaja eseményben.">
 <link rel="canonical" href="https://m2tools.net/hu/sandik/">
-<meta property="og:title" content="Metin2 Chest Calculator | M2 Tools"><meta property="og:description" content="How many gold chests will your decks give? Calculate for Okey, Yut Nori and Seer Duel."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/hu/sandik/">
+<meta property="og:title" content="Metin2 ládakalkulátor | M2 Tools"><meta property="og:description" content="Hány aranyládát hoznak a paklijaid? Számold ki az Okeyhoz, a Yut Norihoz és a Látnokok párbajához."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/hu/sandik/">
 <meta name="theme-color" content="#0b211e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%224%22 y=%229%22 width=%2224%22 height=%2218%22 rx=%223%22 fill=%22%23a8722b%22 stroke=%22%23f3d58a%22 stroke-width=%222%22/%3E%3Crect x=%2214%22 y=%2214%22 width=%224%22 height=%226%22 fill=%22%23f3d58a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,43 +32,43 @@
 <link rel="alternate" hreflang="tr" href="https://m2tools.net/hu/sandik/"><link rel="alternate" hreflang="en" href="https://m2tools.net/en/sandik/"><link rel="alternate" hreflang="de" href="https://m2tools.net/de/sandik/"><link rel="alternate" hreflang="pl" href="https://m2tools.net/pl/sandik/"><link rel="alternate" hreflang="ro" href="https://m2tools.net/ro/sandik/"><link rel="alternate" hreflang="es" href="https://m2tools.net/es/sandik/"><link rel="alternate" hreflang="it" href="https://m2tools.net/it/sandik/"><link rel="alternate" hreflang="pt" href="https://m2tools.net/pt/sandik/"><link rel="alternate" hreflang="cs" href="https://m2tools.net/cs/sandik/"><link rel="alternate" hreflang="hu" href="https://m2tools.net/hu/sandik/"><link rel="alternate" hreflang="el" href="https://m2tools.net/el/sandik/"><link rel="alternate" hreflang="x-default" href="https://m2tools.net/en/sandik/">
 </head>
 <body>
-<nav class="m2nav" aria-label="Site"><a class="brand" href="/hu/">M2 Tools</a><a href="/hu/okey/">Okey</a><a href="/hu/kral/">Catch the King</a><a href="/hu/yut/">Yut Nori</a><a href="/hu/kahin/">Seer Duel</a><a href="/hu/sandik/" aria-current="page">Chests</a><a href="/hu/takvim/">Calendar</a><a href="/hu/iletisim/">Contact</a></nav>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/hu/">M2 Tools</a><a href="/hu/okey/">Okey</a><a href="/hu/kral/">Kapd el a Királyt</a><a href="/hu/yut/">Yut Nori</a><a href="/hu/kahin/">Látnokok párbaja</a><a href="/hu/sandik/" aria-current="page">Ládák</a><a href="/hu/takvim/">Naptár</a><a href="/hu/iletisim/">Kapcsolat</a></nav>
 
 <header class="band top">
   <div>
-    <h1>Chest Calculator</h1>
-    <p>How many chests will your decks or sets give? Pick the event and enter a number to see the expected bronze, silver and gold chests when playing with the assistant, and your chance of at least one gold.</p>
+    <h1>Ládakalkulátor</h1>
+    <p>Hány ládát hoznak a paklijaid vagy készleteid? Válaszd ki az eseményt, írj be egy számot, és nézd meg, hány bronz-, ezüst- és aranyládára számíthatsz az asszisztenssel játszva, és mekkora az esélyed legalább egy aranyra.</p>
   </div>
 </header>
 
 <main class="band wrap">
 <div>
   <section class="panel">
-    <div class="tabs" id="tabs" role="group" aria-label="Event">
+    <div class="tabs" id="tabs" role="group" aria-label="Esemény">
       <button data-e="okey" aria-pressed="true">Okey</button>
       <button data-e="yut" aria-pressed="false">Yut Nori</button>
-      <button data-e="kahin" aria-pressed="false">Seer Duel</button>
-      <button data-e="kral" aria-pressed="false">Catch the King</button>
+      <button data-e="kahin" aria-pressed="false">Látnokok párbaja</button>
+      <button data-e="kral" aria-pressed="false">Kapd el a Királyt</button>
     </div>
-    <div class="inrow"><input type="number" id="n" min="1" max="999" value="20" aria-label="Number of games"><span id="unit" class="why" style="margin:0">decks (games)</span></div>
-    <input type="range" id="r" min="1" max="200" value="20" aria-label="Number of games slider" style="width:100%;accent-color:var(--gold)">
+    <div class="inrow"><input type="number" id="n" min="1" max="999" value="20" aria-label="Játékok száma"><span id="unit" class="why" style="margin:0">pakli (játék)</span></div>
+    <input type="range" id="r" min="1" max="200" value="20" aria-label="Játékszám csúszka" style="width:100%;accent-color:var(--gold)">
     <div id="out"></div>
   </section>
 </div>
 <div>
   <section class="panel">
-    <h2>How is it calculated?</h2>
+    <h2>Hogyan számoljuk?</h2>
     <p class="why" id="how"></p>
-    <p class="why">Each game is independent; lucky and unlucky streaks are normal. Results are averages, not guarantees.</p>
+    <p class="why">Minden játék független; a szerencsés és a balszerencsés sorozatok normálisak. Az eredmények átlagok, nem garanciák.</p>
   </section>
   <section class="panel">
-    <h2>Assistants</h2>
-    <p class="why"><a href="/hu/okey/">Okey assistant</a> · <a href="/hu/yut/">Yut Nori assistant</a> · <a href="/hu/kahin/">Seer Duel card tracker</a> · <a href="/hu/kral/">Catch the King assistant</a></p>
+    <h2>Asszisztensek</h2>
+    <p class="why"><a href="/hu/okey/">Okey asszisztens</a> · <a href="/hu/yut/">Yut Nori asszisztens</a> · <a href="/hu/kahin/">Lapszámláló a Látnokok párbajához</a> · <a href="/hu/kral/">Kapd el a Királyt asszisztens</a></p>
   </section>
 </div>
 </main>
 
-<footer class="m2foot"><div class="m2links"><a href="/hu/okey/">Okey assistant</a><a href="/hu/okey/ekran/">Screen reader</a><a href="/hu/kral/">Catch the King</a><a href="/hu/yut/">Yut Nori</a><a href="/hu/kahin/">Seer Duel</a><a href="/hu/sandik/">Chest calculator</a><a href="/hu/takvim/">Event calendar</a><a href="/hu/duyurular/">News</a><a href="/hu/iletisim/">Contact</a><a href="/hu/gizlilik/">Privacy</a></div>M2 Tools offers independent, free tools for Metin2 players. It is not affiliated with Gameforge or Metin2 and is not an official tool. Metin2 is a trademark of Gameforge 4D GmbH.<br>All calculations run in your browser; your game data is never sent to a server.</footer>
+<footer class="m2foot"><div class="m2links"><a href="/hu/okey/">Okey asszisztens</a><a href="/hu/okey/ekran/">Képernyőolvasó</a><a href="/hu/kral/">Kapd el a Királyt</a><a href="/hu/yut/">Yut Nori</a><a href="/hu/kahin/">Látnokok párbaja</a><a href="/hu/sandik/">Ládakalkulátor</a><a href="/hu/takvim/">Eseménynaptár</a><a href="/hu/duyurular/">Hírek</a><a href="/hu/iletisim/">Kapcsolat</a><a href="/hu/gizlilik/">Adatvédelem</a></div>Az M2 Tools független, ingyenes eszközöket kínál Metin2-játékosoknak. Nem állunk kapcsolatban a Gameforge-dzsal vagy a Metin2-vel, és ez nem hivatalos eszköz. A Metin2 a Gameforge 4D GmbH védjegye.<br>Minden számítás a böngésződben fut; a játékadataid soha nem kerülnek szerverre.</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -77,10 +77,10 @@ const pf=t=>LANG==='tr'?'%'+t:t+'%';
 const pct=p=>p>=0.9995?pf('100'):p<0.0005?pf('0'):pf((p*100).toFixed(p<0.1?1:0).replace('.',LANG==='en'?'.':','));
 /* asistanla yapılan test oyunlarının sonuçları */
 const EV={
-  okey:{unit:'decks (games)',g:0.099,s:0.746,how:'In 7,500 test games the Okey assistant finished 74.6% of games with at least 300 points (silver) and 9.9% with 400 or more (gold). The calculation uses these rates.'},
-  yut:{unit:'Yut Nori boards (games)',g:0.213,s:0.720,how:'In test games the Yut Nori assistant got at least a silver trophy (150+) 72% of the time and a gold trophy (220+) 21%. Some Yut rules are assumptions, so these rates will be updated when the event returns.'},
-  kral:{unit:'King decks',g:null,s:null,how:'The Catch the King 5 rule was fixed and the model is being retrained for it. Rates will be added once training is done.'},
-  kahin:{unit:'tarot sets (games)',how:'In Seer Duel coins = rounds you win, plus the difference as bonus if you win the duel. When the computer plays randomly you get 4.6 coins per game on average; we calculated the exact distribution. Chests: bronze 4, silver 35, gold 60 coins.'}
+  okey:{unit:'pakli (játék)',g:0.099,s:0.746,how:'7500 tesztjátékban az Okey asszisztens a játékok 74,6%-át legalább 300 ponttal (ezüst), 9,9%-át 400 vagy több ponttal (arany) zárta. A számítás ezeket az arányokat használja.'},
+  yut:{unit:'Yut Nori tábla (játék)',g:0.213,s:0.720,how:'Tesztjátékokban a Yut Nori asszisztens az esetek 72%-ában legalább ezüst trófeát (150+), 21%-ában arany trófeát (220+) szerzett. A Yut néhány szabálya feltevés, ezért ezeket az arányokat frissítjük, amikor az esemény visszatér.'},
+  kral:{unit:'Király-pakli',g:null,s:null,how:'A Kapd el a Királyt 5-ös szabályát javítottuk, és a modellt újratanítjuk. Az arányokat a tanítás végén tesszük közzé.'},
+  kahin:{unit:'tarotkészlet (játék)',how:'A Látnokok párbajában érme = megnyert körök száma, plusz a különbség bónuszként, ha megnyered a párbajt. Ha a gép véletlenszerűen játszik, játékonként átlagosan 4,6 érme jön ki; a pontos eloszlást kiszámoltuk. Ládák: bronz 4, ezüst 35, arany 60 érme.'}
 };
 const KAHIN=[3e-6,.001383,.040024,.235742,.344902,.081002,.160155,.083705,.01121,.03446,.005928,9.9e-5,.001359,2.5e-5,0,3e-6];
 let ev='okey';
@@ -89,17 +89,17 @@ function kahinDist(n){let d=[1];for(let g=0;g<n;g++){const nd=new Array(d.length
 function render(){
   const n=Math.max(1,Math.min(999,+$('n').value||1)),E=EV[ev];$('unit').textContent=E.unit;$('how').textContent=E.how;
   let h='';
-  if(ev==='kral'){h='<p class="why" style="margin-top:16px">Catch the King rates will appear here once the new model is trained. Until then you can use the <a href="/hu/kral/">Catch the King assistant</a> .</p>'}
+  if(ev==='kral'){h='<p class="why" style="margin-top:16px">A Kapd el a Királyt arányai itt jelennek meg, amint az új modell betanult. Addig is használhatod a <a href="/hu/kral/">Kapd el a Királyt asszisztenst</a> .</p>'}
   else if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
     const gold=Math.floor(mean/60),rest=mean-gold*60;
-    h=`<div class="chests"><div class="ch g"><b>${(mean/60).toFixed(1)}</b><span>gold chests’ worth of coins</span></div><div class="ch s"><b>${(mean/35).toFixed(1)}</b><span>silver chests’ worth of coins</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>expected coins</span></div></div>
-    <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} coins+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>
-    <p class="why" style="margin-top:12px">${n} games you collect about ${Math.round(mean)} coins on average. One gold chest (60 coins) takes about 13 games.</p>`}
+    h=`<div class="chests"><div class="ch g"><b>${(mean/60).toFixed(1)}</b><span>aranyládányi érme</span></div><div class="ch s"><b>${(mean/35).toFixed(1)}</b><span>ezüstládányi érme</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>várható érme</span></div></div>
+    <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} érme+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>
+    <p class="why" style="margin-top:12px">${n} játék alatt átlagosan kb. ${Math.round(mean)} érmét gyűjtesz. Egy aranyládához (60 érme) átlagosan kb. 13 játék kell.</p>`}
   else{const g=E.g,s=E.s-E.g,z=1-E.s,eg=n*g,es=n*s,ez=n*z;
     const need=Math.ceil(Math.log(0.1)/Math.log(1-g));
-    h=`<div class="chests"><div class="ch g"><b>${eg.toFixed(1)}</b><span>gold chests</span></div><div class="ch s"><b>${es.toFixed(1)}</b><span>silver chests</span></div><div class="ch z"><b>${ez.toFixed(1)}</b><span>bronze chests</span></div></div>
-    <div class="bars">${[1,2,3,5,10].map(k=>`<div class="brow"><span>at least ${k} gold</span><div><i style="width:${binomAtLeast(n,g,k)*100}%"></i></div><em>${pct(binomAtLeast(n,g,k))}</em></div>`).join('')}</div>
-    <p class="why" style="margin-top:12px">For a 90% chance of at least one gold you need about ${need} games.</p>`}
+    h=`<div class="chests"><div class="ch g"><b>${eg.toFixed(1)}</b><span>aranyláda</span></div><div class="ch s"><b>${es.toFixed(1)}</b><span>ezüstláda</span></div><div class="ch z"><b>${ez.toFixed(1)}</b><span>bronzláda</span></div></div>
+    <div class="bars">${[1,2,3,5,10].map(k=>`<div class="brow"><span>legalább ${k} arany</span><div><i style="width:${binomAtLeast(n,g,k)*100}%"></i></div><em>${pct(binomAtLeast(n,g,k))}</em></div>`).join('')}</div>
+    <p class="why" style="margin-top:12px">Ahhoz, hogy 90% eséllyel legyen legalább egy aranyad, kb. ${need} játék kell.</p>`}
   $('out').innerHTML=h;
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ev=b.dataset.e;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
