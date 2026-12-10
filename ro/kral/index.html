@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metin2 Catch the King Assistant – AI Shows Which Card to Flip | M2 Tools</title>
-<meta name="description" content="AI assistant for the Metin2 Catch the King event: shows which card to flip on the 5x5 board, the 5-trap risk and your silver and gold King’s Loot chances.">
+<title>Asistent Prinde Regele Metin2 – AI-ul arată ce carte să întorci | M2 Tools</title>
+<meta name="description" content="Asistent AI pentru evenimentul Prinde Regele din Metin2: arată ce carte să întorci pe tabla 5x5, riscul capcanei lui 5 și șansele la Prada Regelui de argint și aur.">
 <link rel="canonical" href="https://m2tools.net/ro/kral/">
-<meta property="og:title" content="Metin2 Catch the King Assistant | M2 Tools"><meta property="og:description" content="Which card should I flip? The AI shows the best move on the 5x5 board and your chest chances."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/ro/kral/">
+<meta property="og:title" content="Asistent Prinde Regele Metin2 | M2 Tools"><meta property="og:description" content="Ce carte să întorc? AI-ul arată cea mai bună mutare pe tabla 5x5 și șansele la cufere."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/ro/kral/">
 <meta name="theme-color" content="#0b211e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%225%22 y=%222%22 width=%2222%22 height=%2228%22 rx=%224%22 fill=%22%23f7efdc%22 stroke=%22%23d9ab4a%22 stroke-width=%222%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23cf3b33%22 font-family=%22Georgia%22%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,86 +40,86 @@
 <link rel="alternate" hreflang="tr" href="https://m2tools.net/ro/kral/"><link rel="alternate" hreflang="en" href="https://m2tools.net/en/kral/"><link rel="alternate" hreflang="de" href="https://m2tools.net/de/kral/"><link rel="alternate" hreflang="pl" href="https://m2tools.net/pl/kral/"><link rel="alternate" hreflang="ro" href="https://m2tools.net/ro/kral/"><link rel="alternate" hreflang="es" href="https://m2tools.net/es/kral/"><link rel="alternate" hreflang="it" href="https://m2tools.net/it/kral/"><link rel="alternate" hreflang="pt" href="https://m2tools.net/pt/kral/"><link rel="alternate" hreflang="cs" href="https://m2tools.net/cs/kral/"><link rel="alternate" hreflang="hu" href="https://m2tools.net/hu/kral/"><link rel="alternate" hreflang="el" href="https://m2tools.net/el/kral/"><link rel="alternate" hreflang="x-default" href="https://m2tools.net/en/kral/">
 </head>
 <body>
-<nav class="m2nav" aria-label="Site"><a class="brand" href="/ro/">M2 Tools</a><a href="/ro/okey/">Okey</a><a href="/ro/kral/" aria-current="page">Catch the King</a><a href="/ro/yut/">Yut Nori</a><a href="/ro/kahin/">Seer Duel</a><a href="/ro/sandik/">Chests</a><a href="/ro/takvim/">Calendar</a><a href="/ro/iletisim/">Contact</a></nav>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/ro/">M2 Tools</a><a href="/ro/okey/">Okey</a><a href="/ro/kral/" aria-current="page">Prinde Regele</a><a href="/ro/yut/">Yut Nori</a><a href="/ro/kahin/">Duelul Clarvăzătorilor</a><a href="/ro/sandik/">Cufere</a><a href="/ro/takvim/">Calendar</a><a href="/ro/iletisim/">Contact</a></nav>
 
 <header class="band top">
   <div>
-    <h1>Catch the King Assistant</h1>
-    <p>Let the AI tell you which card to flip. Enter the cards you reveal; it weighs the 5-trap risk, the row bonus and where the King might be.</p>
+    <h1>Asistent Prinde Regele</h1>
+    <p>Lasă AI-ul să-ți spună ce carte să întorci. Introdu cărțile descoperite; cântărește riscul capcanei lui 5, bonusul de rând și unde ar putea fi Regele.</p>
   </div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="Mode">
-      <button id="mSim" aria-pressed="true">Simulation</button>
-      <button id="mReal" aria-pressed="false">Real game</button>
-      <button id="mDay" aria-pressed="false">Daily board</button>
+    <div class="seg" role="group" aria-label="Mod">
+      <button id="mSim" aria-pressed="true">Simulare</button>
+      <button id="mReal" aria-pressed="false">Joc real</button>
+      <button id="mDay" aria-pressed="false">Tabla zilei</button>
     </div>
-    <button class="btn" id="bPip">Always-on-top window</button>
-    <button class="btn" id="newG">New game</button>
+    <button class="btn" id="bPip">Fereastră mereu deasupra</button>
+    <button class="btn" id="newG">Joc nou</button>
   </div>
 </header>
 
 <main class="band wrap">
 <div id="app">
-  <section class="panel" aria-label="Table">
+  <section class="panel" aria-label="Masă">
     <div class="scorebar">
-      <div class="big" id="sc">0<small>points</small></div>
-      <div class="bar"><i id="barI"></i><b style="left:61.5%"></b><span style="left:61.5%">400 <em>Silver</em></span><b style="left:84.6%"></b><span style="left:84.6%">550 <em>Gold</em></span></div>
-      <div class="side"><b id="cur">1</b>your card</div>
+      <div class="big" id="sc">0<small>puncte</small></div>
+      <div class="bar"><i id="barI"></i><b style="left:61.5%"></b><span style="left:61.5%">400 <em>Argint</em></span><b style="left:84.6%"></b><span style="left:84.6%">550 <em>Aur</em></span></div>
+      <div class="side"><b id="cur">1</b>cartea ta</div>
     </div>
-    <div class="hand" id="hand" aria-label="Cards in your hand, in order"></div>
+    <div class="hand" id="hand" aria-label="Cărțile din mână, în ordine"></div>
     <div class="board" id="board"></div>
     <div class="inp" id="inp" hidden></div>
   </section>
   <section class="panel" aria-live="polite">
-    <h2 class="hideinpip">AI suggestion</h2>
-    <div class="sug" id="sug">Loading model…</div>
+    <h2 class="hideinpip">Sugestia AI</h2>
+    <div class="sug" id="sug">Se încarcă modelul…</div>
     <p class="why" id="why"></p>
     <div id="dbox" hidden style="margin:0 0 14px"></div>
     <div class="stats">
-      <div class="stat"><b id="sMean">–</b><span>expected final score</span></div>
-      <div class="stat"><b id="sSil">–</b><span>silver chance (400+)</span></div>
-      <div class="stat"><b id="sGold">–</b><span>gold chance (550+)</span></div>
+      <div class="stat"><b id="sMean">–</b><span>scor final estimat</span></div>
+      <div class="stat"><b id="sSil">–</b><span>șansă argint (400+)</span></div>
+      <div class="stat"><b id="sGold">–</b><span>șansă aur (550+)</span></div>
     </div>
-    <div class="opts">Goal:
-      <select id="obj"><option value="auto">Smart (recommended)</option><option value="ort">Highest average</option><option value="gum">Secure silver</option><option value="alt">Go for gold</option></select>
+    <div class="opts">Obiectiv:
+      <select id="obj"><option value="auto">Inteligent (recomandat)</option><option value="ort">Cea mai mare medie</option><option value="gum">Asigură argintul</option><option value="alt">Joacă pentru aur</option></select>
     </div>
     <div class="acts">
-      <button class="btn pri" id="bApply">Apply suggestion</button>
-      <button class="btn" id="bUndo">Undo</button>
+      <button class="btn pri" id="bApply">Aplică sugestia</button>
+      <button class="btn" id="bUndo">Anulează</button>
     </div>
     <div class="model hideinpip" id="model"></div>
   </section>
 </div>
 <div>
   <section class="panel seclog">
-    <h2>Move history</h2>
+    <h2>Istoricul mutărilor</h2>
     <ol class="log" id="log"></ol>
   </section>
   <section class="panel">
-    <h2>How to use</h2>
-    <p class="why"><b>Simulation:</b> the board is shuffled at random; click cards to try a game.<br><b>Real game:</b> when you flip a card in the game, click the same square here and pick the revealed card and the 5 warning. Score, row bonus and your current card update automatically.</p>
-    <p class="why"><b>Small number on squares:</b> your expected final score if you flip that square. The glowing square is the best.</p>
+    <h2>Cum se folosește?</h2>
+    <p class="why"><b>Simulare:</b> tabla e amestecată la întâmplare; dă clic pe cărți și încearcă un joc.<br><b>Joc real:</b> când întorci o carte în joc, dă clic aici pe același pătrat și alege cartea descoperită și avertismentul pentru 5. Punctele, bonusul de rând și cartea curentă se actualizează singure.</p>
+    <p class="why"><b>Numărul mic de pe pătrate:</b> scorul final estimat dacă întorci acel pătrat. Pătratul luminat e cel mai bun.</p>
   </section>
 </div>
 </main>
 
 <section class="band rules">
 <div class="panel">
-  <h2>Catch the King rules</h2>
-  <p>The board has 25 face-down cards: seven 1s, four 2s, five 3s, five 4s, three 5s and one King. Your hand holds, in order, five 1s, two 2s, two 3s, one 4, one 5 and the King; you always start with the lowest card.</p>
+  <h2>Regulile Prinde Regele</h2>
+  <p>Pe tablă sunt 25 de cărți cu fața în jos: șapte de 1, patru de 2, cinci de 3, cinci de 4, trei de 5 și un Rege. În mână ai, în ordine, cinci de 1, doi de 2, doi de 3, un 4, un 5 și Regele; începi mereu cu cea mai mică carte.</p>
   <ul>
-    <li><b>If your card is higher</b> you score the revealed card (1=10 … 5=50) and flip another card with the same card.</li>
-    <li><b>If equal</b> you score it and move on to your next card. <b>If lower</b> no points, move on to the next card.</li>
-    <li><b>5 trap:</b> if you flip a square touching a 5 (face-up or face-down) while holding your 5, your 5 burns and you score nothing.</li>
-    <li><b>King:</b> your last card is the King. Find the King in one move for 100 points; the game ends either way.</li>
-    <li><b>Row bonus:</b> +10 when a whole row or column is revealed.</li>
-    <li>Reward: under 400 bronze, 400–549 silver, 550 and above gold King’s Loot. Every deck you wager gives one chest.</li>
+    <li><b>Dacă ai carte mai mare</b> primești punctele cărții descoperite (1=10 … 5=50) și mai întorci una cu aceeași carte.</li>
+    <li><b>Dacă e egală</b> primești punctele și treci la următoarea carte. <b>Dacă e mai mică</b> fără puncte, treci la următoarea carte.</li>
+    <li><b>Capcana lui 5:</b> dacă, ținând 5-ul tău, întorci un pătrat care atinge un 5 (descoperit sau nu), 5-ul tău arde și nu primești puncte.</li>
+    <li><b>Regele:</b> ultima ta carte e Regele. Găsește Regele dintr-o mutare și primești 100 de puncte; jocul se termină oricum.</li>
+    <li><b>Bonus de rând:</b> +10 când un rând sau o coloană întreagă e descoperită.</li>
+    <li>Recompensă: sub 400 bronz, 400–549 argint, de la 550 Prada Regelui de aur. Fiecare pachet pariat dă un cufăr.</li>
   </ul>
-  <div class="warn"><b>Assumptions:</b> The 5 trap counts all 8 directions, including diagonals. The game shows whether there is a face-down 5 next to the card you flipped; this is very valuable, so always enter it. While you hold your 5, squares touching a 5 (face-up or face-down) are marked “burns”. Because the 5 rule was fixed, the model is being retrained; until then the old model runs with this rule as a safeguard. If you forgot to check the warning on a card, choose “didn’t see”. If the King was revealed earlier with a number card, the King move scores nothing. We will compare with the real game and correct this when the event returns.</div>
+  <div class="warn"><b>Presupuneri:</b> Capcana lui 5 numără toate cele 8 direcții, inclusiv diagonalele. Jocul arată dacă lângă cartea întoarsă e un 5 cu fața în jos; informația e foarte valoroasă, așa că introdu-o mereu. Cât ții 5-ul, pătratele care ating un 5 (descoperit sau nu) sunt marcate „arde”. Pentru că regula lui 5 a fost corectată, modelul e reantrenat; până atunci modelul vechi rulează cu această regulă ca protecție. Dacă ai uitat să verifici avertismentul la o carte, alege „n-am văzut”. Dacă Regele a fost descoperit mai devreme cu o carte cu număr, mutarea cu Regele nu aduce nimic. Vom compara cu jocul real și vom corecta când revine evenimentul.</div>
 </div>
 </section>
 
-<footer class="m2foot"><div class="m2links"><a href="/ro/okey/">Okey assistant</a><a href="/ro/okey/ekran/">Screen reader</a><a href="/ro/kral/">Catch the King</a><a href="/ro/yut/">Yut Nori</a><a href="/ro/kahin/">Seer Duel</a><a href="/ro/sandik/">Chest calculator</a><a href="/ro/takvim/">Event calendar</a><a href="/ro/duyurular/">News</a><a href="/ro/iletisim/">Contact</a><a href="/ro/gizlilik/">Privacy</a></div>M2 Tools offers independent, free tools for Metin2 players. It is not affiliated with Gameforge or Metin2 and is not an official tool. Metin2 is a trademark of Gameforge 4D GmbH.<br>All calculations run in your browser; your game data is never sent to a server.</footer>
+<footer class="m2foot"><div class="m2links"><a href="/ro/okey/">Asistent Okey</a><a href="/ro/okey/ekran/">Cititor de ecran</a><a href="/ro/kral/">Prinde Regele</a><a href="/ro/yut/">Yut Nori</a><a href="/ro/kahin/">Duelul Clarvăzătorilor</a><a href="/ro/sandik/">Calculator de cufere</a><a href="/ro/takvim/">Calendarul evenimentelor</a><a href="/ro/duyurular/">Noutăți</a><a href="/ro/iletisim/">Contact</a><a href="/ro/gizlilik/">Confidențialitate</a></div>M2 Tools oferă unelte independente și gratuite pentru jucătorii de Metin2. Nu suntem afiliați cu Gameforge sau Metin2 și nu suntem o unealtă oficială. Metin2 este marcă înregistrată a Gameforge 4D GmbH.<br>Toate calculele rulează în browserul tău; datele tale din joc nu ajung niciodată pe un server.</footer>
 
 <script src="/assets/m2.ro.js"></script>
 <script>
@@ -165,9 +165,9 @@ function step(st,a,v,hint){const c=HAND[st.h],isK=c===6,trap=c===5&&!isK&&(hint=
   const hi=!isK&&!trap&&c>v,eq=!isK&&!trap&&c===v;let gain=(hi||eq)?10*v:0;if(isK&&v===6)gain+=100;
   const r=a/5|0,col=a%5;let bonus=0;if([0,1,2,3,4].every(k=>st.rv[r*5+k]))bonus+=10;if([0,1,2,3,4].every(k=>st.rv[k*5+col]))bonus+=10;
   st.score+=gain+bonus;
-  let t=`${NM(c)} with ${'ABCDE'[col]}${r+1} → ${NM(v)}: `;
-  t+=isK?(v===6?'King caught! +100':'not the King, game over'):trap?'5 trap, no points':hi?`+${gain}, same card again`:eq?`+${gain}, equal`:'lower, no points';
-  if(bonus)t+=` · row bonus +${bonus}`;st.log.push(t);
+  let t=`${NM(c)} cu ${'ABCDE'[col]}${r+1} → ${NM(v)}: `;
+  t+=isK?(v===6?'Regele prins! +100':'nu e Regele, joc terminat'):trap?'capcana lui 5, fără puncte':hi?`+${gain}, aceeași carte din nou`:eq?`+${gain}, egal`:'mai mică, fără puncte';
+  if(bonus)t+=` · bonus de rând +${bonus}`;st.log.push(t);
   if(!hi&&!isK)st.h++;
   if(isK||st.rv.every(x=>x))st.over=true;
 }
@@ -185,36 +185,36 @@ function render(){
   const em=new Map((evals||[]).map(x=>[x.i,x]));
   let h='';for(let i=0;i<25;i++){const v=S.rv[i],x=em.get(i);
     if(v)h+=`<button class="cell rv v${v}" disabled aria-label="${'ABCDE'[i%5]}${(i/5|0)+1}: ${NM(v)}">${NM(v)}${S.hint[i]===1?'<span class="hn y" title="yanında kapalı 5 vardı">5!</span>':S.hint[i]===2?'<span class="hn n" title="yanında kapalı 5 yoktu">✓</span>':''}</button>`;
-    else h+=`<button class="cell h${best&&best.i===i?' best':''}${selCell===i?' sel':''}" data-i="${i}" aria-label="${'ABCDE'[i%5]}${(i/5|0)+1} face-down">${x?`<span class="q">${x.burn?'yakar':Math.round(x.e)}</span>`:''}</button>`}
+    else h+=`<button class="cell h${best&&best.i===i?' best':''}${selCell===i?' sel':''}" data-i="${i}" aria-label="${'ABCDE'[i%5]}${(i/5|0)+1} cu fața în jos">${x?`<span class="q">${x.burn?'yakar':Math.round(x.e)}</span>`:''}</button>`}
   E.board.innerHTML=h;
   if(S.over&&S.daily){const k='kralGun:'+S.daily;let rec={};try{rec=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
     if(rec.ai==null&&net)rec.ai=aiOnBoard(S.board);if(rec.best==null||S.score>rec.best)rec.best=S.score;try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
-    const ai=rec.ai,me=S.score,res=me>ai?'You beat the AI!':me===ai?'It’s a tie with the AI!':'The AI is ahead this time.';
-    const txt=`M2 Tools · Daily Catch the King board (${S.daily.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (with the assistant’s help)':''}. Try it: m2tools.net/en/kral/?gun`;
-    E.sug.textContent=`Daily board finished: ${me} points · ${res}`;E.why.textContent=`On the same board the AI scored ${ai} points.${rec.best>me?` Your best today: ${rec.best}.`:''}`;
-    E.dbox.hidden=false;E.dbox.innerHTML=`<div class="acts" style="margin-top:0"><button class="btn pri" data-share>Sonucu kopyala</button><button class="btn" data-again>Play the same board again</button></div>`;
-    E.dbox.querySelector('[data-share]').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Copied'},()=>prompt('Kopyala:',txt))};
+    const ai=rec.ai,me=S.score,res=me>ai?'Ai bătut AI-ul!':me===ai?'Egal cu AI-ul!':'De data asta AI-ul e în față.';
+    const txt=`M2 Tools · Tabla zilei Prinde Regele (${S.daily.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (cu ajutorul asistentului)':''}. Încearcă: m2tools.net/ro/kral/?gun`;
+    E.sug.textContent=`Tabla zilei terminată: ${me} puncte · ${res}`;E.why.textContent=`Pe aceeași tablă AI-ul a făcut ${ai} puncte.${rec.best>me?` Cel mai bun scor al tău azi: ${rec.best}.`:''}`;
+    E.dbox.hidden=false;E.dbox.innerHTML=`<div class="acts" style="margin-top:0"><button class="btn pri" data-share>Sonucu kopyala</button><button class="btn" data-again>Joacă din nou aceeași tablă</button></div>`;
+    E.dbox.querySelector('[data-share]').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Copiat'},()=>prompt('Kopyala:',txt))};
     E.dbox.querySelector('[data-again]').onclick=()=>{snap();S=fresh('sim',S.daily);selCell=null;render()};
     ['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
-  else if(S.over){E.sug.textContent=`Game over: ${S.score} points · ${S.score>=550?'Gold':S.score>=400?'Silver':'Bronze'} King’s Loot`;E.why.textContent='Use the button above for a new game.';['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
+  else if(S.over){E.sug.textContent=`Joc terminat: ${S.score} puncte · ${S.score>=550?'Aur':S.score>=400?'Argint':'Bronz'} Prada Regelui`;E.why.textContent='Folosește butonul de sus pentru un joc nou.';['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
   else if(best){const nm=`${'ABCDE'[best.i%5]}${(best.i/5|0)+1}`;const c=HAND[S.h];
-    E.sug.innerHTML=`<b style="color:var(--gold2)">${nm}</b> flip square`;
-    const m=effMode();E.why.textContent=(c===6?(S.rv.includes(6)?'The King is already revealed; this move scores nothing.':'Last card: you must find the King in one move.'):c===5?'You hold your 5: a square touching a 5 (face-up or face-down) burns it; don’t flip squares marked “burns”.':'')+(E.obj.value==='auto'?` (Smart: ${m==='gum'?'gold is no longer possible, securing silver':'playing for the highest average'})`:'');
+    E.sug.innerHTML=`<b style="color:var(--gold2)">${nm}</b> — întoarce acest pătrat`;
+    const m=effMode();E.why.textContent=(c===6?(S.rv.includes(6)?'Regele e deja descoperit; mutarea asta nu aduce nimic.':'Ultima carte: trebuie să găsești Regele dintr-o mutare.'):c===5?'Ții 5-ul: un pătrat care atinge un 5 (descoperit sau nu) îl arde; nu întoarce pătratele marcate „arde”.':'')+(E.obj.value==='auto'?` (Inteligent: ${m==='gum'?'aurul nu mai e posibil, asigură argintul':'joacă pentru cea mai mare medie'})`:'');
     E.sMean.textContent=Math.round(best.e);E.sSil.textContent=pct(best.p1);E.sGold.textContent=pct(best.p2)}
   if(!S.over)E.dbox.hidden=true;$('mSim').setAttribute('aria-pressed',S.mode==='sim'&&!S.daily);$('mReal').setAttribute('aria-pressed',S.mode==='real');$('mDay').setAttribute('aria-pressed',!!S.daily);
   E.bApply.disabled=!best||S.over;E.bUndo.disabled=!hist.length;
-  E.log.innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>No moves yet.</li>';E.log.scrollTop=1e9;
+  E.log.innerHTML=S.log.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Încă nicio mutare.</li>';E.log.scrollTop=1e9;
   renderInp();
 }
 function renderInp(){
   if(S.mode!=='real'||selCell==null||S.over){E.inp.hidden=true;return}
   E.inp.hidden=false;const c=HAND[S.h],nm=`${'ABCDE'[selCell%5]}${(selCell/5|0)+1}`;
-  let h=`<div class="picker"><span class="lbl">${nm} revealed card:</span>`;
+  let h=`<div class="picker"><span class="lbl">${nm} — carte descoperită:</span>`;
   for(let v=1;v<=6;v++)h+=`<button class="pk" data-v="${v}" aria-pressed="${inp.v===v}">${NM(v)}</button>`;
   h+='</div><div class="picker">';
-  if(c===5){h+=`<span class="lbl">Did your 5 burn?</span><button class="pk alt" data-h="1" aria-pressed="${inp.hint===1}">Yes, it burned</button><button class="pk alt" data-h="2" aria-pressed="${inp.hint===2}">No</button>`}
-  else if(c!==6){h+=`<span class="lbl">Did the game show a face-down 5 nearby?</span><button class="pk alt" data-h="1" aria-pressed="${inp.hint===1}">Yes</button><button class="pk alt" data-h="2" aria-pressed="${inp.hint===2}">No</button><button class="pk alt" data-h="0" aria-pressed="${inp.hint===0}">Didn’t see</button>`}
-  h+=`</div><div class="acts"><button class="btn pri" data-ok ${inp.v&&(c!==5||inp.hint)?'':'disabled'}>Save</button><button class="btn" data-x>Cancel</button></div>`;
+  if(c===5){h+=`<span class="lbl">Ți-a ars 5-ul?</span><button class="pk alt" data-h="1" aria-pressed="${inp.hint===1}">Da, a ars</button><button class="pk alt" data-h="2" aria-pressed="${inp.hint===2}">Nu</button>`}
+  else if(c!==6){h+=`<span class="lbl">A arătat jocul un 5 cu fața în jos alături?</span><button class="pk alt" data-h="1" aria-pressed="${inp.hint===1}">Da</button><button class="pk alt" data-h="2" aria-pressed="${inp.hint===2}">Nu</button><button class="pk alt" data-h="0" aria-pressed="${inp.hint===0}">N-am văzut</button>`}
+  h+=`</div><div class="acts"><button class="btn pri" data-ok ${inp.v&&(c!==5||inp.hint)?'':'disabled'}>Salvează</button><button class="btn" data-x>Renunță</button></div>`;
   E.inp.innerHTML=h}
 E.inp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.v){inp.v=+b.dataset.v;renderInp()}else if(b.dataset.h){inp.hint=+b.dataset.h;renderInp()}
@@ -232,7 +232,7 @@ $('mDay').onclick=()=>{if(S.daily===dayStr())return;snap();S=fresh('sim',dayStr(
 function setMode(m){if(S.mode===m&&!S.daily)return;snap();S=fresh(m);selCell=null;render()}
 $('mSim').onclick=()=>setMode('sim');$('mReal').onclick=()=>setMode('real');
 pipSetup($('bPip'),$('app'),E.why,{width:440,height:720});
-modelUI('kral',[29,30],E.model,n=>{net=n;render()}).then(n=>{net=n;render()}).catch(e=>{E.sug.textContent='Could not load model: '+e.message});
+modelUI('kral',[29,30],E.model,n=>{net=n;render()}).then(n=>{net=n;render()}).catch(e=>{E.sug.textContent='Modelul nu s-a putut încărca: '+e.message});
 if(/[?&]gun\b/.test(location.search))S=fresh('sim',dayStr());
 render();
 </script>

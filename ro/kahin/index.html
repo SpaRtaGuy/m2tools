@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metin2 Duel of the Seers Assistant – Track Your Opponent’s Cards | M2 Tools</title>
-<meta name="description" content="Card tracker for the Metin2 Duel of the Seers (tarot card game): calculates exactly which cards your opponent still holds and each of your cards’ chance to win this round.">
+<title>Asistent Duelul Clarvăzătorilor Metin2 – urmărește cărțile adversarului | M2 Tools</title>
+<meta name="description" content="Urmăritor de cărți pentru Duelul Clarvăzătorilor din Metin2 (joc de cărți de tarot): calculează exact ce cărți mai are adversarul și ce șansă de câștig are fiecare carte a ta în această rundă.">
 <link rel="canonical" href="https://m2tools.net/ro/kahin/">
-<meta property="og:title" content="Metin2 Seer Duel Assistant | M2 Tools"><meta property="og:description" content="Which cards does your opponent have left? Get the exact win chance for each of your cards."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/ro/kahin/">
+<meta property="og:title" content="Asistent Duelul Clarvăzătorilor Metin2 | M2 Tools"><meta property="og:description" content="Ce cărți i-au rămas adversarului? Șansa exactă de câștig pentru fiecare carte a ta."><meta property="og:type" content="website"><meta property="og:url" content="https://m2tools.net/ro/kahin/">
 <meta name="theme-color" content="#0b211e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%226%22 y=%222%22 width=%2220%22 height=%2228%22 rx=%223%22 fill=%22%231b1430%22 stroke=%22%23d9ab4a%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%23f3d58a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,20 +35,20 @@
 <link rel="alternate" hreflang="tr" href="https://m2tools.net/ro/kahin/"><link rel="alternate" hreflang="en" href="https://m2tools.net/en/kahin/"><link rel="alternate" hreflang="de" href="https://m2tools.net/de/kahin/"><link rel="alternate" hreflang="pl" href="https://m2tools.net/pl/kahin/"><link rel="alternate" hreflang="ro" href="https://m2tools.net/ro/kahin/"><link rel="alternate" hreflang="es" href="https://m2tools.net/es/kahin/"><link rel="alternate" hreflang="it" href="https://m2tools.net/it/kahin/"><link rel="alternate" hreflang="pt" href="https://m2tools.net/pt/kahin/"><link rel="alternate" hreflang="cs" href="https://m2tools.net/cs/kahin/"><link rel="alternate" hreflang="hu" href="https://m2tools.net/hu/kahin/"><link rel="alternate" hreflang="el" href="https://m2tools.net/el/kahin/"><link rel="alternate" hreflang="x-default" href="https://m2tools.net/en/kahin/">
 </head>
 <body>
-<nav class="m2nav" aria-label="Site"><a class="brand" href="/ro/">M2 Tools</a><a href="/ro/okey/">Okey</a><a href="/ro/kral/">Catch the King</a><a href="/ro/yut/">Yut Nori</a><a href="/ro/kahin/" aria-current="page">Seer Duel</a><a href="/ro/sandik/">Chests</a><a href="/ro/takvim/">Calendar</a><a href="/ro/iletisim/">Contact</a></nav>
+<nav class="m2nav" aria-label="Site"><a class="brand" href="/ro/">M2 Tools</a><a href="/ro/okey/">Okey</a><a href="/ro/kral/">Prinde Regele</a><a href="/ro/yut/">Yut Nori</a><a href="/ro/kahin/" aria-current="page">Duelul Clarvăzătorilor</a><a href="/ro/sandik/">Cufere</a><a href="/ro/takvim/">Calendar</a><a href="/ro/iletisim/">Contact</a></nav>
 
 <header class="band top">
   <div>
-    <h1>Seer Duel Assistant</h1>
-    <p>Enter the card you played, the opponent’s colour and the result; the assistant calculates exactly which cards the opponent still holds and each of your cards’ chance to win this round.</p>
+    <h1>Asistent Duelul Clarvăzătorilor</h1>
+    <p>Introdu cartea jucată, culoarea adversarului și rezultatul; asistentul calculează exact ce cărți mai are adversarul și ce șansă are fiecare carte a ta în această rundă.</p>
   </div>
   <div class="ctl">
-    <div class="seg" role="group" aria-label="Mode">
-      <button id="mSim" aria-pressed="true">Simulation</button>
-      <button id="mReal" aria-pressed="false">Real game</button>
+    <div class="seg" role="group" aria-label="Mod">
+      <button id="mSim" aria-pressed="true">Simulare</button>
+      <button id="mReal" aria-pressed="false">Joc real</button>
     </div>
-    <button class="btn" id="bPip">Always-on-top window</button>
-    <button class="btn" id="newG">New game</button>
+    <button class="btn" id="bPip">Fereastră mereu deasupra</button>
+    <button class="btn" id="newG">Joc nou</button>
   </div>
 </header>
 
@@ -56,57 +56,57 @@
 <div id="app">
   <section class="panel">
     <div class="scorebar">
-      <div class="big" id="sc">0<small>you</small></div>
+      <div class="big" id="sc">0<small>tu</small></div>
       <div class="why" style="margin:0" id="vs"></div>
-      <div class="side"><b id="coin">0</b>Seer Coins</div>
+      <div class="side"><b id="coin">0</b>Monede de Clarvăzător</div>
     </div>
-    <div class="lbl2" style="margin-top:0">Your cards (black = even, white = odd). Tap the card you played:</div>
+    <div class="lbl2" style="margin-top:0">Cărțile tale (negru = par, alb = impar). Apasă pe cartea jucată:</div>
     <div class="cards" id="mine"></div>
     <div id="inp"></div>
-    <div class="lbl2">Chance the opponent still holds it:</div>
+    <div class="lbl2">Șansa ca adversarul să o mai aibă:</div>
     <div class="prob" id="opp"></div>
   </section>
   <section class="panel" aria-live="polite">
     <div class="sug" id="sug"></div>
     <p class="why" id="why"></p>
     <table id="tbl"></table>
-    <div class="acts"><button class="btn" id="bUndo">Undo</button></div>
+    <div class="acts"><button class="btn" id="bUndo">Anulează</button></div>
   </section>
 </div>
 <div>
   <section class="panel seclog">
-    <h2>Rounds</h2>
+    <h2>Runde</h2>
     <ol class="log" id="log"></ol>
   </section>
   <section class="panel seclog">
-    <h2>Is the computer playing randomly?</h2>
-    <p class="why">Games you finish in real-game mode are stored in this browser. The assistant compares the win chances it gave each round with what actually happened. If the computer plays randomly the two stay close; a large gap means the computer follows a pattern that could be exploited.</p>
+    <h2>Joacă calculatorul la întâmplare?</h2>
+    <p class="why">Jocurile terminate în modul joc real sunt salvate în acest browser. Asistentul compară șansele de câștig date în fiecare rundă cu ce s-a întâmplat de fapt. Dacă calculatorul joacă la întâmplare, cele două rămân apropiate; o diferență mare arată că urmează un tipar care poate fi exploatat.</p>
     <div id="stat"></div>
-    <div class="acts"><button class="btn sm" id="bDl">Download records</button><button class="btn sm" id="bClr">Delete records</button></div>
+    <div class="acts"><button class="btn sm" id="bDl">Descarcă înregistrările</button><button class="btn sm" id="bClr">Șterge înregistrările</button></div>
   </section>
 </div>
 </main>
 
 <section class="band rules">
 <div class="panel">
-  <h2>Duel of the Seers rules</h2>
-  <p>You and the computer each start with nine tarot cards from 0 to 8. Even numbers are black, odd numbers are white. Each round you both play one card; the higher card scores 1 point, a tie scores nothing. You can’t see the opponent’s card: you only learn its colour and whether it was higher, lower or equal to yours.</p>
+  <h2>Regulile Duelului Clarvăzătorilor</h2>
+  <p>Tu și calculatorul începeți fiecare cu nouă cărți de tarot de la 0 la 8. Numerele pare sunt negre, cele impare albe. În fiecare rundă jucați câte o carte; cea mai mare primește 1 punct, la egalitate nimeni. Nu vezi cartea adversarului: afli doar culoarea ei și dacă a fost mai mare, mai mică sau egală cu a ta.</p>
   <ul>
-    <li><b>Coins:</b> you get as many Seer Coins as your points. Win the duel and you get the difference as bonus coins.</li>
-    <li><b>Chests:</b> bronze 4, silver 35, gold 60 coins. You can also donate coins for the ranking (15 coins).</li>
-    <li>Each game costs a Tarot Set (18 cards) and 30,000 Yang; up to 5 times a day.</li>
+    <li><b>Monede:</b> primești atâtea Monede de Clarvăzător câte puncte ai. Dacă câștigi duelul, primești diferența ca bonus.</li>
+    <li><b>Cufere:</b> bronz 4, argint 35, aur 60 de monede. Poți dona monede și pentru clasament (15 monede).</li>
+    <li>Fiecare joc costă un Set de Tarot (18 cărți) și 30.000 Yang; de cel mult 5 ori pe zi.</li>
   </ul>
-  <h3>Why is there no “best card” suggestion?</h3>
-  <p>If the computer picks its card at random, the order you play in doesn’t change your average coins: 4 wins on average, about 4.6 coins per game. We calculated this even with full knowledge of every computer card, and the result is the same. So the assistant only gives you exact facts: what the opponent has left and each card’s win chance this round. If the computer turns out to follow a pattern (see the check on the right), we will add suggestions.</p>
-  <div class="warn"><b>Assumption:</b> The calculations assume the computer picks one of its remaining cards at random; official sources don’t state this explicitly.</div>
+  <h3>De ce nu există sugestia „cea mai bună carte”?</h3>
+  <p>Dacă calculatorul își alege cartea la întâmplare, ordinea în care joci nu schimbă media monedelor: în medie 4 victorii, cam 4,6 monede pe joc. Am calculat asta chiar și cunoscând fiecare carte a calculatorului, iar rezultatul e același. De aceea asistentul îți dă doar fapte sigure: ce i-a rămas adversarului și ce șansă are fiecare carte în runda asta. Dacă se dovedește că calculatorul urmează un tipar (vezi verificarea din dreapta), vom adăuga sugestii.</p>
+  <div class="warn"><b>Presupunere:</b> Calculele presupun că calculatorul alege la întâmplare una dintre cărțile rămase; sursele oficiale nu spun asta explicit.</div>
 </div>
 </section>
 
-<footer class="m2foot"><div class="m2links"><a href="/ro/okey/">Okey assistant</a><a href="/ro/okey/ekran/">Screen reader</a><a href="/ro/kral/">Catch the King</a><a href="/ro/yut/">Yut Nori</a><a href="/ro/kahin/">Seer Duel</a><a href="/ro/sandik/">Chest calculator</a><a href="/ro/takvim/">Event calendar</a><a href="/ro/duyurular/">News</a><a href="/ro/iletisim/">Contact</a><a href="/ro/gizlilik/">Privacy</a></div>M2 Tools offers independent, free tools for Metin2 players. It is not affiliated with Gameforge or Metin2 and is not an official tool. Metin2 is a trademark of Gameforge 4D GmbH.<br>All calculations run in your browser; your game data is never sent to a server.</footer>
+<footer class="m2foot"><div class="m2links"><a href="/ro/okey/">Asistent Okey</a><a href="/ro/okey/ekran/">Cititor de ecran</a><a href="/ro/kral/">Prinde Regele</a><a href="/ro/yut/">Yut Nori</a><a href="/ro/kahin/">Duelul Clarvăzătorilor</a><a href="/ro/sandik/">Calculator de cufere</a><a href="/ro/takvim/">Calendarul evenimentelor</a><a href="/ro/duyurular/">Noutăți</a><a href="/ro/iletisim/">Contact</a><a href="/ro/gizlilik/">Confidențialitate</a></div>M2 Tools oferă unelte independente și gratuite pentru jucătorii de Metin2. Nu suntem afiliați cu Gameforge sau Metin2 și nu suntem o unealtă oficială. Metin2 este marcă înregistrată a Gameforge 4D GmbH.<br>Toate calculele rulează în browserul tău; datele tale din joc nu ajung niciodată pe un server.</footer>
 
 <script src="/assets/m2.ro.js"></script>
 <script>
-const CMP={1:'your card was higher',0:'equal','-1':'your card was lower'};
+const CMP={1:'cartea ta a fost mai mare',0:'egal','-1':'cartea ta a fost mai mică'};
 const pc=m=>{let c=0;while(m){m&=m-1;c++}return c};
 function fresh(mode){const opp=[0,1,2,3,4,5,6,7,8];for(let i=8;i>0;i--){const j=Math.random()*(i+1)|0;[opp[i],opp[j]]=[opp[j],opp[i]]}
   return {mode,opp:mode==='sim'?opp:null,mine:511,rounds:[],my:0,op:0,saved:false}}
@@ -125,27 +125,27 @@ function snap(){hist.push(JSON.stringify(S));if(hist.length>100)hist.shift()}
 function chance(marg,k){const res=[];for(let c=0;c<9;c++){if(!(S.mine>>c&1))continue;let w=0,t=0,l=0;for(let x=0;x<9;x++){const p=marg[x]/k;if(x<c)w+=p;else if(x===c)t+=p;else l+=p}res.push({c,w,t,l})}return res}
 function render(){
   const marg=posterior(S.rounds),t=S.rounds.length,k=9-t;
-  E.sc.firstChild.nodeValue=S.my;E.vs.innerHTML=`You <b>${S.my}</b> – <b>${S.op}</b> Computer · Round ${Math.min(t+1,9)}/9`;E.coin.textContent=coins(S.my,S.op);
-  let h='';for(let c=0;c<9;c++){const on=S.mine>>c&1;h+=`<button class="tc ${c%2?'w':'b'}${sel===c?' sel':''}" data-c="${c}" ${on&&t<9?'':'disabled'} aria-label="${c} ${c%2?'white':'black'}">${c}</button>`}
+  E.sc.firstChild.nodeValue=S.my;E.vs.innerHTML=`Tu <b>${S.my}</b> – <b>${S.op}</b> Calculator · Runda ${Math.min(t+1,9)}/9`;E.coin.textContent=coins(S.my,S.op);
+  let h='';for(let c=0;c<9;c++){const on=S.mine>>c&1;h+=`<button class="tc ${c%2?'w':'b'}${sel===c?' sel':''}" data-c="${c}" ${on&&t<9?'':'disabled'} aria-label="${c} ${c%2?'alb':'negru'}">${c}</button>`}
   E.mine.innerHTML=h;
-  if(!marg){E.opp.innerHTML='';E.sug.textContent='The results you entered contradict each other.';E.why.textContent='Fix the last round with “Undo”.';E.tbl.innerHTML='';return}
-  E.opp.innerHTML=[...marg].map((p,x)=>`<div title="${x}: ${pct(p)}"><i style="height:${p*100}%"></i><span>${x}<br>${p>0.995?'certain':p<0.005?'none':pct(p)}</span></div>`).join('');
-  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Game over: ${S.my}–${S.op}, ${cn} jeton`;E.why.textContent=S.my>S.op?'You won the duel and got the difference as bonus coins.':'Use the button above for a new game.';E.tbl.innerHTML='';
+  if(!marg){E.opp.innerHTML='';E.sug.textContent='Rezultatele introduse se contrazic.';E.why.textContent='Corectează ultima rundă cu „Anulează”.';E.tbl.innerHTML='';return}
+  E.opp.innerHTML=[...marg].map((p,x)=>`<div title="${x}: ${pct(p)}"><i style="height:${p*100}%"></i><span>${x}<br>${p>0.995?'sigur':p<0.005?'nu':pct(p)}</span></div>`).join('');
+  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Joc terminat: ${S.my}–${S.op}, ${cn} jeton`;E.why.textContent=S.my>S.op?'Ai câștigat duelul și ai primit diferența ca bonus.':'Folosește butonul de sus pentru un joc nou.';E.tbl.innerHTML='';
     if(S.mode==='real'&&!S.saved){S.saved=true;saveGame()}}
   else{const ch=chance(marg,k);const b=ch.reduce((a,c)=>c.w>a.w?c:a);
-    E.sug.innerHTML=`Card with the best win chance this round: <b style="color:var(--gold2)">${b.c}</b> (${pct(b.w)})`;
-    E.why.textContent='If the computer plays randomly, your play order doesn’t change the average coins; the table only shows this round’s odds. Spending high cards early leaves you weaker in later rounds.';
-    E.tbl.innerHTML='<tr><th>Your card</th><th class="n">wins</th><th class="n">tie</th><th class="n">loses</th></tr>'+ch.map(r=>`<tr class="${r.c===b.c?'best':''}"><td>${r.c} ${r.c%2?'(white)':'(black)'}</td><td class="n">${pct(r.w)}</td><td class="n">${pct(r.t)}</td><td class="n">${pct(r.l)}</td></tr>`).join('')}
+    E.sug.innerHTML=`Cartea cu cea mai mare șansă de câștig în această rundă: <b style="color:var(--gold2)">${b.c}</b> (${pct(b.w)})`;
+    E.why.textContent='Dacă calculatorul joacă la întâmplare, ordinea nu schimbă media monedelor; tabelul arată doar șansele rundei. Dacă folosești cărțile mari devreme, rămâi mai slab în rundele următoare.';
+    E.tbl.innerHTML='<tr><th>Cartea ta</th><th class="n">câștigă</th><th class="n">egal</th><th class="n">pierde</th></tr>'+ch.map(r=>`<tr class="${r.c===b.c?'best':''}"><td>${r.c} ${r.c%2?'(alb)':'(negru)'}</td><td class="n">${pct(r.w)}</td><td class="n">${pct(r.t)}</td><td class="n">${pct(r.l)}</td></tr>`).join('')}
   renderInp(marg,k);E.bUndo.disabled=!hist.length;
-  E.log.innerHTML=S.rounds.map((r,i)=>`<li>${r.c} played · opponent ${r.col?'white':'black'}, ${CMP[r.cmp]}${r.x!=null?` (opponent ${r.x})`:''}</li>`).join('')||'<li>No rounds yet.</li>';
+  E.log.innerHTML=S.rounds.map((r,i)=>`<li>${r.c} jucat · adversar ${r.col?'alb':'negru'}, ${CMP[r.cmp]}${r.x!=null?` (adversar ${r.x})`:''}</li>`).join('')||'<li>Încă nicio rundă.</li>';
   renderStat();
 }
 function renderInp(marg,k){if(S.mode!=='real'||sel==null||S.rounds.length>=9){E.inp.innerHTML='';return}
   const ok=(col,cmp)=>{const C=cset(sel,col,cmp);for(let x=0;x<9;x++)if((C>>x&1)&&marg[x]>1e-9)return true;return false};
   const okc=col=>[1,0,-1].some(cm=>ok(col,cm)),okm=cm=>inp.col==null?[0,1].some(co=>ok(co,cm)):ok(inp.col,cm);
-  E.inp.innerHTML=`<div class="picker"><span class="lbl">${sel} played. Opponent’s card colour:</span><button class="pk alt" data-col="0" aria-pressed="${inp.col===0}" ${okc(0)?'':'disabled'}>Black</button><button class="pk alt" data-col="1" aria-pressed="${inp.col===1}" ${okc(1)?'':'disabled'}>White</button></div>
-  <div class="picker"><span class="lbl">Result:</span><button class="pk alt" data-cmp="1" aria-pressed="${inp.cmp===1}" ${okm(1)?'':'disabled'}>I won</button><button class="pk alt" data-cmp="0" aria-pressed="${inp.cmp===0}" ${okm(0)?'':'disabled'}>Tie</button><button class="pk alt" data-cmp="-1" aria-pressed="${inp.cmp===-1}" ${okm(-1)?'':'disabled'}>I lost</button></div>
-  <div class="acts"><button class="btn pri" data-ok ${inp.col!=null&&inp.cmp!=null&&ok(inp.col,inp.cmp)?'':'disabled'}>Save</button><button class="btn" data-x>Cancel</button></div>`}
+  E.inp.innerHTML=`<div class="picker"><span class="lbl">${sel} jucat. Culoarea cărții adversarului:</span><button class="pk alt" data-col="0" aria-pressed="${inp.col===0}" ${okc(0)?'':'disabled'}>Negru</button><button class="pk alt" data-col="1" aria-pressed="${inp.col===1}" ${okc(1)?'':'disabled'}>Alb</button></div>
+  <div class="picker"><span class="lbl">Rezultat:</span><button class="pk alt" data-cmp="1" aria-pressed="${inp.cmp===1}" ${okm(1)?'':'disabled'}>Am câștigat</button><button class="pk alt" data-cmp="0" aria-pressed="${inp.cmp===0}" ${okm(0)?'':'disabled'}>Egal</button><button class="pk alt" data-cmp="-1" aria-pressed="${inp.cmp===-1}" ${okm(-1)?'':'disabled'}>Am pierdut</button></div>
+  <div class="acts"><button class="btn pri" data-ok ${inp.col!=null&&inp.cmp!=null&&ok(inp.col,inp.cmp)?'':'disabled'}>Salvează</button><button class="btn" data-x>Renunță</button></div>`}
 function addRound(c,col,cmp,x){const marg=posterior(S.rounds),k=9-S.rounds.length,ch=chance(marg,k).find(r=>r.c===c);
   S.rounds.push({c,col,cmp,x,pw:ch.w,pt:ch.t,pl:ch.l,col0:[...marg].reduce((s,p,xx)=>s+(xx%2===0?p/k:0),0)});S.mine&=~(1<<c);if(cmp>0)S.my++;else if(cmp<0)S.op++}
 E.mine.addEventListener('click',e=>{const b=e.target.closest('.tc');if(!b||b.disabled)return;const c=+b.dataset.c;
@@ -163,16 +163,16 @@ $('mSim').onclick=()=>setMode('sim');$('mReal').onclick=()=>setMode('real');
 /* ---------- kayıtlar ve rastgelelik kontrolü ---------- */
 function games(){try{return JSON.parse(localStorage.getItem('kahin_kayit')||'[]')}catch(e){return []}}
 function saveGame(){try{const g=games();g.push({t:Date.now(),r:S.rounds.map(r=>({c:r.c,col:r.col,cmp:r.cmp,pw:r.pw,pt:r.pt,pl:r.pl,col0:r.col0}))});localStorage.setItem('kahin_kayit',JSON.stringify(g))}catch(e){}}
-function renderStat(){const g=games();if(!g.length){E.stat.innerHTML='<p class="why">No real games saved yet.</p>';return}
+function renderStat(){const g=games();if(!g.length){E.stat.innerHTML='<p class="why">Încă niciun joc real salvat.</p>';return}
   let n=0,ew=0,et=0,el=0,aw=0,at=0,al=0,vw=0,vl=0,eb=0,ab=0,vb=0;
   for(const G of g)for(const r of G.r){n++;ew+=r.pw;et+=r.pt;el+=r.pl;vw+=r.pw*(1-r.pw);vl+=r.pl*(1-r.pl);aw+=r.cmp>0;at+=r.cmp===0;al+=r.cmp<0;eb+=r.col0;vb+=r.col0*(1-r.col0);ab+=r.col===0}
   const z=(a,e,v)=>v>0?((a-e)/Math.sqrt(v)):0,zs=[z(aw,ew,vw),z(al,el,vl),z(ab,eb,vb)];const mx=Math.max(...zs.map(Math.abs));
-  E.stat.innerHTML=`<table><tr><th>${g.length} games, ${n} rounds</th><th class="n">expected</th><th class="n">actual</th></tr>
-  <tr><td>Rounds you won</td><td class="n">${ew.toFixed(1)}</td><td class="n">${aw}</td></tr><tr><td>Tie</td><td class="n">${et.toFixed(1)}</td><td class="n">${at}</td></tr>
-  <tr><td>Rounds you lost</td><td class="n">${el.toFixed(1)}</td><td class="n">${al}</td></tr><tr><td>Opponent played black</td><td class="n">${eb.toFixed(1)}</td><td class="n">${ab}</td></tr></table>
-  <p class="why" style="margin-top:8px">${g.length<10?'Results become meaningful after at least 10 saved games.':mx>3?'<b class="bad">The gap is very large: the computer doesn’t seem to play randomly.</b> Download the records and send them to us, we’ll work out the pattern and add suggestions.':mx>2?'The gap is a bit large; save a few more games.':'<b class="ok">The computer seems to play randomly.</b>'}</p>`}
+  E.stat.innerHTML=`<table><tr><th>${g.length} jocuri, ${n} runde</th><th class="n">așteptat</th><th class="n">real</th></tr>
+  <tr><td>Runde câștigate</td><td class="n">${ew.toFixed(1)}</td><td class="n">${aw}</td></tr><tr><td>Egal</td><td class="n">${et.toFixed(1)}</td><td class="n">${at}</td></tr>
+  <tr><td>Runde pierdute</td><td class="n">${el.toFixed(1)}</td><td class="n">${al}</td></tr><tr><td>Adversarul a jucat negru</td><td class="n">${eb.toFixed(1)}</td><td class="n">${ab}</td></tr></table>
+  <p class="why" style="margin-top:8px">${g.length<10?'Rezultatul devine relevant după cel puțin 10 jocuri salvate.':mx>3?'<b class="bad">Diferența e foarte mare: se pare că calculatorul nu joacă la întâmplare.</b> Descarcă înregistrările și trimite-ni-le, descifrăm tiparul și adăugăm sugestii.':mx>2?'Diferența e cam mare; mai salvează câteva jocuri.':'<b class="ok">Se pare că calculatorul joacă la întâmplare.</b>'}</p>`}
 $('bDl').onclick=()=>{const b=new Blob([JSON.stringify(games())],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kahin-kayitlari.json';a.click()};
-$('bClr').onclick=()=>{if(confirm('Delete all saved Seer Duel games?')){localStorage.removeItem('kahin_kayit');render()}};
+$('bClr').onclick=()=>{if(confirm('Ștergi toate jocurile salvate din Duelul Clarvăzătorilor?')){localStorage.removeItem('kahin_kayit');render()}};
 pipSetup($('bPip'),$('app'),E.why,{width:460,height:640});
 render();
 </script>
