@@ -62,7 +62,7 @@ const now=new Date(),cm=now.getMonth();
 document.getElementById('year').innerHTML=AY.map((a,i)=>`<div class="mo${EVS.some(e=>e.m.includes(i))?' on':''}${i===cm?' now':''}" title="${EVS.filter(e=>e.m.includes(i)).map(e=>e.ad).join(', ')}">${a}</div>`).join('');
 const next=e=>{const d=e.m.map(m=>(m-cm+12)%12);return Math.min(...d)};
 document.getElementById('list').innerHTML=EVS.slice().sort((a,b)=>next(a)-next(b)).map(e=>{const n=next(e);
-  const durum=n===0?'<span class="badge">este mês</span>':`<span style="color:var(--mute);font-size:13px"> · daqui a cerca de ${n} ay sonra</span>`;
+  const durum=n===0?'<span class="badge">este mês</span>':`<span style="color:var(--mute);font-size:13px"> · daqui a cerca de ${n} meses</span>`;
   return `<div class="ev"><div><h3>${e.ad}${durum}</h3><p>Genelde: <b>${e.m.map(m=>AY[m]).join('–')}</b> · visto pela última vez: ${e.son}</p><p>${e.not}</p></div><a class="btn" href="${e.url}" style="text-decoration:none;text-align:center">${e.btn}</a></div>`}).join('');
 </script>
 </body>

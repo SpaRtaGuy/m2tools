@@ -93,7 +93,7 @@ function render(){
   else if(ev==='kahin'){const d=kahinDist(n),mean=4.597*n;let cum=0;const at=x=>{let s=0;for(let i=Math.ceil(x);i<d.length;i++)s+=d[i];return s};
     const gold=Math.floor(mean/60),rest=mean-gold*60;
     h=`<div class="chests"><div class="ch g"><b>${(mean/60).toFixed(1)}</b><span>złotych skrzyń w monetach</span></div><div class="ch s"><b>${(mean/35).toFixed(1)}</b><span>srebrnych skrzyń w monetach</span></div><div class="ch z"><b>${Math.round(mean)}</b><span>oczekiwane monety</span></div></div>
-    <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} jeton+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>
+    <div class="bars">${[60,120,180,35,70].filter(x=>x<=Math.max(60,mean*2)).map(x=>`<div class="brow"><span>${x} monet+</span><div><i style="width:${at(x)*100}%"></i></div><em>${pct(at(x))}</em></div>`).join('')}</div>
     <p class="why" style="margin-top:12px">${n} grach zbierzesz średnio około ${Math.round(mean)} monet. Złota skrzynia (60 monet) to średnio 13 gier.</p>`}
   else{const g=E.g,s=E.s-E.g,z=1-E.s,eg=n*g,es=n*s,ez=n*z;
     const need=Math.ceil(Math.log(0.1)/Math.log(1-g));

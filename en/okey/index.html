@@ -300,10 +300,10 @@ function aiOnDeck(deck0){let deck=deck0.slice(),h=[],score=0;const r=mul(2026121
 function dailyDone(){const d=S.daily,k='okeyGun:'+d;let rec={};try{rec=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
   if(rec.ai==null)rec.ai=aiOnDeck(S.deck0);if(rec.best==null||S.score>rec.best)rec.best=S.score;try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
   const ai=rec.ai,me=S.score,res=me>ai?'You beat the AI!':me===ai?'It’s a tie with the AI!':'The AI is ahead this time.';
-  const txt=`M2 Tools · Daily Okey hand (${d.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (with the assistant’s help)':''}. Try it: m2tools.net/en/okey/?gun`;
+  const txt=`M2 Tools · Daily Okey hand (${d.split('-').reverse().join('.')}): me ${me}, AI ${ai}${S.help?' (with the assistant’s help)':''}. Try it: m2tools.net/en/okey/?gun`;
   const box=$('dailyBox');box.hidden=false;
-  box.innerHTML=`<b>${res}</b> With the same deck the AI scored ${ai} points, you scored ${me}.${rec.best>me?` Your best today: ${rec.best}.`:''}${S.help?' You used the assistant’s suggestions in this hand.':''}<div class="acts" style="margin-top:10px"><button class="btn pri" id="dShare">Sonucu kopyala</button><button class="btn" id="dAgain">Play the same hand again</button></div>`;
-  $('dShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('dShare').textContent='Copied'},()=>{prompt('Kopyala:',txt)})};
+  box.innerHTML=`<b>${res}</b> With the same deck the AI scored ${ai} points, you scored ${me}.${rec.best>me?` Your best today: ${rec.best}.`:''}${S.help?' You used the assistant’s suggestions in this hand.':''}<div class="acts" style="margin-top:10px"><button class="btn pri" id="dShare">Copy result</button><button class="btn" id="dAgain">Play the same hand again</button></div>`;
+  $('dShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('dShare').textContent='Copied'},()=>{prompt('Copy:',txt)})};
   $('dAgain').onclick=()=>{snap();auto=false;S=fresh('sim',S.daily);sel.clear();render()};
   return {ai,me,res}}
 function refill(s){if(s.mode!=='sim')return;while(s.hand.length<5&&s.deck.length)s.hand.push(s.deck.shift())}
@@ -368,7 +368,7 @@ function think(){
   $('prog').style.width='0';$('bApply').disabled=true;
   const set=(a,b)=>{$('sug').innerHTML=a;$('why').textContent=b;pipRender()};
   if(!S.hand.length&&!nUnk){clear();auto=false;$('bAuto').textContent='Let the AI play';if(S.daily){set(`Daily hand finished: ${S.score} points`,`${chest(S.score)}. Calculating the AI’s result…`);setTimeout(()=>{if(my!==tok)return;const r=dailyDone();set(`Daily hand finished: ${S.score} points`,`${chest(S.score)}. ${r.res}`)},30);return}set(`Game over: ${S.score} points`,`${chest(S.score)} won. Start again with New game.`);return}
-  if(S.hand.length<5&&nUnk){set(`Desteden ${Math.min(5-S.hand.length,nUnk)} draw cards`,S.mode==='real'?'Click the deck in the game, then add the drawn cards to your hand from card tracking on the right.':'Drawing cards.');clear();return}
+  if(S.hand.length<5&&nUnk){set(`Click the deck and draw ${Math.min(5-S.hand.length,nUnk)} cards`,S.mode==='real'?'Click the deck in the game, then add the drawn cards to your hand from card tracking on the right.':'Drawing cards.');clear();return}
   const key=stateKey(),pool=[];for(let i=0;i<24;i++)if(unk&bit(i))pool.push(i);
   let seed=7;for(const ch of key)seed=Math.imul(seed^ch.charCodeAt(0),16777619);const r=mul(seed);
   set('Calculating…','Evaluating each card that could come from the deck for every move.');
@@ -478,7 +478,7 @@ $('bPlay').onclick=()=>{const t=TMAP.get([...sel].reduce((a,i)=>a|bit(i),0));if(
 $('bDisc').onclick=()=>{if(sel.size===1)doDisc([...sel][0])};
 $('bUndo').onclick=()=>{if(!hist.length)return;auto=false;$('bAuto').textContent='Let the AI play';S=JSON.parse(hist.pop());sel.clear();render()};
 $('bApply').onclick=apply;
-$('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Durdur':'Let the AI play';if(auto){if(best&&best.key===stateKey())apply();else think()}};
+$('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Stop':'Let the AI play';if(auto){if(best&&best.key===stateKey())apply();else think()}};
 $('newG').onclick=()=>{snap();auto=false;$('bAuto').textContent='Let the AI play';S=S.daily?fresh('sim',dayStr()):fresh(S.mode);sel.clear();render()};
 $('mDay').onclick=()=>{if(S.daily===dayStr())return;snap();auto=false;S=fresh('sim',dayStr());sel.clear();render()};
 $('mSim').onclick=()=>{if(S.mode==='sim'&&!S.daily)return;snap();S=fresh('sim');sel.clear();render()};

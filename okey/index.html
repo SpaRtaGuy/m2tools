@@ -368,7 +368,7 @@ function think(){
   $('prog').style.width='0';$('bApply').disabled=true;
   const set=(a,b)=>{$('sug').innerHTML=a;$('why').textContent=b;pipRender()};
   if(!S.hand.length&&!nUnk){clear();auto=false;$('bAuto').textContent='Yapay zeka oynasın';if(S.daily){set(`Günün eli bitti: ${S.score} puan`,`${chest(S.score)}. Yapay zekanın sonucu hesaplanıyor…`);setTimeout(()=>{if(my!==tok)return;const r=dailyDone();set(`Günün eli bitti: ${S.score} puan`,`${chest(S.score)}. ${r.res}`)},30);return}set(`Oyun bitti: ${S.score} puan`,`${chest(S.score)} kazandın. Yeni oyun ile tekrar başla.`);return}
-  if(S.hand.length<5&&nUnk){set(`Desteden ${Math.min(5-S.hand.length,nUnk)} kart çek`,S.mode==='real'?'Oyunda desteye tıkla, gelen kartları sağdaki kart takibinden seçerek eline ekle.':'Kart çekiliyor.');clear();return}
+  if(S.hand.length<5&&nUnk){set(`Desteye tıkla, ${Math.min(5-S.hand.length,nUnk)} kart çek`,S.mode==='real'?'Oyunda desteye tıkla, gelen kartları sağdaki kart takibinden seçerek eline ekle.':'Kart çekiliyor.');clear();return}
   const key=stateKey(),pool=[];for(let i=0;i<24;i++)if(unk&bit(i))pool.push(i);
   let seed=7;for(const ch of key)seed=Math.imul(seed^ch.charCodeAt(0),16777619);const r=mul(seed);
   set('Hesaplanıyor…','Her hamle için desteden gelebilecek kartlar tek tek değerlendiriliyor.');

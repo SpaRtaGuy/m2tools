@@ -300,10 +300,10 @@ function aiOnDeck(deck0){let deck=deck0.slice(),h=[],score=0;const r=mul(2026121
 function dailyDone(){const d=S.daily,k='okeyGun:'+d;let rec={};try{rec=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
   if(rec.ai==null)rec.ai=aiOnDeck(S.deck0);if(rec.best==null||S.score>rec.best)rec.best=S.score;try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
   const ai=rec.ai,me=S.score,res=me>ai?'Hai battuto l’IA!':me===ai?'Pareggio con l’IA!':'Stavolta l’IA è avanti.';
-  const txt=`M2 Tools · Mano del giorno di Okey (${d.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (con l’aiuto dell’assistente)':''}. Prova anche tu: m2tools.net/it/okey/?gun`;
+  const txt=`M2 Tools · Mano del giorno di Okey (${d.split('-').reverse().join('.')}): io ${me}, IA ${ai}${S.help?' (con l’aiuto dell’assistente)':''}. Prova anche tu: m2tools.net/it/okey/?gun`;
   const box=$('dailyBox');box.hidden=false;
-  box.innerHTML=`<b>${res}</b> Con lo stesso mazzo l’IA ha fatto ${ai} punti, tu ${me}.${rec.best>me?` Il tuo record di oggi: ${rec.best}.`:''}${S.help?' In questa mano hai usato i suggerimenti dell’assistente.':''}<div class="acts" style="margin-top:10px"><button class="btn pri" id="dShare">Sonucu kopyala</button><button class="btn" id="dAgain">Rigioca la stessa mano</button></div>`;
-  $('dShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('dShare').textContent='Copiato'},()=>{prompt('Kopyala:',txt)})};
+  box.innerHTML=`<b>${res}</b> Con lo stesso mazzo l’IA ha fatto ${ai} punti, tu ${me}.${rec.best>me?` Il tuo record di oggi: ${rec.best}.`:''}${S.help?' In questa mano hai usato i suggerimenti dell’assistente.':''}<div class="acts" style="margin-top:10px"><button class="btn pri" id="dShare">Copia risultato</button><button class="btn" id="dAgain">Rigioca la stessa mano</button></div>`;
+  $('dShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('dShare').textContent='Copiato'},()=>{prompt('Copia:',txt)})};
   $('dAgain').onclick=()=>{snap();auto=false;S=fresh('sim',S.daily);sel.clear();render()};
   return {ai,me,res}}
 function refill(s){if(s.mode!=='sim')return;while(s.hand.length<5&&s.deck.length)s.hand.push(s.deck.shift())}
@@ -368,7 +368,7 @@ function think(){
   $('prog').style.width='0';$('bApply').disabled=true;
   const set=(a,b)=>{$('sug').innerHTML=a;$('why').textContent=b;pipRender()};
   if(!S.hand.length&&!nUnk){clear();auto=false;$('bAuto').textContent='Fai giocare l’IA';if(S.daily){set(`Mano del giorno finita: ${S.score} punti`,`${chest(S.score)}. Calcolo del risultato dell’IA…`);setTimeout(()=>{if(my!==tok)return;const r=dailyDone();set(`Mano del giorno finita: ${S.score} punti`,`${chest(S.score)}. ${r.res}`)},30);return}set(`Partita finita: ${S.score} punti`,`${chest(S.score)} vinto. Ricomincia con Nuova partita.`);return}
-  if(S.hand.length<5&&nUnk){set(`Desteden ${Math.min(5-S.hand.length,nUnk)} pesca carte`,S.mode==='real'?'Clicca sul mazzo nel gioco e aggiungi alla mano le carte pescate dal tracciamento a destra.':'Pesco le carte.');clear();return}
+  if(S.hand.length<5&&nUnk){set(`Clicca sul mazzo e pesca ${Math.min(5-S.hand.length,nUnk)} carte`,S.mode==='real'?'Clicca sul mazzo nel gioco e aggiungi alla mano le carte pescate dal tracciamento a destra.':'Pesco le carte.');clear();return}
   const key=stateKey(),pool=[];for(let i=0;i<24;i++)if(unk&bit(i))pool.push(i);
   let seed=7;for(const ch of key)seed=Math.imul(seed^ch.charCodeAt(0),16777619);const r=mul(seed);
   set('Calcolo in corso…','Per ogni mossa valuto ogni carta che può arrivare dal mazzo.');
@@ -478,7 +478,7 @@ $('bPlay').onclick=()=>{const t=TMAP.get([...sel].reduce((a,i)=>a|bit(i),0));if(
 $('bDisc').onclick=()=>{if(sel.size===1)doDisc([...sel][0])};
 $('bUndo').onclick=()=>{if(!hist.length)return;auto=false;$('bAuto').textContent='Fai giocare l’IA';S=JSON.parse(hist.pop());sel.clear();render()};
 $('bApply').onclick=apply;
-$('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Durdur':'Fai giocare l’IA';if(auto){if(best&&best.key===stateKey())apply();else think()}};
+$('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Ferma':'Fai giocare l’IA';if(auto){if(best&&best.key===stateKey())apply();else think()}};
 $('newG').onclick=()=>{snap();auto=false;$('bAuto').textContent='Fai giocare l’IA';S=S.daily?fresh('sim',dayStr()):fresh(S.mode);sel.clear();render()};
 $('mDay').onclick=()=>{if(S.daily===dayStr())return;snap();auto=false;S=fresh('sim',dayStr());sel.clear();render()};
 $('mSim').onclick=()=>{if(S.mode==='sim'&&!S.daily)return;snap();S=fresh('sim');sel.clear();render()};

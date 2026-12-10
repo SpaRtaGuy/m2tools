@@ -300,10 +300,10 @@ function aiOnDeck(deck0){let deck=deck0.slice(),h=[],score=0;const r=mul(2026121
 function dailyDone(){const d=S.daily,k='okeyGun:'+d;let rec={};try{rec=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
   if(rec.ai==null)rec.ai=aiOnDeck(S.deck0);if(rec.best==null||S.score>rec.best)rec.best=S.score;try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
   const ai=rec.ai,me=S.score,res=me>ai?'Porazil jsi AI!':me===ai?'Remíza s AI!':'Tentokrát vede AI.';
-  const txt=`M2 Tools · Ruka dne v Okey (${d.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (s pomocí asistenta)':''}. Zkus to taky: m2tools.net/cs/okey/?gun`;
+  const txt=`M2 Tools · Ruka dne v Okey (${d.split('-').reverse().join('.')}): já ${me}, AI ${ai}${S.help?' (s pomocí asistenta)':''}. Zkus to taky: m2tools.net/cs/okey/?gun`;
   const box=$('dailyBox');box.hidden=false;
-  box.innerHTML=`<b>${res}</b> Se stejným balíčkem udělala AI ${ai} bodů, ty ${me}.${rec.best>me?` Tvůj dnešní rekord: ${rec.best}.`:''}${S.help?' V této ruce jsi použil doporučení asistenta.':''}<div class="acts" style="margin-top:10px"><button class="btn pri" id="dShare">Sonucu kopyala</button><button class="btn" id="dAgain">Hrát stejnou ruku znovu</button></div>`;
-  $('dShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('dShare').textContent='Zkopírováno'},()=>{prompt('Kopyala:',txt)})};
+  box.innerHTML=`<b>${res}</b> Se stejným balíčkem udělala AI ${ai} bodů, ty ${me}.${rec.best>me?` Tvůj dnešní rekord: ${rec.best}.`:''}${S.help?' V této ruce jsi použil doporučení asistenta.':''}<div class="acts" style="margin-top:10px"><button class="btn pri" id="dShare">Kopírovat výsledek</button><button class="btn" id="dAgain">Hrát stejnou ruku znovu</button></div>`;
+  $('dShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('dShare').textContent='Zkopírováno'},()=>{prompt('Kopírovat:',txt)})};
   $('dAgain').onclick=()=>{snap();auto=false;S=fresh('sim',S.daily);sel.clear();render()};
   return {ai,me,res}}
 function refill(s){if(s.mode!=='sim')return;while(s.hand.length<5&&s.deck.length)s.hand.push(s.deck.shift())}
@@ -368,7 +368,7 @@ function think(){
   $('prog').style.width='0';$('bApply').disabled=true;
   const set=(a,b)=>{$('sug').innerHTML=a;$('why').textContent=b;pipRender()};
   if(!S.hand.length&&!nUnk){clear();auto=false;$('bAuto').textContent='Nech hrát AI';if(S.daily){set(`Ruka dne dohrána: ${S.score} bodů`,`${chest(S.score)}. Počítám výsledek AI…`);setTimeout(()=>{if(my!==tok)return;const r=dailyDone();set(`Ruka dne dohrána: ${S.score} bodů`,`${chest(S.score)}. ${r.res}`)},30);return}set(`Hra skončila: ${S.score} bodů`,`${chest(S.score)} získána. Začni znovu tlačítkem Nová hra.`);return}
-  if(S.hand.length<5&&nUnk){set(`Desteden ${Math.min(5-S.hand.length,nUnk)} lízni karty`,S.mode==='real'?'Klikni ve hře na balíček a lízané karty si přidej do ruky ze sledování vpravo.':'Lížu karty.');clear();return}
+  if(S.hand.length<5&&nUnk){set(`Klikni na balíček a lízni si ${Math.min(5-S.hand.length,nUnk)} karty`,S.mode==='real'?'Klikni ve hře na balíček a lízané karty si přidej do ruky ze sledování vpravo.':'Lížu karty.');clear();return}
   const key=stateKey(),pool=[];for(let i=0;i<24;i++)if(unk&bit(i))pool.push(i);
   let seed=7;for(const ch of key)seed=Math.imul(seed^ch.charCodeAt(0),16777619);const r=mul(seed);
   set('Počítám…','U každého tahu se hodnotí každá karta, která může přijít z balíčku.');
@@ -478,7 +478,7 @@ $('bPlay').onclick=()=>{const t=TMAP.get([...sel].reduce((a,i)=>a|bit(i),0));if(
 $('bDisc').onclick=()=>{if(sel.size===1)doDisc([...sel][0])};
 $('bUndo').onclick=()=>{if(!hist.length)return;auto=false;$('bAuto').textContent='Nech hrát AI';S=JSON.parse(hist.pop());sel.clear();render()};
 $('bApply').onclick=apply;
-$('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Durdur':'Nech hrát AI';if(auto){if(best&&best.key===stateKey())apply();else think()}};
+$('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Zastavit':'Nech hrát AI';if(auto){if(best&&best.key===stateKey())apply();else think()}};
 $('newG').onclick=()=>{snap();auto=false;$('bAuto').textContent='Nech hrát AI';S=S.daily?fresh('sim',dayStr()):fresh(S.mode);sel.clear();render()};
 $('mDay').onclick=()=>{if(S.daily===dayStr())return;snap();auto=false;S=fresh('sim',dayStr());sel.clear();render()};
 $('mSim').onclick=()=>{if(S.mode==='sim'&&!S.daily)return;snap();S=fresh('sim');sel.clear();render()};

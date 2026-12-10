@@ -275,8 +275,8 @@ pv.addEventListener('pointerdown',e=>{const p=toVid(e);
   const s=slots().findIndex(s=>Math.abs(p.x-s.cx)<s.w/2&&Math.abs(p.y-s.cy)<s.h/2);if(s>=0&&lastRead[s]&&!lastRead[s].empty){forced=s;showLabel(s,true)}});
 
 function slots(){if(!calib)return[];const{x,y,w,h}=calib,k=w/410,out=[];
-  for(let i=0;i<5;i++)out.push({cx:x+k*(28.5+88.25*i),cy:y+38*k,w:k*57,h:k*76,name:`górnej ${i+1}. karta`,mid:false});
-  for(let j=0;j<3;j++)out.push({cx:x+k*(141+64*j),cy:y+38*k+k*132,w:k*57,h:k*76,name:`orta ${j+1}. yuva`,mid:true});
+  for(let i=0;i<5;i++)out.push({cx:x+k*(28.5+88.25*i),cy:y+38*k,w:k*57,h:k*76,name:`Górna karta ${i+1}`,mid:false});
+  for(let j=0;j<3;j++)out.push({cx:x+k*(141+64*j),cy:y+38*k+k*132,w:k*57,h:k*76,name:`Środkowe miejsce ${j+1}`,mid:true});
   return out}
 function readSlot(s){
   const rw=Math.max(8,Math.round(s.w*.72)),rh=Math.max(10,Math.round(s.h*.72)),x0=Math.round(s.cx-rw/2),y0=Math.round(s.cy-rh/2);
@@ -364,7 +364,7 @@ function think(force){
   showPot();
   if(!calib){say('Najpierw skalibruj','Kliknij środek skrajnie lewej i skrajnie prawej górnej karty.');return}
   if(!h.length&&!n){say(`Koniec gry: ${G.score} pkt`,G.score>=400?'Złota skrzynia.':G.score>=300?'Srebrna skrzynia.':'Brązowa skrzynia.');return}
-  if(h.length<5&&n){say(`Kliknij talię, ${Math.min(5-h.length,n)} dobierz karty`,'Masz wolne miejsca; policzę, gdy przyjdą nowe karty.');return}
+  if(h.length<5&&n){say(`Kliknij talię i dobierz ${Math.min(5-h.length,n)} karty`,'Masz wolne miejsca; policzę, gdy przyjdą nowe karty.');return}
   const pool=[];for(let i=0;i<24;i++)if(unk&bit(i))pool.push(i);
   let seed=7;for(const ch of key)seed=Math.imul(seed^ch.charCodeAt(0),16777619);const r=mul(seed);
   say('Liczę…','');
@@ -434,7 +434,7 @@ $('bPip').onclick=async()=>{
   pip.document.body.innerHTML='<div class="al" id="al" hidden></div><div class="s" id="s"></div><div class="w" id="w"></div><div class="pt" id="pt"></div><div class="st" id="st"></div>';
   pip.addEventListener('pagehide',()=>{pip=null});pipUpdate()};
 function pipUpdate(){if(!pip)return;const d=pip.document;const lb=$('lbl'),al=d.getElementById('al');if(al){const on=lb.classList.contains('on')&&lb.dataset.f!=='true';al.hidden=!on;al.textContent=on?`Jest nierozpoznana karta (${$('lTitle').textContent.match(/\((.*)\)/)?.[1]||'jedno miejsce'}). Spójrz na stronę i wybierz jej liczbę.`:''}d.getElementById('s').innerHTML=$('sug').innerHTML;d.getElementById('w').textContent=$('why').textContent;d.getElementById('pt').textContent=potTxt&&$('potLine').className!=='pot ok'?potTxt:'';
-  d.getElementById('st').textContent=`Punkty ${G.score} · Destede ${pc(ALL&~G.used&~hmask(G.prev))}${best?` · Ort. ${Math.round(best.mean)} · Złoto ${fmtP(best.g)}`:''}`}
+  d.getElementById('st').textContent=`Punkty ${G.score} · W talii ${pc(ALL&~G.used&~hmask(G.prev))}${best?` · Śr. ${Math.round(best.mean)} · Złoto ${fmtP(best.g)}`:''}`}
 
 /* ================= takip tablosu ================= */
 function render(){

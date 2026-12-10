@@ -185,15 +185,15 @@ function render(){
   const em=new Map((evals||[]).map(x=>[x.i,x]));
   let h='';for(let i=0;i<25;i++){const v=S.rv[i],x=em.get(i);
     if(v)h+=`<button class="cell rv v${v}" disabled aria-label="${'ABCDE'[i%5]}${(i/5|0)+1}: ${NM(v)}">${NM(v)}${S.hint[i]===1?'<span class="hn y" title="yanında kapalı 5 vardı">5!</span>':S.hint[i]===2?'<span class="hn n" title="yanında kapalı 5 yoktu">✓</span>':''}</button>`;
-    else h+=`<button class="cell h${best&&best.i===i?' best':''}${selCell===i?' sel':''}" data-i="${i}" aria-label="${'ABCDE'[i%5]}${(i/5|0)+1} face-down">${x?`<span class="q">${x.burn?'yakar':Math.round(x.e)}</span>`:''}</button>`}
+    else h+=`<button class="cell h${best&&best.i===i?' best':''}${selCell===i?' sel':''}" data-i="${i}" aria-label="${'ABCDE'[i%5]}${(i/5|0)+1} face-down">${x?`<span class="q">${x.burn?'burns':Math.round(x.e)}</span>`:''}</button>`}
   E.board.innerHTML=h;
   if(S.over&&S.daily){const k='kralGun:'+S.daily;let rec={};try{rec=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
     if(rec.ai==null&&net)rec.ai=aiOnBoard(S.board);if(rec.best==null||S.score>rec.best)rec.best=S.score;try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
     const ai=rec.ai,me=S.score,res=me>ai?'You beat the AI!':me===ai?'It’s a tie with the AI!':'The AI is ahead this time.';
-    const txt=`M2 Tools · Daily Catch the King board (${S.daily.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (with the assistant’s help)':''}. Try it: m2tools.net/en/kral/?gun`;
+    const txt=`M2 Tools · Daily Catch the King board (${S.daily.split('-').reverse().join('.')}): me ${me}, AI ${ai}${S.help?' (with the assistant’s help)':''}. Try it: m2tools.net/en/kral/?gun`;
     E.sug.textContent=`Daily board finished: ${me} points · ${res}`;E.why.textContent=`On the same board the AI scored ${ai} points.${rec.best>me?` Your best today: ${rec.best}.`:''}`;
-    E.dbox.hidden=false;E.dbox.innerHTML=`<div class="acts" style="margin-top:0"><button class="btn pri" data-share>Sonucu kopyala</button><button class="btn" data-again>Play the same board again</button></div>`;
-    E.dbox.querySelector('[data-share]').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Copied'},()=>prompt('Kopyala:',txt))};
+    E.dbox.hidden=false;E.dbox.innerHTML=`<div class="acts" style="margin-top:0"><button class="btn pri" data-share>Copy result</button><button class="btn" data-again>Play the same board again</button></div>`;
+    E.dbox.querySelector('[data-share]').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='Copied'},()=>prompt('Copy:',txt))};
     E.dbox.querySelector('[data-again]').onclick=()=>{snap();S=fresh('sim',S.daily);selCell=null;render()};
     ['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}
   else if(S.over){E.sug.textContent=`Game over: ${S.score} points · ${S.score>=550?'Gold':S.score>=400?'Silver':'Bronze'} King’s Loot`;E.why.textContent='Use the button above for a new game.';['sMean','sSil','sGold'].forEach(k=>E[k].textContent='–')}

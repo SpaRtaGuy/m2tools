@@ -300,10 +300,10 @@ function aiOnDeck(deck0){let deck=deck0.slice(),h=[],score=0;const r=mul(2026121
 function dailyDone(){const d=S.daily,k='okeyGun:'+d;let rec={};try{rec=JSON.parse(localStorage.getItem(k))||{}}catch(e){}
   if(rec.ai==null)rec.ai=aiOnDeck(S.deck0);if(rec.best==null||S.score>rec.best)rec.best=S.score;try{localStorage.setItem(k,JSON.stringify(rec))}catch(e){}
   const ai=rec.ai,me=S.score,res=me>ai?'Ai bătut AI-ul!':me===ai?'Egal cu AI-ul!':'De data asta AI-ul e în față.';
-  const txt=`M2 Tools · Mâna zilei Okey (${d.split('-').reverse().join('.')}): ben ${me}, yapay zeka ${ai}${S.help?' (cu ajutorul asistentului)':''}. Încearcă: m2tools.net/ro/okey/?gun`;
+  const txt=`M2 Tools · Mâna zilei Okey (${d.split('-').reverse().join('.')}): eu ${me}, IA ${ai}${S.help?' (cu ajutorul asistentului)':''}. Încearcă: m2tools.net/ro/okey/?gun`;
   const box=$('dailyBox');box.hidden=false;
-  box.innerHTML=`<b>${res}</b> Cu același pachet AI-ul a făcut ${ai} puncte, tu ${me}.${rec.best>me?` Cel mai bun scor al tău azi: ${rec.best}.`:''}${S.help?' În această mână ai folosit sugestiile asistentului.':''}<div class="acts" style="margin-top:10px"><button class="btn pri" id="dShare">Sonucu kopyala</button><button class="btn" id="dAgain">Joacă din nou aceeași mână</button></div>`;
-  $('dShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('dShare').textContent='Copiat'},()=>{prompt('Kopyala:',txt)})};
+  box.innerHTML=`<b>${res}</b> Cu același pachet AI-ul a făcut ${ai} puncte, tu ${me}.${rec.best>me?` Cel mai bun scor al tău azi: ${rec.best}.`:''}${S.help?' În această mână ai folosit sugestiile asistentului.':''}<div class="acts" style="margin-top:10px"><button class="btn pri" id="dShare">Copiază rezultatul</button><button class="btn" id="dAgain">Joacă din nou aceeași mână</button></div>`;
+  $('dShare').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('dShare').textContent='Copiat'},()=>{prompt('Copiază:',txt)})};
   $('dAgain').onclick=()=>{snap();auto=false;S=fresh('sim',S.daily);sel.clear();render()};
   return {ai,me,res}}
 function refill(s){if(s.mode!=='sim')return;while(s.hand.length<5&&s.deck.length)s.hand.push(s.deck.shift())}
@@ -368,7 +368,7 @@ function think(){
   $('prog').style.width='0';$('bApply').disabled=true;
   const set=(a,b)=>{$('sug').innerHTML=a;$('why').textContent=b;pipRender()};
   if(!S.hand.length&&!nUnk){clear();auto=false;$('bAuto').textContent='Lasă AI-ul să joace';if(S.daily){set(`Mâna zilei terminată: ${S.score} puncte`,`${chest(S.score)}. Se calculează rezultatul AI-ului…`);setTimeout(()=>{if(my!==tok)return;const r=dailyDone();set(`Mâna zilei terminată: ${S.score} puncte`,`${chest(S.score)}. ${r.res}`)},30);return}set(`Joc terminat: ${S.score} puncte`,`${chest(S.score)} câștigat. Reîncepe cu Joc nou.`);return}
-  if(S.hand.length<5&&nUnk){set(`Desteden ${Math.min(5-S.hand.length,nUnk)} trage cărți`,S.mode==='real'?'Dă clic pe pachet în joc și adaugă cărțile trase în mână din urmărirea cărților din dreapta.':'Se trag cărți.');clear();return}
+  if(S.hand.length<5&&nUnk){set(`Dă clic pe pachet și trage ${Math.min(5-S.hand.length,nUnk)} cărți`,S.mode==='real'?'Dă clic pe pachet în joc și adaugă cărțile trase în mână din urmărirea cărților din dreapta.':'Se trag cărți.');clear();return}
   const key=stateKey(),pool=[];for(let i=0;i<24;i++)if(unk&bit(i))pool.push(i);
   let seed=7;for(const ch of key)seed=Math.imul(seed^ch.charCodeAt(0),16777619);const r=mul(seed);
   set('Se calculează…','Pentru fiecare mutare se evaluează fiecare carte care poate veni din pachet.');
@@ -478,7 +478,7 @@ $('bPlay').onclick=()=>{const t=TMAP.get([...sel].reduce((a,i)=>a|bit(i),0));if(
 $('bDisc').onclick=()=>{if(sel.size===1)doDisc([...sel][0])};
 $('bUndo').onclick=()=>{if(!hist.length)return;auto=false;$('bAuto').textContent='Lasă AI-ul să joace';S=JSON.parse(hist.pop());sel.clear();render()};
 $('bApply').onclick=apply;
-$('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Durdur':'Lasă AI-ul să joace';if(auto){if(best&&best.key===stateKey())apply();else think()}};
+$('bAuto').onclick=()=>{auto=!auto;$('bAuto').textContent=auto?'Oprește':'Lasă AI-ul să joace';if(auto){if(best&&best.key===stateKey())apply();else think()}};
 $('newG').onclick=()=>{snap();auto=false;$('bAuto').textContent='Lasă AI-ul să joace';S=S.daily?fresh('sim',dayStr()):fresh(S.mode);sel.clear();render()};
 $('mDay').onclick=()=>{if(S.daily===dayStr())return;snap();auto=false;S=fresh('sim',dayStr());sel.clear();render()};
 $('mSim').onclick=()=>{if(S.mode==='sim'&&!S.daily)return;snap();S=fresh('sim');sel.clear();render()};

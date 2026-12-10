@@ -130,7 +130,7 @@ function render(){
   E.mine.innerHTML=h;
   if(!marg){E.opp.innerHTML='';E.sug.textContent='Zadané výsledky si odporují.';E.why.textContent='Oprav poslední kolo tlačítkem „Zpět“.';E.tbl.innerHTML='';return}
   E.opp.innerHTML=[...marg].map((p,x)=>`<div title="${x}: ${pct(p)}"><i style="height:${p*100}%"></i><span>${x}<br>${p>0.995?'jistě':p<0.005?'ne':pct(p)}</span></div>`).join('');
-  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Hra skončila: ${S.my}–${S.op}, ${cn} jeton`;E.why.textContent=S.my>S.op?'Vyhrál jsi souboj a dostal rozdíl jako bonus.':'Novou hru spustíš tlačítkem nahoře.';E.tbl.innerHTML='';
+  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Hra skončila: ${S.my}–${S.op}, ${cn} mincí`;E.why.textContent=S.my>S.op?'Vyhrál jsi souboj a dostal rozdíl jako bonus.':'Novou hru spustíš tlačítkem nahoře.';E.tbl.innerHTML='';
     if(S.mode==='real'&&!S.saved){S.saved=true;saveGame()}}
   else{const ch=chance(marg,k);const b=ch.reduce((a,c)=>c.w>a.w?c:a);
     E.sug.innerHTML=`Karta s nejlepší šancí na výhru v tomto kole: <b style="color:var(--gold2)">${b.c}</b> (${pct(b.w)})`;

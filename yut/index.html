@@ -172,7 +172,7 @@ const POS={};(()=>{const P=(n,x,y)=>POS[n]=[x,y];P(0,100,100);for(let i=1;i<5;i+
   for(let i=11;i<15;i++)P(i,0,20*(i-10));P(15,0,100);for(let i=16;i<20;i++)P(i,20*(i-15),100);
   [[20,83,17],[21,67,33],[22,50,50],[23,33,67],[24,17,83],[25,17,17],[26,33,33],[27,67,67],[28,83,83]].forEach(a=>P(...a))})();
 let sugg=null;
-const pname=j=>S.me[j]===0?'Yeni taş':S.me[0]===S.me[1]?'Üst üste taşlar':`${j+1}. taş`;
+const pname=j=>S.me[j]===0?'Yeni taş':S.me[0]===S.me[1]?'Üst üste taşlar':`Taş ${j+1}`;
 function snap(){hist.push(JSON.stringify(S));if(hist.length>300)hist.shift()}
 function log(t){S.log.push(t)}
 function drawBoard(hintJ){

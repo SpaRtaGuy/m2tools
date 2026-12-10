@@ -172,7 +172,7 @@ const POS={};(()=>{const P=(n,x,y)=>POS[n]=[x,y];P(0,100,100);for(let i=1;i<5;i+
   for(let i=11;i<15;i++)P(i,0,20*(i-10));P(15,0,100);for(let i=16;i<20;i++)P(i,20*(i-15),100);
   [[20,83,17],[21,67,33],[22,50,50],[23,33,67],[24,17,83],[25,17,17],[26,33,33],[27,67,67],[28,83,83]].forEach(a=>P(...a))})();
 let sugg=null;
-const pname=j=>S.me[j]===0?'Nuova pedina':S.me[0]===S.me[1]?'Pedine impilate':`${j+1}ª pedina`;
+const pname=j=>S.me[j]===0?'Nuova pedina':S.me[0]===S.me[1]?'Pedine impilate':`Pedina ${j+1}`;
 function snap(){hist.push(JSON.stringify(S));if(hist.length>300)hist.shift()}
 function log(t){S.log.push(t)}
 function drawBoard(hintJ){
@@ -192,7 +192,7 @@ function render(){
   E.sc.firstChild.nodeValue=S.score;E.barI.style.width=Math.max(0,Math.min(100,S.score/250*100))+'%';E.mv.textContent=S.moves;
   sugg=null;let hintJ=null,inp='',picks='';
   const h=net?HI[effMode()]:0;
-  if(S.phase==='start'){E.turn.textContent='Chi inizia?';inp=`<div class="acts"><button class="btn pri" data-start="me">Inizio io</button><button class="btn" data-start="cp">Inizia il computer</button>${S.mode==='sim'?'<button class="btn" data-start="rnd">Rastgele</button>':''}</div>`;
+  if(S.phase==='start'){E.turn.textContent='Chi inizia?';inp=`<div class="acts"><button class="btn pri" data-start="me">Inizio io</button><button class="btn" data-start="cp">Inizia il computer</button>${S.mode==='sim'?'<button class="btn" data-start="rnd">Casuale</button>':''}</div>`;
     E.sug.textContent='Prima scegli chi inizia.';E.why.textContent='Nel gioco inizia chi fa il lancio più basso.';setStats(null)}
   else if(S.phase==='over'){E.turn.textContent='';E.sug.textContent=S.res==='win'?`Hai vinto: ${Math.max(0,S.score)} punti · ${S.score>=220?'Trofeo d’oro':S.score>=150?'Trofeo d’argento':'Sacchetto di bronzo'}`:'Hai perso, niente premio.';E.why.textContent='Usa il pulsante in alto per una nuova partita.';setStats(null)}
   else if((S.phase==='me'||S.phase==='meex')&&S.o==null){
@@ -209,7 +209,7 @@ function render(){
     else{const b=ch.reduce((a,c)=>c.v[h]>a.v[h]?c:a);hintJ=b.j;sugg={kind:'piece',j:b.j};
       const p=S.me[b.j];E.sug.innerHTML=`<b style="color:var(--gold2)">${pname(b.j)}</b> con ${ONAME[S.o]} gioca`;
       E.why.textContent=(b.r.caps?'Cattura la pedina del computer. ':'')+(b.r.homes?'Arriva all’arrivo. ':'')+(ch.length>1?'Clicca la pedina che brilla o premi «Applica suggerimento».':'C’è una sola opzione.');setStats(b.v);
-      picks=ch.length>1?'<table><tr><th>Opzione</th><th class="n">punti medi</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (yakalar)':''}${c.r.homes?' (arriva all’arrivo)':''}</td><td class="n">${c.v[0].toFixed(1)}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
+      picks=ch.length>1?'<table><tr><th>Opzione</th><th class="n">punti medi</th><th class="n">150+</th><th class="n">220+</th></tr>'+ch.map(c=>`<tr class="${c.j===b.j?'best':''}"><td>${pname(c.j)}${c.r.caps?' (cattura)':''}${c.r.homes?' (arriva all’arrivo)':''}</td><td class="n">${c.v[0].toFixed(1)}</td><td class="n">${pct(c.v[1])}</td><td class="n">${pct(c.v[2])}</td></tr>`).join('')+'</table>':''}
   }
   else if(S.phase==='cp'){E.turn.textContent='Lancio del computer';setStats(null);
     E.sug.textContent=S.last?S.last:'Aspetta il lancio del computer.';E.why.textContent='';

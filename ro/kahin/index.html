@@ -130,7 +130,7 @@ function render(){
   E.mine.innerHTML=h;
   if(!marg){E.opp.innerHTML='';E.sug.textContent='Rezultatele introduse se contrazic.';E.why.textContent='Corectează ultima rundă cu „Anulează”.';E.tbl.innerHTML='';return}
   E.opp.innerHTML=[...marg].map((p,x)=>`<div title="${x}: ${pct(p)}"><i style="height:${p*100}%"></i><span>${x}<br>${p>0.995?'sigur':p<0.005?'nu':pct(p)}</span></div>`).join('');
-  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Joc terminat: ${S.my}–${S.op}, ${cn} jeton`;E.why.textContent=S.my>S.op?'Ai câștigat duelul și ai primit diferența ca bonus.':'Folosește butonul de sus pentru un joc nou.';E.tbl.innerHTML='';
+  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Joc terminat: ${S.my}–${S.op}, ${cn} monede`;E.why.textContent=S.my>S.op?'Ai câștigat duelul și ai primit diferența ca bonus.':'Folosește butonul de sus pentru un joc nou.';E.tbl.innerHTML='';
     if(S.mode==='real'&&!S.saved){S.saved=true;saveGame()}}
   else{const ch=chance(marg,k);const b=ch.reduce((a,c)=>c.w>a.w?c:a);
     E.sug.innerHTML=`Cartea cu cea mai mare șansă de câștig în această rundă: <b style="color:var(--gold2)">${b.c}</b> (${pct(b.w)})`;

@@ -275,8 +275,8 @@ pv.addEventListener('pointerdown',e=>{const p=toVid(e);
   const s=slots().findIndex(s=>Math.abs(p.x-s.cx)<s.w/2&&Math.abs(p.y-s.cy)<s.h/2);if(s>=0&&lastRead[s]&&!lastRead[s].empty){forced=s;showLabel(s,true)}});
 
 function slots(){if(!calib)return[];const{x,y,w,h}=calib,k=w/410,out=[];
-  for(let i=0;i<5;i++)out.push({cx:x+k*(28.5+88.25*i),cy:y+38*k,w:k*57,h:k*76,name:`üst ${i+1}. kart`,mid:false});
-  for(let j=0;j<3;j++)out.push({cx:x+k*(141+64*j),cy:y+38*k+k*132,w:k*57,h:k*76,name:`orta ${j+1}. yuva`,mid:true});
+  for(let i=0;i<5;i++)out.push({cx:x+k*(28.5+88.25*i),cy:y+38*k,w:k*57,h:k*76,name:`Üst kart ${i+1}`,mid:false});
+  for(let j=0;j<3;j++)out.push({cx:x+k*(141+64*j),cy:y+38*k+k*132,w:k*57,h:k*76,name:`Orta yuva ${j+1}`,mid:true});
   return out}
 function readSlot(s){
   const rw=Math.max(8,Math.round(s.w*.72)),rh=Math.max(10,Math.round(s.h*.72)),x0=Math.round(s.cx-rw/2),y0=Math.round(s.cy-rh/2);

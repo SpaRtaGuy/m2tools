@@ -130,7 +130,7 @@ function render(){
   E.mine.innerHTML=h;
   if(!marg){E.opp.innerHTML='';E.sug.textContent='I risultati inseriti si contraddicono.';E.why.textContent='Correggi l’ultimo turno con «Annulla».';E.tbl.innerHTML='';return}
   E.opp.innerHTML=[...marg].map((p,x)=>`<div title="${x}: ${pct(p)}"><i style="height:${p*100}%"></i><span>${x}<br>${p>0.995?'certa':p<0.005?'no':pct(p)}</span></div>`).join('');
-  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Partita finita: ${S.my}–${S.op}, ${cn} jeton`;E.why.textContent=S.my>S.op?'Hai vinto il duello e ricevuto la differenza come bonus.':'Usa il pulsante in alto per una nuova partita.';E.tbl.innerHTML='';
+  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Partita finita: ${S.my}–${S.op}, ${cn} monete`;E.why.textContent=S.my>S.op?'Hai vinto il duello e ricevuto la differenza come bonus.':'Usa il pulsante in alto per una nuova partita.';E.tbl.innerHTML='';
     if(S.mode==='real'&&!S.saved){S.saved=true;saveGame()}}
   else{const ch=chance(marg,k);const b=ch.reduce((a,c)=>c.w>a.w?c:a);
     E.sug.innerHTML=`Carta con la migliore probabilità di vittoria in questo turno: <b style="color:var(--gold2)">${b.c}</b> (${pct(b.w)})`;

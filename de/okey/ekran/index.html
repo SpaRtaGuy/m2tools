@@ -275,8 +275,8 @@ pv.addEventListener('pointerdown',e=>{const p=toVid(e);
   const s=slots().findIndex(s=>Math.abs(p.x-s.cx)<s.w/2&&Math.abs(p.y-s.cy)<s.h/2);if(s>=0&&lastRead[s]&&!lastRead[s].empty){forced=s;showLabel(s,true)}});
 
 function slots(){if(!calib)return[];const{x,y,w,h}=calib,k=w/410,out=[];
-  for(let i=0;i<5;i++)out.push({cx:x+k*(28.5+88.25*i),cy:y+38*k,w:k*57,h:k*76,name:`oben ${i+1}. Karte`,mid:false});
-  for(let j=0;j<3;j++)out.push({cx:x+k*(141+64*j),cy:y+38*k+k*132,w:k*57,h:k*76,name:`orta ${j+1}. yuva`,mid:true});
+  for(let i=0;i<5;i++)out.push({cx:x+k*(28.5+88.25*i),cy:y+38*k,w:k*57,h:k*76,name:`Obere Karte ${i+1}`,mid:false});
+  for(let j=0;j<3;j++)out.push({cx:x+k*(141+64*j),cy:y+38*k+k*132,w:k*57,h:k*76,name:`Mittlerer Platz ${j+1}`,mid:true});
   return out}
 function readSlot(s){
   const rw=Math.max(8,Math.round(s.w*.72)),rh=Math.max(10,Math.round(s.h*.72)),x0=Math.round(s.cx-rw/2),y0=Math.round(s.cy-rh/2);
@@ -364,7 +364,7 @@ function think(force){
   showPot();
   if(!calib){say('Erst kalibrieren','Klick auf die Mitte der linken und der rechten oberen Karte.');return}
   if(!h.length&&!n){say(`Spiel vorbei: ${G.score} Punkte`,G.score>=400?'Goldtruhe.':G.score>=300?'Silbertruhe.':'Bronzetruhe.');return}
-  if(h.length<5&&n){say(`Klick auf das Deck, ${Math.min(5-h.length,n)} Karten ziehen`,'Du hast freie Plätze; ich rechne, sobald neue Karten da sind.');return}
+  if(h.length<5&&n){say(`Klick auf das Deck und zieh ${Math.min(5-h.length,n)} Karten`,'Du hast freie Plätze; ich rechne, sobald neue Karten da sind.');return}
   const pool=[];for(let i=0;i<24;i++)if(unk&bit(i))pool.push(i);
   let seed=7;for(const ch of key)seed=Math.imul(seed^ch.charCodeAt(0),16777619);const r=mul(seed);
   say('Wird berechnet…','');
@@ -434,7 +434,7 @@ $('bPip').onclick=async()=>{
   pip.document.body.innerHTML='<div class="al" id="al" hidden></div><div class="s" id="s"></div><div class="w" id="w"></div><div class="pt" id="pt"></div><div class="st" id="st"></div>';
   pip.addEventListener('pagehide',()=>{pip=null});pipUpdate()};
 function pipUpdate(){if(!pip)return;const d=pip.document;const lb=$('lbl'),al=d.getElementById('al');if(al){const on=lb.classList.contains('on')&&lb.dataset.f!=='true';al.hidden=!on;al.textContent=on?`Es gibt eine nicht erkannte Karte (${$('lTitle').textContent.match(/\((.*)\)/)?.[1]||'ein Platz'}). Schau auf die Seite und wähle ihre Zahl.`:''}d.getElementById('s').innerHTML=$('sug').innerHTML;d.getElementById('w').textContent=$('why').textContent;d.getElementById('pt').textContent=potTxt&&$('potLine').className!=='pot ok'?potTxt:'';
-  d.getElementById('st').textContent=`Punkte ${G.score} · Destede ${pc(ALL&~G.used&~hmask(G.prev))}${best?` · Ort. ${Math.round(best.mean)} · Gold ${fmtP(best.g)}`:''}`}
+  d.getElementById('st').textContent=`Punkte ${G.score} · Im Deck ${pc(ALL&~G.used&~hmask(G.prev))}${best?` · Ø ${Math.round(best.mean)} · Gold ${fmtP(best.g)}`:''}`}
 
 /* ================= takip tablosu ================= */
 function render(){

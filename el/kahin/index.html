@@ -130,7 +130,7 @@ function render(){
   E.mine.innerHTML=h;
   if(!marg){E.opp.innerHTML='';E.sug.textContent='The results you entered contradict each other.';E.why.textContent='Fix the last round with “Undo”.';E.tbl.innerHTML='';return}
   E.opp.innerHTML=[...marg].map((p,x)=>`<div title="${x}: ${pct(p)}"><i style="height:${p*100}%"></i><span>${x}<br>${p>0.995?'certain':p<0.005?'none':pct(p)}</span></div>`).join('');
-  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Game over: ${S.my}–${S.op}, ${cn} jeton`;E.why.textContent=S.my>S.op?'You won the duel and got the difference as bonus coins.':'Use the button above for a new game.';E.tbl.innerHTML='';
+  if(t===9){const cn=coins(S.my,S.op);E.sug.textContent=`Game over: ${S.my}–${S.op}, ${cn} coins`;E.why.textContent=S.my>S.op?'You won the duel and got the difference as bonus coins.':'Use the button above for a new game.';E.tbl.innerHTML='';
     if(S.mode==='real'&&!S.saved){S.saved=true;saveGame()}}
   else{const ch=chance(marg,k);const b=ch.reduce((a,c)=>c.w>a.w?c:a);
     E.sug.innerHTML=`Card with the best win chance this round: <b style="color:var(--gold2)">${b.c}</b> (${pct(b.w)})`;
