@@ -268,14 +268,18 @@ function match(f){
 const video=document.createElement('video');video.muted=true;video.playsInline=true;
 const fc=document.createElement('canvas'),fx=fc.getContext('2d',{willReadFrequently:true});
 const pv=$('pv'),px=pv.getContext('2d');
+// arka planda (oyun öndeyken) tarayıcı normal zamanlayıcıları yavaşlatır; saat ayrı bir işçide çalışır
+const clk=new Worker(URL.createObjectURL(new Blob(['let t;onmessage=e=>{clearInterval(t);if(e.data)t=setInterval(()=>postMessage(0),e.data)}'],{type:'text/javascript'})));
+clk.onmessage=()=>tick();
+const later=f=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();f()};c.port2.postMessage(0)};
 let stream=null,timer=null,lastRead=[],calMode=false,forced=null,dismissed=new Set();
 $('bShare').onclick=async()=>{
-  try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:5},audio:false})}catch(e){status('Udostępnianie ekranu anulowano albo nie zezwolono.');return}
+  try{stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:15},audio:false})}catch(e){status('Udostępnianie ekranu anulowano albo nie zezwolono.');return}
   video.srcObject=stream;await video.play();
-  stream.getVideoTracks()[0].addEventListener('ended',()=>{clearInterval(timer);timer=null;status('Udostępnianie ekranu zatrzymane. Kliknij Udostępnij ekran, aby zacząć znowu.');$('bCal').disabled=true});
+  stream.getVideoTracks()[0].addEventListener('ended',()=>{clk.postMessage(0);timer=null;status('Udostępnianie ekranu zatrzymane. Kliknij Udostępnij ekran, aby zacząć znowu.');$('bCal').disabled=true});
   $('ph').hidden=true;pv.hidden=false;$('bCal').disabled=false;
   status(calib?'Czytam ekran. Kalibracja zapisana; jeśli ramki nie leżą na kartach, skalibruj ponownie.':'Teraz kliknij <b>Kalibruj</b>: najpierw środek skrajnie lewej, potem skrajnie prawej górnej karty.');
-  clearInterval(timer);timer=setInterval(tick,350)};
+  clk.postMessage(120);timer=1};
 let calPts=[];
 $('bCal').onclick=()=>{forced=null;hideLabel();ovOpen()};
 /* büyük ekran kalibrasyonu */
@@ -377,7 +381,7 @@ function colorOf(d,n,sr,sg,sb){
   const k=v.indexOf(Math.max(...v));if(tot&&v[k]>tot*.5)return k;
   return sb>sr?1:sg>.55*sr?2:0}
 
-let sigPrev='',sigCount=0,sigDone='';
+let sigPrev='',sigCount=0,sigT=0,sigDone='';
 function tick(){
   if(!video.videoWidth)return;
   if(fc.width!==video.videoWidth||fc.height!==video.videoHeight){fc.width=video.videoWidth;fc.height=video.videoHeight}
@@ -392,9 +396,9 @@ function tick(){
   const ids=lastRead.filter(r=>!r.empty).map(r=>r.c*8+r.d-1);
   if(new Set(ids).size!==ids.length){status('Ta sama karta odczytana w dwóch miejscach; kliknij kartę na obrazie i popraw.');return}
   const sig=ids.slice().sort((a,b)=>a-b).join(',');
-  if(sig===sigPrev)sigCount++;else{sigPrev=sig;sigCount=1}
+  if(sig!==sigPrev){sigPrev=sig;sigT=performance.now()}
   const shaky=lastRead.some(r=>!r.empty&&!r.unk&&(r.dist>.12||(r.src!=='learn'&&r.gap<.06)));
-  if(sigCount>=(shaky?6:3)&&sig!==sigDone){sigDone=sig;commit(ids)}}
+  if(performance.now()-sigT>=(shaky?750:350)&&sig!==sigDone){sigDone=sig;commit(ids)}}
 function commit(ids){
   tr({e:'oku',slots:lastRead.map(r=>r.empty?'-':r.unk?'?':CS[r.c]+r.d+(r.dist!==undefined?'@'+r.dist.toFixed(2):'')),skor:G.score,kullanilan:pc(G.used)});
   const cur=new Set(ids);
@@ -462,7 +466,7 @@ function think(force){
   const pool=[];for(let i=0;i<24;i++)if(unk&bit(i))pool.push(i);
   let seed=7;for(const ch of key)seed=Math.imul(seed^ch.charCodeAt(0),16777619);const r=mul(seed);
   say('Liczę…','');
-  setTimeout(()=>{if(my!==tok)return;
+  later(()=>{if(my!==tok)return;
     const base=baseOf(pool),cs=cands(h);
     for(const c of cs){c.q=evalCand(c,pool,base,r,400);c.mean=G.score+c.q}
     cs.sort((a,b)=>b.q-a.q);
@@ -470,8 +474,8 @@ function think(force){
     const N=+$('dep').value,top=effMode()==='goldmax'?cs.slice():cs.slice(0,4).concat(cs.filter((c,i)=>i>=4&&(G.score<300&&G.score+c.r>=300||G.score<400&&G.score+c.r>=400))),sh=[];for(let k=0;k<N;k++)sh.push(shuffle(pool.slice(),r));
     let i=0;const step=()=>{if(my!==tok)return;
       const c=top[i];let g=0,s3=0;for(const d of sh){const v=rolloutNet(c.after,d,G.score+c.r);if(v>=400)g++;if(v>=300)s3++}c.g=g/N;c.s=s3/N;i++;
-      $('prog').style.width=(i/top.length*100)+'%';if(i<top.length)setTimeout(step,0);else done(cs,key)};
-    setTimeout(step,0)},0)}
+      $('prog').style.width=(i/top.length*100)+'%';if(i<top.length)later(step);else done(cs,key)};
+    later(step)})}
 function effMode(){const o=$('obj').value;if(o!=='auto')return o;return G.score<300&&G.score+maxPack(ALL&~G.used)<400?'sil':'mean'}
 function done(cs,key,partial){
   const o=$('obj').value;let b=cs[0],mode=effMode(),modeNote=(o==='auto'&&mode==='sil')?'Złoto już niemożliwe, gram o pewne srebro. ':'';
