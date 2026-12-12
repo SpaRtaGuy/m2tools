@@ -218,7 +218,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let G=LS.get('okeyEkran.game',{used:0,score:0,log:[],prev:[]});
 let calib=LS.get('okeyEkran.calib',null);
 if(calib&&(calib.h>calib.w*.3||calib.h<calib.w*.1))calib=null;
-let learned=LS.get('okeyEkran.tpl',[]);
+let learned=LS.get('okeyEkran.tpl2',[]);
 const saveG=()=>LS.set('okeyEkran.game',G);
 let TRACE=LS.get('okeyEkran.trace',[]);
 function tr(o){o.t=Date.now();TRACE.push(o);if(TRACE.length>1500)TRACE=TRACE.slice(-1500);LS.set('okeyEkran.trace',TRACE)}
@@ -226,16 +226,17 @@ const lab=i=>CS[col(i)]+num(i);
 
 /* ================= rakam şablonları ================= */
 const GW=12,GH=16;
-const REAL={6:['000111111100001110001110011100001110011100001110111000000000111000000000111011111100111110001110111100001111111000000111111000000111111000000111111100000111011100001110001110011110000111111000',.68],
+const REAL={7:['011111111111011111111111011111111111110000000110110000001100000000011100000000111000000000111000000001110000000001110000000011110000000011110000000011100000000111100000000111100000000011100000',.66],
+6:['000111111100001110001110011100001110011100001110111000000000111000000000111011111100111110001110111100001111111000000111111000000111111000000111111100000111011100001110001110011110000111111000',.68],
 1:['000011110000111111110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000111111000111111111111',.54],
 5:['011111111110011111111110011111111100011000000000011000000000011011100000011111111000011000011110000000001110000000001111000000000111011100000111111100001111111100001110011100111100001111111000',.71],
 2:['001111111100011100011100111100001110111100001111111100001111011000001110000000011110000000111100000001111000000011110000000111100000001110000011011100000011011111101110111111111110111111111110',.68],
 8:['000111111000001110011100011100001110011000000111011100000110011110001110001111111100000111111000001111111100011100011110011100001111111000000111111000000111111100000111011110011110001111111100',.69]};
 const TPL=[];
 for(const d in REAL)TPL.push({d:+d,bits:Uint8Array.from(REAL[d][0],ch=>+ch),asp:REAL[d][1],src:'real'});
-// 3, 4, 7 için yazı tipinden tahmini şablon (ilk görüşte kullanıcıya onaylatılır)
+// 3 ve 4 için yazı tipinden tahmini şablon (ilk görüşte kullanıcıya onaylatılır)
 {const c=document.createElement('canvas');c.width=80;c.height=100;const x=c.getContext('2d',{willReadFrequently:true});
- for(const d of [3,4,7]){x.fillStyle='#fff';x.fillRect(0,0,80,100);x.fillStyle='#000';x.font='bold 80px "Times New Roman",Times,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(d),40,52);
+ for(const d of [3,4]){x.fillStyle='#fff';x.fillRect(0,0,80,100);x.fillStyle='#000';x.font='bold 80px "Times New Roman",Times,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(d),40,52);
   const im=x.getImageData(0,0,80,100),dk=new Uint8Array(8000);for(let p=0;p<8000;p++)dk[p]=im.data[p*4]<128?1:0;
   const f=gridOf(dk,80,100);if(f)TPL.push({d,bits:f.bits,asp:f.asp,src:'syn'})}}
 function gridOf(dk,w,h){
@@ -252,14 +253,15 @@ function gridOf(dk,w,h){
     bits[gy*GW+gx]=k/n>.4?1:0}
   return{bits,asp:bw/bh}}
 function match(f){
-  let best=null,bd=9,bdReal=9;const per={};
+  let best=null,bd=9;const per={},perR={};
   for(const t of TPL.concat(learned.map(l=>({d:l.d,bits:Uint8Array.from(l.b,ch=>+ch),asp:l.a,src:'learn'})))){
     let ham=0;for(let i=0;i<GW*GH;i++)ham+=f.bits[i]!==t.bits[i];
     const d=ham/(GW*GH)+.5*Math.abs(f.asp-t.asp);
     if(per[t.d]===undefined||d<per[t.d])per[t.d]=d;
+    if(t.src==='real'&&(perR[t.d]===undefined||d<perR[t.d]))perR[t.d]=d;
     if(d<bd){bd=d;best=t}}
   let d2=9;for(const k in per)if(+k!==best.d&&per[k]<d2)d2=per[k];
-  return{d:best.d,dist:bd,src:best.src,gap:d2-bd}}
+  return{d:best.d,dist:bd,src:best.src,gap:d2-bd,realGap:Math.min(9,...Object.entries(perR).filter(([k])=>+k!==best.d).map(([,v])=>v))-bd}}
 
 /* ================= ekran yakalama ================= */
 const video=document.createElement('video');video.muted=true;video.playsInline=true;
@@ -324,16 +326,46 @@ function slotsOf(cb){if(!cb)return[];const{x,y,w,h}=cb,k=w/410,out=[];
   for(let i=0;i<5;i++)out.push({cx:x+k*(28.5+88.25*i),cy:y+38*k,w:k*57,h:k*76,name:`Felső lap ${i+1}`,mid:false});
   for(let j=0;j<3;j++)out.push({cx:x+k*(141+64*j),cy:y+38*k+k*132,w:k*57,h:k*76,name:`Középső hely ${j+1}`,mid:true});
   return out}
+function runAt(v,c,th){const n=v.length;c=Math.max(0,Math.min(n-1,c|0));if(!(v[c]>th)){let bd=1e9,bi=-1;for(let i=0;i<n;i++)if(v[i]>th&&Math.abs(i-c)<bd){bd=Math.abs(i-c);bi=i}if(bi<0)return null;c=bi}
+  let a=c,b=c;while(a>0&&v[a-1]>th)a--;while(b<n-1&&v[b+1]>th)b++;return[a,b]}
+// kartın gerçek yerini bul: kalibrasyon birkaç piksel kaysa da okuma kartın ortasından yapılır
+function locate(s){
+  const ww=Math.round(s.w*1.8),wh=Math.round(s.h*1.4),x0=Math.max(0,Math.round(s.cx-ww/2)),y0=Math.max(0,Math.round(s.cy-wh/2)),w=Math.min(fc.width-x0,ww),h=Math.min(fc.height-y0,wh);
+  if(w<8||h<8)return null;
+  const d=fx.getImageData(x0,y0,w,h).data,sat=new Uint8Array(w*h),col=new Float32Array(w);
+  for(let p=0;p<w*h;p++){const r=d[p*4],g=d[p*4+1],b=d[p*4+2],M=Math.max(r,g,b),m=Math.min(r,g,b);if(M-m>60&&M>110){sat[p]=1;col[p%w]++}}
+  for(let x=0;x<w;x++)col[x]/=h;
+  const rx=runAt(col,s.cx-x0,.25);if(!rx)return null;
+  const row=new Float32Array(h),cw=rx[1]-rx[0]+1;for(let y=0;y<h;y++){let k=0;for(let x=rx[0];x<=rx[1];x++)k+=sat[y*w+x];row[y]=k/cw}
+  const ry=runAt(row,s.cy-y0,.3);if(!ry)return null;
+  const W=cw,H=ry[1]-ry[0]+1;
+  if(W<s.w*.6||W>s.w*1.3||H<s.h*.6||H>s.h*1.3)return null;
+  return{x:x0+rx[0],y:y0+ry[0],w:W,h:H}}
+function otsu(hist,n){let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];let sB=0,wB=0,best=0,t=128;
+  for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=i*hist[i];const mB=sB/wB,mF=(sum-sB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;t=i}}return t}
 function readSlot(s){
-  const rw=Math.max(8,Math.round(s.w*.72)),rh=Math.max(10,Math.round(s.h*.72)),x0=Math.round(s.cx-rw/2),y0=Math.round(s.cy-rh/2);
+  const L=locate(s);let x0,y0,rw,rh;
+  if(L){x0=Math.round(L.x+L.w*.12);y0=Math.round(L.y+L.h*.1);rw=Math.max(8,Math.round(L.w*.76));rh=Math.max(10,Math.round(L.h*.82))}
+  else{rw=Math.max(8,Math.round(s.w*.72));rh=Math.max(10,Math.round(s.h*.72));x0=Math.round(s.cx-rw/2);y0=Math.round(s.cy-rh/2)}
   if(x0<0||y0<0||x0+rw>fc.width||y0+rh>fc.height)return{empty:true};
-  const d=fx.getImageData(x0,y0,rw,rh).data,n=rw*rh,mx=new Uint8Array(n);let sr=0,sg=0,sb=0,sc=0;const sm=[];
-  for(let p=0;p<n;p++){const r=d[p*4],g=d[p*4+1],b=d[p*4+2],M=Math.max(r,g,b),m=Math.min(r,g,b);mx[p]=M;if(M-m>60&&M>110){sr+=r;sg+=g;sb+=b;sc++;sm.push(M)}}
+  const d=fx.getImageData(x0,y0,rw,rh).data,n=rw*rh,mx=new Uint8Array(n),hist=new Uint32Array(256);let sr=0,sg=0,sb=0,sc=0;
+  for(let p=0;p<n;p++){const r=d[p*4],g=d[p*4+1],b=d[p*4+2],M=Math.max(r,g,b),m=Math.min(r,g,b);mx[p]=M;hist[M]++;if(M-m>60&&M>110){sr+=r;sg+=g;sb+=b;sc++}}
   if(sc<n*.35)return{empty:true};
   sr/=sc;sg/=sc;sb/=sc;const c=colorOf(d,n,sr,sg,sb);
-  sm.sort((a,b)=>a-b);const bg=sm[sm.length>>1],dk=new Uint8Array(n);for(let p=0;p<n;p++)dk[p]=mx[p]<bg*.55?1:0;
-  const f=gridOf(dk,rw,rh);if(!f)return{c,unk:true,box:[x0,y0,rw,rh]};
-  const m=match(f);return{c,d:m.d,dist:m.dist,gap:m.gap,src:m.src,f,rgb:[sr,sg,sb],box:[x0,y0,rw,rh],unk:m.src==='syn'||m.dist>.2||(m.src!=='learn'&&m.gap<.03)}}
+  const th=otsu(hist,n),dk=new Uint8Array(n);for(let p=0;p<n;p++)dk[p]=mx[p]<th?1:0;
+  const card=L||{x:s.cx-s.w/2,y:s.cy-s.h/2,w:s.w,h:s.h};
+  const f=gridOf(dk,rw,rh);if(!f)return{c,unk:true,box:[x0,y0,rw,rh],card};
+  const m=match(f);
+  return{c,d:m.d,dist:m.dist,gap:m.gap,src:m.src,f,rgb:[sr,sg,sb],box:[x0,y0,rw,rh],card,loc:!!L,
+    unk:m.src==='syn'||m.dist>.2||m.gap<(m.src==='learn'?.02:.03)||(m.src==='learn'&&m.realGap<.04)}}
+// kalibrasyon kaymışsa yavaşça kartlara doğru düzelt
+let driftN=0;
+function drift(S,R){if(!calib)return;const dx=[],dy=[];
+  for(let k=0;k<5;k++){const r=R[k];if(r&&!r.empty&&r.loc){dx.push(r.card.x+r.card.w/2-S[k].cx);dy.push(r.card.y+r.card.h/2-S[k].cy)}}
+  if(dx.length<3)return;const med=a=>a.sort((p,q)=>p-q)[a.length>>1],mx=med(dx),my=med(dy),lim=calib.w*.08;
+  if(Math.abs(mx)<1&&Math.abs(my)<1)return;
+  calib.x+=Math.max(-lim,Math.min(lim,mx))*.5;calib.y+=Math.max(-lim,Math.min(lim,my))*.5;
+  if(++driftN%10===0)LS.set('okeyEkran.calib',calib)}
 let lcol=LS.get('okeyEkran.col',[]);
 function colorOf(d,n,sr,sg,sb){
   if(lcol.length){const t=sr+sg+sb||1,a=sr/t,b=sg/t;let bd=9,bc=-1;for(const l of lcol){const e=Math.hypot(a-l.a,b-l.b);if(e<bd){bd=e;bc=l.c}}if(bd<.035)return bc}
@@ -349,7 +381,7 @@ function tick(){
   if(!video.videoWidth)return;
   if(fc.width!==video.videoWidth||fc.height!==video.videoHeight){fc.width=video.videoWidth;fc.height=video.videoHeight}
   fx.drawImage(video,0,0);
-  const S=slots();lastRead=S.map(readSlot);
+  const S=slots();lastRead=S.map(readSlot);if(!ovOn&&!calMode)drift(S,lastRead);
   drawPreview(S);if(ovOn)ovDraw();
   if(!calib)return;
   const unk=lastRead.findIndex(r=>!r.empty&&r.unk);
@@ -388,7 +420,7 @@ function drawPreview(S){
     px.lineWidth=hint.has(id)?lw*2.5:lw;
     if(r.empty)px.setLineDash([6,5]);else px.setLineDash([]);
     px.strokeStyle=r.empty?'#ffffff88':r.unk?'#ff5a4a':hint.has(id)?'#f3d58a':'#4be08a';
-    px.strokeRect(s.cx-s.w/2,s.cy-s.h/2,s.w,s.h);
+    const bx=r.card||{x:s.cx-s.w/2,y:s.cy-s.h/2,w:s.w,h:s.h};px.strokeRect(bx.x,bx.y,bx.w,bx.h);
     if(!r.empty){const fs=Math.max(11,s.w*.26);px.fillStyle='#000c';px.fillRect(s.cx-s.w/2,s.cy+s.h/2+2,s.w,fs+4);px.fillStyle='#fff';px.font=`700 ${fs}px Inter`;px.textAlign='center';px.textBaseline='top';px.fillText(r.unk?'?':CS[r.c]+r.d,s.cx,s.cy+s.h/2+4)}});
   px.restore()}
 
@@ -408,7 +440,7 @@ $('lNums').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   forced=null;hideLabel();if(!n)return;const r=lastRead[k];
   if(r&&r.rgb&&lblCol!==r.c){const t=r.rgb[0]+r.rgb[1]+r.rgb[2]||1;lcol.push({a:r.rgb[0]/t,b:r.rgb[1]/t,c:lblCol});lcol=lcol.slice(-18);LS.set('okeyEkran.col',lcol)}
   if(r)tr({e:'duzeltme',okunan:r.unk?'?':CS[r.c]+r.d,dogru:CS[lblCol]+n,dist:r.dist,gap:r.gap});
-  if(r&&r.f){learned.push({d:n,b:Array.from(r.f.bits).join(''),a:r.f.asp});const per={};learned=learned.reverse().filter(t=>(per[t.d]=(per[t.d]||0)+1)<=6).reverse();LS.set('okeyEkran.tpl',learned)}
+  if(r&&r.f){learned.push({d:n,b:Array.from(r.f.bits).join(''),a:r.f.asp});const per={};learned=learned.reverse().filter(t=>(per[t.d]=(per[t.d]||0)+1)<=6).reverse();LS.set('okeyEkran.tpl2',learned)}
   sigPrev='';sigCount=0});
 
 /* ================= yapay zeka ================= */
