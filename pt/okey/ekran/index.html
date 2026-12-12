@@ -218,7 +218,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 let G=LS.get('okeyEkran.game',{used:0,score:0,log:[],prev:[]});
 let calib=LS.get('okeyEkran.calib',null);
 if(calib&&(calib.h>calib.w*.3||calib.h<calib.w*.1))calib=null;
-let learned=LS.get('okeyEkran.tpl2',[]);
+let learned=LS.get('okeyEkran.tpl3',[]);
 const saveG=()=>LS.set('okeyEkran.game',G);
 let TRACE=LS.get('okeyEkran.trace',[]);
 function tr(o){o.t=Date.now();TRACE.push(o);if(TRACE.length>1500)TRACE=TRACE.slice(-1500);LS.set('okeyEkran.trace',TRACE)}
@@ -226,7 +226,8 @@ const lab=i=>CS[col(i)]+num(i);
 
 /* ================= rakam şablonları ================= */
 const GW=12,GH=16;
-const REAL={7:['011111111111011111111111011111111111110000000110110000001100000000011100000000111000000000111000000001110000000001110000000011110000000011110000000011100000000111100000000111100000000011100000',.66],
+const REAL={3:['000111111000011111111110011110001110011100001111011100001111000000001110000000011110000111111100000000111110000000001111000000001111011100001111111100001111111100001111011100011110001111111000',.67],
+7:['011111111111011111111111011111111111110000000110110000001100000000011100000000111000000000111000000001110000000001110000000011110000000011110000000011100000000111100000000111100000000011100000',.66],
 6:['000111111100001110001110011100001110011100001110111000000000111000000000111011111100111110001110111100001111111000000111111000000111111000000111111100000111011100001110001110011110000111111000',.68],
 1:['000011110000111111110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000011110000000111111000111111111111',.54],
 5:['011111111110011111111110011111111100011000000000011000000000011011100000011111111000011000011110000000001110000000001111000000000111011100000111111100001111111100001110011100111100001111111000',.71],
@@ -234,9 +235,9 @@ const REAL={7:['0111111111110111111111110111111111111100000001101100000011000000
 8:['000111111000001110011100011100001110011000000111011100000110011110001110001111111100000111111000001111111100011100011110011100001111111000000111111000000111111100000111011110011110001111111100',.69]};
 const TPL=[];
 for(const d in REAL)TPL.push({d:+d,bits:Uint8Array.from(REAL[d][0],ch=>+ch),asp:REAL[d][1],src:'real'});
-// 3 ve 4 için yazı tipinden tahmini şablon (ilk görüşte kullanıcıya onaylatılır)
+// 4 için yazı tipinden tahmini şablon (ilk görüşte kullanıcıya onaylatılır)
 {const c=document.createElement('canvas');c.width=80;c.height=100;const x=c.getContext('2d',{willReadFrequently:true});
- for(const d of [3,4]){x.fillStyle='#fff';x.fillRect(0,0,80,100);x.fillStyle='#000';x.font='bold 80px "Times New Roman",Times,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(d),40,52);
+ for(const d of [4]){x.fillStyle='#fff';x.fillRect(0,0,80,100);x.fillStyle='#000';x.font='bold 80px "Times New Roman",Times,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(d),40,52);
   const im=x.getImageData(0,0,80,100),dk=new Uint8Array(8000);for(let p=0;p<8000;p++)dk[p]=im.data[p*4]<128?1:0;
   const f=gridOf(dk,80,100);if(f)TPL.push({d,bits:f.bits,asp:f.asp,src:'syn'})}}
 function gridOf(dk,w,h){
@@ -440,7 +441,7 @@ $('lNums').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   forced=null;hideLabel();if(!n)return;const r=lastRead[k];
   if(r&&r.rgb&&lblCol!==r.c){const t=r.rgb[0]+r.rgb[1]+r.rgb[2]||1;lcol.push({a:r.rgb[0]/t,b:r.rgb[1]/t,c:lblCol});lcol=lcol.slice(-18);LS.set('okeyEkran.col',lcol)}
   if(r)tr({e:'duzeltme',okunan:r.unk?'?':CS[r.c]+r.d,dogru:CS[lblCol]+n,dist:r.dist,gap:r.gap});
-  if(r&&r.f){learned.push({d:n,b:Array.from(r.f.bits).join(''),a:r.f.asp});const per={};learned=learned.reverse().filter(t=>(per[t.d]=(per[t.d]||0)+1)<=6).reverse();LS.set('okeyEkran.tpl2',learned)}
+  if(r&&r.f){learned.push({d:n,b:Array.from(r.f.bits).join(''),a:r.f.asp});const per={};learned=learned.reverse().filter(t=>(per[t.d]=(per[t.d]||0)+1)<=6).reverse();LS.set('okeyEkran.tpl3',learned)}
   sigPrev='';sigCount=0});
 
 /* ================= yapay zeka ================= */
