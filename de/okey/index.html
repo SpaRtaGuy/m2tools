@@ -141,7 +141,7 @@ tr.best td{color:var(--gold2);font-weight:600}
       <div class="stat"><b id="sSil">–</b><span>Chance auf mindestens Silber</span></div>
     </div>
     <div class="opts">
-      <label>Ziel <select id="obj"><option value="auto" selected>Smart (nach Truhe)</option><option value="mean">Höchster Punkteschnitt</option><option value="gold">Goldtruhen-Chance (400+)</option><option value="sil">Silber sichern (300+)</option></select></label>
+      <label>Ziel <select id="obj"><option value="auto" selected>Smart (nach Truhe)</option><option value="mean">Höchster Punkteschnitt</option><option value="gold">Goldtruhen-Chance (400+)</option><option value="goldmax">Nur höchste Gold-Chance</option><option value="sil">Silber sichern (300+)</option></select></label>
       <label>Chancenberechnung <select id="dep"><option value="80">Schnell</option><option value="250" selected>Ausgewogen</option><option value="800">Tief</option></select></label>
     </div>
     <div class="acts" style="margin-bottom:14px">
@@ -379,7 +379,7 @@ function think(){
     cs.sort((a,b)=>b.q-a.q);
     if(auto){done(cs,key,my);return}
     if(effMode()==='mean')done(cs,key,my,true);
-    const N=+$('dep').value,top=cs.slice(0,4).concat(cs.filter((c,i)=>i>=4&&(S.score<300&&S.score+c.r>=300||S.score<400&&S.score+c.r>=400))),sh=[];for(let k=0;k<N;k++)sh.push(shuffle(pool.slice(),r));
+    const N=+$('dep').value,top=effMode()==='goldmax'?cs.slice():cs.slice(0,4).concat(cs.filter((c,i)=>i>=4&&(S.score<300&&S.score+c.r>=300||S.score<400&&S.score+c.r>=400))),sh=[];for(let k=0;k<N;k++)sh.push(shuffle(pool.slice(),r));
     let i=0;const step=()=>{if(my!==tok)return;const c=top[i];let g=0,s3=0;
       for(const d of sh){const v=rolloutNet(c.after,d,S.score+c.r);if(v>=400)g++;if(v>=300)s3++}c.g=g/N;c.s=s3/N;i++;
       $('prog').style.width=(i/top.length*100)+'%';if(i<top.length)setTimeout(step,0);else done(cs,key,my)};
@@ -390,7 +390,9 @@ function effMode(){const o=$('obj').value;if(o!=='auto')return o;return S.score<
 function done(cs,key,my,partial){
   const o=$('obj').value;let b=cs[0],mode=effMode(),modeNote=(o==='auto'&&mode==='sil')?'Gold ist nicht mehr möglich, ich spiele auf sicheres Silber. ':'';
   if(auto&&mode!=='mean'&&b.s===undefined)mode='mean';
-  if(mode!=='mean'){const k=mode==='gold'?'g':'s',pool=cs.filter(c=>c[k]!==undefined);
+  if(mode==='goldmax'){const pool=cs.filter(c=>c.g!==undefined);const top=pool.reduce((x,y)=>y.g>x.g||(y.g===x.g&&y.q>x.q)?y:x,b);
+    if((top.g||0)>0)b=top;else modeNote='Kein Zug hat eine Gold-Chance; ich spiele auf den höchsten Durchschnitt. '}
+  else if(mode!=='mean'){const k=mode==='gold'?'g':'s',pool=cs.filter(c=>c[k]!==undefined);
     const sure=pool.filter(c=>c[k]>=1).sort((x,y)=>y.q-x.q)[0];
     if(sure&&(b[k]||0)<1)b=sure;
     else{const top=pool.reduce((x,y)=>y[k]>x[k]?y:x,b);if((top[k]||0)>(b[k]||0)+.02)b=top}}
@@ -406,7 +408,7 @@ function done(cs,key,my,partial){
   const P=x=>x===undefined?(partial?'…':'–'):fmtP(x);
   $('sMean').textContent=Math.round(best.mean);$('sGold').textContent=P(best.g);$('sSil').textContent=P(best.s);
   if(best.s!==undefined){$('pG').textContent=fmtP(best.g);$('pS').textContent=fmtP(Math.max(0,best.s-best.g));$('pB').textContent=fmtP(1-best.s)}
-  $('alt').innerHTML=cs.slice(0,6).map(c=>`<tr class="${c===best?'best':''}"><td>${c.kind==='play'?c.t.ids.map(chip).join('')+' spielen':chip(c.id)+' abwerfen'}</td><td class="n">${Math.round(c.mean)}</td><td class="n">${P(c.g)}</td><td class="n">${P(c.s)}</td></tr>`).join('');
+  $('alt').innerHTML=(mode==='goldmax'?cs.filter(c=>c.g!==undefined).sort((x,y)=>y.g-x.g||y.q-x.q):cs).slice(0,6).map(c=>`<tr class="${c===best?'best':''}"><td>${c.kind==='play'?c.t.ids.map(chip).join('')+' spielen':chip(c.id)+' abwerfen'}</td><td class="n">${Math.round(c.mean)}</td><td class="n">${P(c.g)}</td><td class="n">${P(c.s)}</td></tr>`).join('');
   $('bApply').disabled=false;pipRender();
   const ids=best.kind==='play'?best.t.ids:[best.id];
   document.querySelectorAll('#hand .card').forEach(e=>e.classList.toggle('hint',ids.includes(+e.dataset.id)));

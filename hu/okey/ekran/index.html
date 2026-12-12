@@ -138,7 +138,7 @@ tr.best td{color:var(--gold2);font-weight:600}
       <div class="stat"><b id="sSil">–</b><span>legalább ezüst</span></div>
     </div>
     <div class="opts">
-      <label>Cél <select id="obj"><option value="auto" selected>Okos (láda szerint)</option><option value="mean">Legmagasabb átlag</option><option value="gold">Arany esélye (400+)</option><option value="sil">Ezüst biztosítása</option></select></label>
+      <label>Cél <select id="obj"><option value="auto" selected>Okos (láda szerint)</option><option value="mean">Legmagasabb átlag</option><option value="gold">Arany esélye (400+)</option><option value="goldmax">Csak a legnagyobb arany esély</option><option value="sil">Ezüst biztosítása</option></select></label>
       <label>Esélyszámítás <select id="dep"><option value="80">Gyors</option><option value="250" selected>Kiegyensúlyozott</option><option value="800">Mély</option></select></label>
     </div>
     <table style="margin-top:10px"><thead><tr><th>Lépés</th><th class="n">Átlag</th><th class="n">Arany</th><th class="n">Ezüst+</th></tr></thead><tbody id="alt"></tbody></table>
@@ -466,7 +466,7 @@ function think(force){
     for(const c of cs){c.q=evalCand(c,pool,base,r,400);c.mean=G.score+c.q}
     cs.sort((a,b)=>b.q-a.q);
     if(effMode()==='mean')done(cs,key,true);
-    const N=+$('dep').value,top=cs.slice(0,4).concat(cs.filter((c,i)=>i>=4&&(G.score<300&&G.score+c.r>=300||G.score<400&&G.score+c.r>=400))),sh=[];for(let k=0;k<N;k++)sh.push(shuffle(pool.slice(),r));
+    const N=+$('dep').value,top=effMode()==='goldmax'?cs.slice():cs.slice(0,4).concat(cs.filter((c,i)=>i>=4&&(G.score<300&&G.score+c.r>=300||G.score<400&&G.score+c.r>=400))),sh=[];for(let k=0;k<N;k++)sh.push(shuffle(pool.slice(),r));
     let i=0;const step=()=>{if(my!==tok)return;
       const c=top[i];let g=0,s3=0;for(const d of sh){const v=rolloutNet(c.after,d,G.score+c.r);if(v>=400)g++;if(v>=300)s3++}c.g=g/N;c.s=s3/N;i++;
       $('prog').style.width=(i/top.length*100)+'%';if(i<top.length)setTimeout(step,0);else done(cs,key)};
@@ -474,7 +474,9 @@ function think(force){
 function effMode(){const o=$('obj').value;if(o!=='auto')return o;return G.score<300&&G.score+maxPack(ALL&~G.used)<400?'sil':'mean'}
 function done(cs,key,partial){
   const o=$('obj').value;let b=cs[0],mode=effMode(),modeNote=(o==='auto'&&mode==='sil')?'Az arany már nem lehetséges, az ezüst biztosítására játszom. ':'';
-  if(mode!=='mean'){const k=mode==='gold'?'g':'s',pool=cs.filter(c=>c[k]!==undefined);
+  if(mode==='goldmax'){const pool=cs.filter(c=>c.g!==undefined);const top=pool.reduce((x,y)=>y.g>x.g||(y.g===x.g&&y.q>x.q)?y:x,b);
+    if((top.g||0)>0)b=top;else modeNote='Egyik lépésnél sincs arany esély; a legmagasabb átlagra játszom. '}
+  else if(mode!=='mean'){const k=mode==='gold'?'g':'s',pool=cs.filter(c=>c[k]!==undefined);
     const sure=pool.filter(c=>c[k]>=1).sort((x,y)=>y.q-x.q)[0];
     if(sure&&b[k]<1)b=sure;
     else{const top=pool.reduce((x,y)=>y[k]>x[k]?y:x,b);if(top[k]>b[k]+.02)b=top}}
@@ -492,7 +494,7 @@ function done(cs,key,partial){
   say(main,why);
   const P=x=>x===undefined?(partial?'…':'–'):fmtP(x);
   $('sMean').textContent=Math.round(best.mean);$('sGold').textContent=P(best.g);$('sSil').textContent=P(best.s);
-  $('alt').innerHTML=cs.slice(0,6).map(c=>`<tr class="${c===best?'best':''}"><td>${c.kind==='play'?c.t.ids.map(chip).join('')+' kijátszás':chip(c.id)+' dobás'}</td><td class="n">${Math.round(c.mean)}</td><td class="n">${P(c.g)}</td><td class="n">${P(c.s)}</td></tr>`).join('');
+  $('alt').innerHTML=(mode==='goldmax'?cs.filter(c=>c.g!==undefined).sort((x,y)=>y.g-x.g||y.q-x.q):cs).slice(0,6).map(c=>`<tr class="${c===best?'best':''}"><td>${c.kind==='play'?c.t.ids.map(chip).join('')+' kijátszás':chip(c.id)+' dobás'}</td><td class="n">${Math.round(c.mean)}</td><td class="n">${P(c.g)}</td><td class="n">${P(c.s)}</td></tr>`).join('');
   pipUpdate()}
 const PMEMO=new Map();
 function maxPack(mask){if(mask===ALL)return 560;if(pc(mask)<3)return 0;let v=PMEMO.get(mask);if(v!==undefined)return v;
