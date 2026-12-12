@@ -52,6 +52,14 @@ input[type=number]{width:90px}
 .cell.used{opacity:.18;text-decoration:line-through}.cell.inh{box-shadow:0 0 0 3px var(--gold2)}
 .lbl{display:none;border:2px solid var(--gold2);background:#000a;border-radius:12px;padding:12px;margin-bottom:14px}
 .lbl.on{display:block}
+.lbl .cols{display:flex;gap:6px;margin-top:8px}
+.lbl .cols button{height:36px;padding:0 12px;border-radius:8px;border:1px solid #fff3;background:#0006;color:#fff;font:700 14px Inter}
+.lbl .cols button.g{box-shadow:0 0 0 3px var(--gold2)}
+.calov{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column}
+.calov[hidden]{display:none}
+#cov{flex:1;width:100%;min-height:0;cursor:crosshair;touch-action:none}
+.covbar{display:flex;gap:10px;align-items:center;padding:12px 16px;background:#0b1a16;color:#efe6cf;font:600 17px Inter;flex-wrap:wrap}
+.covbar span{flex:1;min-width:240px}
 .lbl canvas{width:96px;height:128px;border-radius:6px;float:left;margin-right:12px;image-rendering:pixelated;background:#000}
 .lbl .nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .lbl .nums button{width:44px;height:44px;border-radius:8px;border:1px solid var(--gold);background:var(--card);color:#222;font:700 20px Cinzel,serif}
@@ -91,6 +99,7 @@ tr.best td{color:var(--gold2);font-weight:600}
   <section class="panel">
     <h2>Vista del gioco</h2>
     <div class="view" id="view"><div class="ph" id="ph">Nessuno schermo condiviso.</div><canvas id="pv" hidden></canvas></div>
+    <div class="calov" id="calov" hidden><canvas id="cov"></canvas><div class="covbar"><span id="covTxt"></span><button class="btn pri" id="covOk" hidden>OK</button><button class="btn" id="covRe" hidden>Rifai</button><button class="btn" id="covX">Chiudi</button></div></div>
     <p class="help" id="calHelp" style="margin:10px 0 0">Calibrazione: premi <b>Calibra</b>, poi clicca al centro della carta <b>più a sinistra</b> della fila in alto e poi al centro della carta <b>più a destra</b> . Se ogni carta (e i 3 posti al centro) ha il suo riquadro, è tutto a posto. Se una carta viene letta male, cliccala nell’immagine per correggerla.</p>
   </section>
   <section class="panel">
@@ -113,6 +122,7 @@ tr.best td{color:var(--gold2);font-weight:600}
     <b id="lTitle">Che numero ha questa carta?</b>
     <div class="help" id="lSub"></div>
     <div class="nums" id="lNums"></div>
+    <div class="cols" id="lCols"></div>
     <div style="clear:both"></div>
   </section>
 
@@ -242,12 +252,14 @@ function gridOf(dk,w,h){
     bits[gy*GW+gx]=k/n>.4?1:0}
   return{bits,asp:bw/bh}}
 function match(f){
-  let best=null,bd=9,bdReal=9;
+  let best=null,bd=9,bdReal=9;const per={};
   for(const t of TPL.concat(learned.map(l=>({d:l.d,bits:Uint8Array.from(l.b,ch=>+ch),asp:l.a,src:'learn'})))){
     let ham=0;for(let i=0;i<GW*GH;i++)ham+=f.bits[i]!==t.bits[i];
     const d=ham/(GW*GH)+.5*Math.abs(f.asp-t.asp);
+    if(per[t.d]===undefined||d<per[t.d])per[t.d]=d;
     if(d<bd){bd=d;best=t}}
-  return{d:best.d,dist:bd,src:best.src}}
+  let d2=9;for(const k in per)if(+k!==best.d&&per[k]<d2)d2=per[k];
+  return{d:best.d,dist:bd,src:best.src,gap:d2-bd}}
 
 /* ================= ekran yakalama ================= */
 const video=document.createElement('video');video.muted=true;video.playsInline=true;
@@ -262,7 +274,40 @@ $('bShare').onclick=async()=>{
   status(calib?'Sto leggendo lo schermo. Calibrazione salvata; se i riquadri non sono sulle carte, ricalibra.':'Ora premi <b>Calibra</b>: prima il centro della carta in alto più a sinistra, poi quella più a destra.');
   clearInterval(timer);timer=setInterval(tick,350)};
 let calPts=[];
-$('bCal').onclick=()=>{calMode=true;calPts=[];forced=null;hideLabel();status('Calibrazione 1/2: nell’immagine clicca esattamente al centro della carta <b>più a sinistra</b> in alto.')};
+$('bCal').onclick=()=>{forced=null;hideLabel();ovOpen()};
+/* büyük ekran kalibrasyonu */
+const ov=$('calov'),cov=$('cov'),cvx=cov.getContext('2d');let ovOn=false,ovPts=[],ovPrev=null,ovMouse=null,OV={s:1,ox:0,oy:0,dpr:1};
+function ovOpen(){ovOn=true;ovPts=[];ovPrev=calib?{...calib}:null;ov.hidden=false;ovUi();try{const q=ov.requestFullscreen&&ov.requestFullscreen();if(q&&q.catch)q.catch(()=>{})}catch(e){}requestAnimationFrame(ovDraw)}
+function ovClose(){ovOn=false;ov.hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function ovUi(){$('covTxt').innerHTML=ovPrev?'I riquadri verdi sono sulle carte? Se no, spostali con le frecce, cambia la dimensione con + e − o premi Rifai.':ovPts.length?'2/2: Clicca al centro della carta <b>più a destra</b> della fila in alto.':'1/2: Clicca al centro della carta <b>più a sinistra</b> della fila in alto. La lente segue il cursore.';$('covOk').hidden=$('covRe').hidden=!ovPrev}
+function ovDraw(){if(!ovOn||!fc.width)return;const r=cov.getBoundingClientRect(),dpr=devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(!W||!H)return;
+  if(cov.width!==W)cov.width=W;if(cov.height!==H)cov.height=H;
+  const s=Math.min(W/fc.width,H/fc.height),ox=(W-fc.width*s)/2,oy=(H-fc.height*s)/2;OV={s,ox,oy,dpr};
+  cvx.fillStyle='#000';cvx.fillRect(0,0,W,H);cvx.drawImage(fc,ox,oy,fc.width*s,fc.height*s);
+  cvx.fillStyle='#f3d58a';for(const p of ovPts){cvx.beginPath();cvx.arc(ox+p.x*s,oy+p.y*s,7*dpr,0,7);cvx.fill()}
+  if(ovPrev){cvx.lineWidth=2*dpr;cvx.strokeStyle='#4be08a';for(const sl of slotsOf(ovPrev))cvx.strokeRect(ox+(sl.cx-sl.w/2)*s,oy+(sl.cy-sl.h/2)*s,sl.w*s,sl.h*s)}
+  else if(ovMouse){const L=220*dpr,z=4,fx0=(ovMouse.x-ox)/s,fy0=(ovMouse.y-oy)/s,sw=L/(s*z),lx=Math.min(W-L-10,Math.max(10,ovMouse.x+30*dpr)),ly=Math.max(10,ovMouse.y-L-30*dpr);
+    cvx.save();cvx.beginPath();cvx.arc(lx+L/2,ly+L/2,L/2,0,7);cvx.clip();cvx.imageSmoothingEnabled=false;cvx.fillStyle='#000';cvx.fillRect(lx,ly,L,L);
+    cvx.drawImage(fc,fx0-sw/2,fy0-sw/2,sw,sw,lx,ly,L,L);cvx.restore();
+    cvx.strokeStyle='#f3d58a';cvx.lineWidth=3*dpr;cvx.beginPath();cvx.arc(lx+L/2,ly+L/2,L/2,0,7);cvx.stroke();
+    cvx.lineWidth=1.5*dpr;cvx.beginPath();cvx.moveTo(lx+L/2-14*dpr,ly+L/2);cvx.lineTo(lx+L/2+14*dpr,ly+L/2);cvx.moveTo(lx+L/2,ly+L/2-14*dpr);cvx.lineTo(lx+L/2,ly+L/2+14*dpr);cvx.stroke()}}
+const ovPt=e=>{const r=cov.getBoundingClientRect(),dx=(e.clientX-r.left)*OV.dpr,dy=(e.clientY-r.top)*OV.dpr;return{dx,dy,x:(dx-OV.ox)/OV.s,y:(dy-OV.oy)/OV.s}};
+cov.addEventListener('pointermove',e=>{const p=ovPt(e);ovMouse={x:p.dx,y:p.dy};requestAnimationFrame(ovDraw)});
+cov.addEventListener('pointerleave',()=>{ovMouse=null;requestAnimationFrame(ovDraw)});
+cov.addEventListener('pointerdown',e=>{if(ovPrev)return;const p=ovPt(e);ovPts.push({x:p.x,y:p.y});
+  if(ovPts.length===2){const[a,b]=ovPts,dx=b.x-a.x;
+    if(dx<40){ovPts=[]}else{const k=dx/353,cy=(a.y+b.y)/2;ovPrev={x:a.x-28.5*k,y:cy-38*k,w:410*k,h:76*k}}}
+  ovUi();requestAnimationFrame(ovDraw)});
+$('covRe').onclick=()=>{ovPrev=null;ovPts=[];ovUi();requestAnimationFrame(ovDraw)};
+$('covX').onclick=ovClose;
+$('covOk').onclick=()=>{calib=ovPrev;LS.set('okeyEkran.calib',calib);ovClose();sigPrev='';sigCount=0;
+  status('Calibrazione salvata. Ogni riquadro deve stare su una sola carta; altrimenti ricalibra.')};
+addEventListener('keydown',e=>{if(!ovOn)return;if(e.key==='Escape'){ovClose();return}if(!ovPrev)return;
+  const st=e.shiftKey?5:1,k=ovPrev.w/410;let used=true;
+  if(e.key==='ArrowLeft')ovPrev.x-=st;else if(e.key==='ArrowRight')ovPrev.x+=st;else if(e.key==='ArrowUp')ovPrev.y-=st;else if(e.key==='ArrowDown')ovPrev.y+=st;
+  else if(e.key==='+'||e.key==='='||e.key==='-'||e.key==='_'){const f=(e.key==='-'||e.key==='_')?.99:1.01,cx=ovPrev.x+ovPrev.w/2,cy=ovPrev.y+ovPrev.h/2;ovPrev.w*=f;ovPrev.h*=f;ovPrev.x=cx-ovPrev.w/2;ovPrev.y=cy-ovPrev.h/2}
+  else if(e.key==='Enter')$('covOk').click();else used=false;
+  if(used){e.preventDefault();requestAnimationFrame(ovDraw)}});
 function status(h){$('status').innerHTML=h}
 function toVid(e){const r=pv.getBoundingClientRect();return{x:VR.sx+(e.clientX-r.left)*VR.sw/r.width,y:VR.sy+(e.clientY-r.top)*VR.sh/r.height}}
 pv.addEventListener('pointerdown',e=>{const p=toVid(e);
@@ -274,7 +319,8 @@ pv.addEventListener('pointerdown',e=>{const p=toVid(e);
     status('Calibrazione salvata. Ogni riquadro deve stare su una sola carta; altrimenti ricalibra.');return}
   const s=slots().findIndex(s=>Math.abs(p.x-s.cx)<s.w/2&&Math.abs(p.y-s.cy)<s.h/2);if(s>=0&&lastRead[s]&&!lastRead[s].empty){forced=s;showLabel(s,true)}});
 
-function slots(){if(!calib)return[];const{x,y,w,h}=calib,k=w/410,out=[];
+function slots(){return slotsOf(calib)}
+function slotsOf(cb){if(!cb)return[];const{x,y,w,h}=cb,k=w/410,out=[];
   for(let i=0;i<5;i++)out.push({cx:x+k*(28.5+88.25*i),cy:y+38*k,w:k*57,h:k*76,name:`Carta in alto ${i+1}`,mid:false});
   for(let j=0;j<3;j++)out.push({cx:x+k*(141+64*j),cy:y+38*k+k*132,w:k*57,h:k*76,name:`Posto centrale ${j+1}`,mid:true});
   return out}
@@ -284,10 +330,19 @@ function readSlot(s){
   const d=fx.getImageData(x0,y0,rw,rh).data,n=rw*rh,mx=new Uint8Array(n);let sr=0,sg=0,sb=0,sc=0;const sm=[];
   for(let p=0;p<n;p++){const r=d[p*4],g=d[p*4+1],b=d[p*4+2],M=Math.max(r,g,b),m=Math.min(r,g,b);mx[p]=M;if(M-m>60&&M>110){sr+=r;sg+=g;sb+=b;sc++;sm.push(M)}}
   if(sc<n*.35)return{empty:true};
-  sr/=sc;sg/=sc;sb/=sc;const c=sb>sr?1:sg>.55*sr?2:0;
+  sr/=sc;sg/=sc;sb/=sc;const c=colorOf(d,n,sr,sg,sb);
   sm.sort((a,b)=>a-b);const bg=sm[sm.length>>1],dk=new Uint8Array(n);for(let p=0;p<n;p++)dk[p]=mx[p]<bg*.55?1:0;
   const f=gridOf(dk,rw,rh);if(!f)return{c,unk:true,box:[x0,y0,rw,rh]};
-  const m=match(f);return{c,d:m.d,dist:m.dist,src:m.src,f,box:[x0,y0,rw,rh],unk:m.src==='syn'||m.dist>.2}}
+  const m=match(f);return{c,d:m.d,dist:m.dist,gap:m.gap,src:m.src,f,rgb:[sr,sg,sb],box:[x0,y0,rw,rh],unk:m.src==='syn'||m.dist>.2||(m.src!=='learn'&&m.gap<.03)}}
+let lcol=LS.get('okeyEkran.col',[]);
+function colorOf(d,n,sr,sg,sb){
+  if(lcol.length){const t=sr+sg+sb||1,a=sr/t,b=sg/t;let bd=9,bc=-1;for(const l of lcol){const e=Math.hypot(a-l.a,b-l.b);if(e<bd){bd=e;bc=l.c}}if(bd<.035)return bc}
+  const v=[0,0,0];let tot=0;
+  for(let p=0;p<n;p++){const r=d[p*4],g=d[p*4+1],b=d[p*4+2],M=Math.max(r,g,b),m=Math.min(r,g,b),C=M-m;if(C<=60||M<=110)continue;tot++;
+    let h=M===r?60*(((g-b)/C)%6):M===g?60*((b-r)/C+2):60*((r-g)/C+4);if(h<0)h+=360;
+    if(h<18||h>=320)v[0]++;else if(h>=30&&h<80)v[2]++;else if(h>=180&&h<265)v[1]++}
+  const k=v.indexOf(Math.max(...v));if(tot&&v[k]>tot*.5)return k;
+  return sb>sr?1:sg>.55*sr?2:0}
 
 let sigPrev='',sigCount=0,sigDone='';
 function tick(){
@@ -295,7 +350,7 @@ function tick(){
   if(fc.width!==video.videoWidth||fc.height!==video.videoHeight){fc.width=video.videoWidth;fc.height=video.videoHeight}
   fx.drawImage(video,0,0);
   const S=slots();lastRead=S.map(readSlot);
-  drawPreview(S);
+  drawPreview(S);if(ovOn)ovDraw();
   if(!calib)return;
   const unk=lastRead.findIndex(r=>!r.empty&&r.unk);
   if(forced!==null)return;
@@ -305,7 +360,8 @@ function tick(){
   if(new Set(ids).size!==ids.length){status('Ho letto la stessa carta in due posti; clicca una carta nell’immagine per correggerla.');return}
   const sig=ids.slice().sort((a,b)=>a-b).join(',');
   if(sig===sigPrev)sigCount++;else{sigPrev=sig;sigCount=1}
-  if(sigCount>=3&&sig!==sigDone){sigDone=sig;commit(ids)}}
+  const shaky=lastRead.some(r=>!r.empty&&!r.unk&&(r.dist>.12||(r.src!=='learn'&&r.gap<.06)));
+  if(sigCount>=(shaky?6:3)&&sig!==sigDone){sigDone=sig;commit(ids)}}
 function commit(ids){
   tr({e:'oku',slots:lastRead.map(r=>r.empty?'-':r.unk?'?':CS[r.c]+r.d+(r.dist!==undefined?'@'+r.dist.toFixed(2):'')),skor:G.score,kullanilan:pc(G.used)});
   const cur=new Set(ids);
@@ -343,10 +399,15 @@ function showLabel(k,isForced){
   if(r.box)lx.drawImage(fc,r.box[0],r.box[1],r.box[2],r.box[3],0,0,48,64);
   $('lTitle').textContent=isForced?`${slots()[k].name}: scegli il numero giusto`:`Non sono riuscito a riconoscere questa carta (${slots()[k].name})`;
   $('lSub').textContent=`Colore: ${CN[r.c]}. ${r.d&&!isForced?`La mia ipotesi ${r.d}. `:''}Scegli il numero, non lo chiederò più.`;
+  lblCol=r.c;$('lCols').innerHTML=[0,1,2].map(c=>`<button data-c="${c}" class="${c===r.c?'g':''}">${CN[c]}</button>`).join('');
   $('lNums').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<button data-n="${n}" class="${n===r.d?'g':''}">${n}</button>`).join('')+(isForced?'<button data-n="0" style="width:auto;padding:0 10px;font:600 14px Inter">Annulla</button>':'');pipUpdate()}
+let lblCol=0;
+$('lCols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lblCol=+b.dataset.c;[...$('lCols').children].forEach(x=>x.classList.toggle('g',+x.dataset.c===lblCol))});
 function hideLabel(){const l=$('lbl');if(!l.classList.contains('on'))return;l.classList.remove('on');l.dataset.k='';pipUpdate()}
 $('lNums').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.n,k=+$('lbl').dataset.k;
   forced=null;hideLabel();if(!n)return;const r=lastRead[k];
+  if(r&&r.rgb&&lblCol!==r.c){const t=r.rgb[0]+r.rgb[1]+r.rgb[2]||1;lcol.push({a:r.rgb[0]/t,b:r.rgb[1]/t,c:lblCol});lcol=lcol.slice(-18);LS.set('okeyEkran.col',lcol)}
+  if(r)tr({e:'duzeltme',okunan:r.unk?'?':CS[r.c]+r.d,dogru:CS[lblCol]+n,dist:r.dist,gap:r.gap});
   if(r&&r.f){learned.push({d:n,b:Array.from(r.f.bits).join(''),a:r.f.asp});const per={};learned=learned.reverse().filter(t=>(per[t.d]=(per[t.d]||0)+1)<=6).reverse();LS.set('okeyEkran.tpl',learned)}
   sigPrev='';sigCount=0});
 
