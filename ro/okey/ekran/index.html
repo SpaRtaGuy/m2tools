@@ -382,6 +382,7 @@ function colorOf(d,n,sr,sg,sb){
   return sb>sr?1:sg>.55*sr?2:0}
 
 let sigPrev='',sigCount=0,sigT=0,sigDone='';
+const unkT=[];
 function tick(){
   if(!video.videoWidth)return;
   if(fc.width!==video.videoWidth||fc.height!==video.videoHeight){fc.width=video.videoWidth;fc.height=video.videoHeight}
@@ -389,9 +390,12 @@ function tick(){
   const S=slots();lastRead=S.map(readSlot);if(!ovOn&&!calMode)drift(S,lastRead);yerel();
   drawPreview(S);if(ovOn)ovDraw();
   if(!calib)return;
-  const unk=lastRead.findIndex(r=>!r.empty&&r.unk);
+  // kart hareket halindeyken (desteden gelirken, ortaya giderken) birkaç kare tanınmaz; ancak süren belirsizlikte sor
+  const now=performance.now();lastRead.forEach((r,k)=>{if(!r.empty&&r.unk){if(!unkT[k])unkT[k]=now}else unkT[k]=0});
+  const unk=lastRead.findIndex((r,k)=>!r.empty&&r.unk&&now-unkT[k]>=700),anyUnk=lastRead.some(r=>!r.empty&&r.unk);
   if(forced!==null)return;
   if(unk>=0){showLabel(unk,false);return}
+  if(anyUnk)return;
   hideLabel();
   const ids=lastRead.filter(r=>!r.empty).map(r=>r.c*8+r.d-1);
   if(new Set(ids).size!==ids.length){status('Am citit aceeași carte în două locuri; dă clic pe o carte în imagine și corecteaz-o.');return}
@@ -530,7 +534,8 @@ function yerel(force){if(!YON)return;
   const S=slots(),cen=k=>{const r=lastRead[k];const c=r&&r.card;return c?{x:Math.round(c.x+c.w/2),y:Math.round(c.y+c.h/2),w:Math.round(c.w)}:{x:Math.round(S[k].cx),y:Math.round(S[k].cy),w:Math.round(S[k].w)}};
   const at=id=>{const k=lastRead.findIndex((r,i)=>i<5&&r&&!r.empty&&!r.unk&&r.c*8+r.d-1===id);return k<0?null:cen(k)};
   const h=curHand(),key=stateKey();let m={st:key,act:'wait',cards:[],n:0};
-  if($('lbl').classList.contains('on')||lastRead.slice(0,5).some(r=>r&&r.unk))m.act='unk';
+  if($('lbl').classList.contains('on')&&forced===null)m.act='unk';
+  else if(lastRead.some(r=>r&&!r.empty&&r.unk))m.act='wait';
   else if(best&&best.key===key&&!best.partial){const ids=best.kind==='play'?best.t.ids:[best.id],ks=ids.map(at);
     if(ks.every(Boolean)){m.act=best.kind==='play'?'play':'drop';m.cards=ks}}
   else if(!best&&h.length<5&&pool_n()>0)m.act='draw',m.n=Math.min(5-h.length,pool_n());
