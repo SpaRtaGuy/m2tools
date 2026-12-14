@@ -523,7 +523,10 @@ function say(a,b){$('sug').innerHTML=a;$('why').textContent=b;pipUpdate();yerel(
 // yerel program bağlantısı: yalnızca adres ?yerel=1 ile açılınca etkin; hamleyi bu bilgisayardaki programa bildirir
 const YP=new URLSearchParams(location.search).get('yerel');if(YP==='1')LS.set('okeyEkran.yerel',1);if(YP==='0')LS.set('okeyEkran.yerel',0);
 const YON=!!LS.get('okeyEkran.yerel',0);let yLast='',yT=0,yHazir=false;
-function yerel(force){if(!YON||!calib||!yHazir)return;
+if(YON)setInterval(()=>{if(!calib||!yHazir)yerel()},2000);
+function yerel(force){if(!YON)return;
+  if(!calib||!yHazir){const now=Date.now();if(now-yT<2000)return;yT=now;yLast='';
+    fetch('http://127.0.0.1:8765/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({act:'wait',ready:calib?1:0})}).catch(()=>{});return}
   const S=slots(),cen=k=>{const r=lastRead[k];const c=r&&r.card;return c?{x:Math.round(c.x+c.w/2),y:Math.round(c.y+c.h/2),w:Math.round(c.w)}:{x:Math.round(S[k].cx),y:Math.round(S[k].cy),w:Math.round(S[k].w)}};
   const at=id=>{const k=lastRead.findIndex((r,i)=>i<5&&r&&!r.empty&&!r.unk&&r.c*8+r.d-1===id);return k<0?null:cen(k)};
   const h=curHand(),key=stateKey();let m={st:key,act:'wait',cards:[],n:0};
