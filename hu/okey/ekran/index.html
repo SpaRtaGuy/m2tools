@@ -536,10 +536,10 @@ function yerel(force){if(!YON)return;
   const h=curHand(),key=stateKey();let m={st:key,act:'wait',cards:[],n:0};
   if($('lbl').classList.contains('on')&&forced===null)m.act='unk';
   else if(lastRead.some(r=>r&&!r.empty&&r.unk))m.act='wait';
+  else if(pc(G.used)&&maxPack(ALL&~G.used)===0)m.act='end';   // kalan kartlarla puan yapılamaz: oyunu bitir
   else if(best&&best.key===key&&!best.partial){const ids=best.kind==='play'?best.t.ids:[best.id],ks=ids.map(at);
     if(ks.every(Boolean)){m.act=best.kind==='play'?'play':'drop';m.cards=ks}}
   else if(!best&&h.length<5&&pool_n()>0)m.act='draw',m.n=Math.min(5-h.length,pool_n());
-  else if(!best&&!h.length&&!pool_n())m.act='end';
   m.ends=[0,4].map(cen);m.fr={w:fc.width,h:fc.height};m.sc=G.score;
   const j=JSON.stringify(m),now=Date.now();if(j===yLast&&!force&&now-yT<2000)return;yLast=j;yT=now;
   fetch('http://127.0.0.1:8765/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:j}).catch(()=>{})}
