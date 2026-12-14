@@ -526,13 +526,13 @@ const YON=!!LS.get('okeyEkran.yerel',0);let yLast='',yT=0,yHazir=false;
 function yerel(force){if(!YON||!calib||!yHazir)return;
   const S=slots(),cen=k=>{const r=lastRead[k];const c=r&&r.card;return c?{x:Math.round(c.x+c.w/2),y:Math.round(c.y+c.h/2),w:Math.round(c.w)}:{x:Math.round(S[k].cx),y:Math.round(S[k].cy),w:Math.round(S[k].w)}};
   const at=id=>{const k=lastRead.findIndex((r,i)=>i<5&&r&&!r.empty&&!r.unk&&r.c*8+r.d-1===id);return k<0?null:cen(k)};
-  const h=curHand(),key=stateKey();let m={durum:key,eylem:'bekle',kartlar:[],cek:0};
-  if($('lbl').classList.contains('on')||lastRead.slice(0,5).some(r=>r&&r.unk))m.eylem='bilinmiyor';
+  const h=curHand(),key=stateKey();let m={st:key,act:'wait',cards:[],n:0};
+  if($('lbl').classList.contains('on')||lastRead.slice(0,5).some(r=>r&&r.unk))m.act='unk';
   else if(best&&best.key===key&&!best.partial){const ids=best.kind==='play'?best.t.ids:[best.id],ks=ids.map(at);
-    if(ks.every(Boolean)){m.eylem=best.kind==='play'?'zagraj':'wyrzuć';m.kartlar=ks}}
-  else if(!best&&h.length<5&&pool_n()>0)m.eylem='cek',m.cek=Math.min(5-h.length,pool_n());
-  else if(!best&&!h.length&&!pool_n())m.eylem='bitti';
-  m.yuvalar=[0,4].map(cen);m.kare={w:fc.width,h:fc.height};m.skor=G.score;
+    if(ks.every(Boolean)){m.act=best.kind==='play'?'play':'drop';m.cards=ks}}
+  else if(!best&&h.length<5&&pool_n()>0)m.act='draw',m.n=Math.min(5-h.length,pool_n());
+  else if(!best&&!h.length&&!pool_n())m.act='end';
+  m.ends=[0,4].map(cen);m.fr={w:fc.width,h:fc.height};m.sc=G.score;
   const j=JSON.stringify(m),now=Date.now();if(j===yLast&&!force&&now-yT<2000)return;yLast=j;yT=now;
   fetch('http://127.0.0.1:8765/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:j}).catch(()=>{})}
 
